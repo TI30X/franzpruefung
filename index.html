@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e1a">
+<title>Examen de grammaire</title>
+<meta name="claude:search" content="Interaktives Übungsheft für eine Französisch-Grammatikprüfung: Theorie auf Deutsch und Übungen auf Französisch mit sofortigem Feedback. Themen sind Vergangenheitszeiten, Bedingungssätze, Subjonctif, indirekte Rede, Passiv, Relativpronomen sowie Gérondif und Participe présent, dazu ein Konjugationstrainer und ein gemischtes Quiz. Gestaltet wie die Pariser Métro: jedes Thema ist eine farbige Linie mit Nummer, der Kopf ein emailliertes Stationsschild.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600&family=Caveat:wght@600&family=Fredoka:wght@500;600&family=Inter:wght@400;600;700&family=Instrument+Sans:wght@400;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and quick; exam in two days.
+   IDEA the Paris Métro: every exam topic is a Métro line with its own colour and round line number, the header is an enamel station sign.
+   PICTURE the network plan on "Mein Stand": topics as coloured lines with stations (theory sections, exercises) filling as you progress.
+   COLOUR white ground, enamel blue #1f2f73 sign band and buttons, line colours per topic, green ok, red error.
+   TYPE Barlow Semi Condensed (signage) + Atkinson Hyperlegible (text).
+   LAYOUT sign band, sticky bar with menu, one column up to 920px; phone stacks the same. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#11162a);--paper:light-dark(#ffffff,#161c34);--ink:light-dark(#1b2033,#e6e9f5);--mute:light-dark(#5a6079,#a3a9c3);
+--pen:light-dark(#2340a8,#8fa6ff);--red:light-dark(#d62839,#ff6b78);--ok:light-dark(#17804a,#5fd394);--line:light-dark(#c9d6f2,#27304f);--line2:light-dark(#e5ecfa,#1d2541);
+--soft:light-dark(#f2f5fd,#1b2240);--okbg:light-dark(#e7f6ee,#143326);--badbg:light-dark(#fdecee,#3a1a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,34px)}h3{font-size:20px;margin:26px 0 10px}
+a{color:var(--pen)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+.cahier{background-color:var(--paper);background-image:linear-gradient(90deg,transparent calc(max(4vw,16px) + 34px),var(--red) calc(max(4vw,16px) + 34px),var(--red) calc(max(4vw,16px) + 36px),transparent 0),repeating-linear-gradient(var(--paper) 0 31px,var(--line) 31px 32px),repeating-linear-gradient(var(--paper) 0 7px,var(--line2) 7px 8px)}
+header.cahier{padding:16px 0 14px}.hrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}header h1{font-size:clamp(26px,4vw,34px)}
+header .wrap{padding-left:calc(max(4vw,16px) + 54px)}
+.pen{font-family:Caveat,cursive;color:var(--pen);font-size:26px;line-height:1}
+.red{color:var(--red)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .navrow{display:flex;align-items:center;gap:8px;padding:8px max(2vw,10px)}nav .links{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}nav .navrow{align-items:flex-start}#thb{flex:none}body.th-open #thb{background:var(--pen);color:var(--bg)}
+.app{display:grid;grid-template-columns:minmax(0,1fr)}#th{display:none}
+body.th-open #th{display:block;background:var(--soft);border-left:2px solid var(--line);padding:14px 20px 120px;overflow:auto}
+
+@media(max-width:1099px){body.th-open #th{position:fixed;top:0;right:0;bottom:0;width:min(100%,480px);z-index:20;box-shadow:-10px 0 30px rgba(0,0,0,.25)}}
+.thtop{display:flex;gap:8px;position:sticky;top:-14px;background:var(--soft);padding:6px 0;z-index:1}.thtop select{flex:1;font:inherit;font-size:16px;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);padding:0 10px}
+#th.th{border:0}.th table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}.th td,.th th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.th th{color:var(--mute)}
+.seg{display:inline-flex;border:2px solid var(--pen);border-radius:999px;overflow:hidden}.seg a{padding:9px 18px;text-decoration:none;color:var(--pen);font-weight:700;min-height:42px;display:flex;align-items:center}.seg a[aria-current]{background:var(--pen);color:var(--bg)}
+a.btn{display:inline-flex;align-items:center;background:var(--pen);color:var(--bg);text-decoration:none;border-radius:10px;padding:10px 16px;min-height:44px}button:disabled{opacity:.4;cursor:default}
+.ovl{list-style:none;padding:0;margin:18px 0}.ov{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:12px 0;border-top:2px solid var(--line)}.ovt small{display:block;color:var(--mute);font-size:14px}.ovc{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:12px;padding:10px 12px;min-height:44px;font-size:15px}.ovc:hover{outline:2px solid var(--pen)}.okc{color:var(--ok);font-weight:700}.ovc .meter{margin:0}
+@media(max-width:640px){.ov{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ovt{grid-column:1/-1}}
+.runhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.pbar{height:8px;background:var(--line2);border-radius:4px;overflow:hidden;margin-top:16px}.pbar i{display:block;height:100%;width:0;background:var(--pen)}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:20px 22px;margin-top:14px;min-height:220px}.card .ex{border:0;padding:0}.card .q{font-size:21px;line-height:1.45}.card input[type=text]{font-size:18px}
+nav .links a{flex:none;text-decoration:none;color:var(--ink);padding:9px 13px;border-radius:999px;font-size:15px;min-height:40px;display:flex;align-items:center}
+nav .links a[aria-current=page]{background:var(--pen);color:var(--bg)}
+nav .links a:hover:not([aria-current]){background:var(--soft)}
+main{padding:28px 0 140px}
+.toc{list-style:none;padding:0;margin:22px 0 0}
+.toc a{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink);padding:8px 0;font-size:19px}
+.toc a:hover .t{color:var(--pen)}
+.toc .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-5px)}
+.toc .sc{font-family:Caveat,cursive;font-size:25px;color:var(--pen);white-space:nowrap}
+.toc small{display:block;color:var(--mute);font-size:14px}
+.meter{height:6px;background:var(--line2);border-radius:3px;overflow:hidden;margin-top:4px}.meter i{display:block;height:100%;background:var(--pen)}
+.box{background:var(--soft);border-radius:14px;padding:18px 20px;margin:18px 0}
+.goals li{margin:4px 0}
+details.th{border-left:3px solid var(--red);padding:2px 0 2px 18px;margin:18px 0 8px}
+details.th>summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:flex;align-items:center}
+.th table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+.th td,.th th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.th th{color:var(--mute);font-weight:700}
+.th .scroll{overflow-x:auto}
+.ex{border-top:2px solid var(--line);padding:14px 0}
+.ex .q{margin:0 0 8px}
+.ex .q b{color:var(--pen)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text],textarea{font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;flex:1 1 220px}
+textarea{width:100%;min-height:74px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+button{font:inherit;font-size:15px;border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--pen);color:var(--bg)}
+button.ghost{background:transparent;color:var(--pen);border:2px solid var(--line)}
+button.opt{background:var(--paper);color:var(--ink);border:2px solid var(--line)}
+button.opt.good{border-color:var(--ok);background:var(--okbg)}button.opt.bad{border-color:var(--red);background:var(--badbg)}
+.fb{margin-top:8px;font-size:15px;border-radius:10px;padding:0}
+.fb:not(:empty){padding:9px 12px}
+.fb.good{background:var(--okbg)}.fb.bad{background:var(--badbg)}.fb.near{background:var(--soft)}
+.fb b{color:var(--ok)}.fb.bad b{color:var(--red)}
+.ex.done-ok .q::before{content:"✓ ";color:var(--ok);font-weight:700}
+.ex.done-bad .q::before{content:"✗ ";color:var(--red);font-weight:700}
+.sethead{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin:34px 0 6px}
+.sethead h3{margin:0}
+.sethead .pen{font-size:24px}
+.drill{background:var(--soft);border-radius:14px;padding:18px;margin:18px 0}
+.drill .prompt{font-size:21px;margin:6px 0 12px}
+.drill .prompt b{color:var(--pen)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips label{display:flex;align-items:center;gap:6px;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;min-height:40px}
+.chips input{accent-color:var(--pen);width:18px;height:18px}
+.accents{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--paper);border-top:2px solid var(--line);display:none;padding:8px max(2vw,8px) calc(8px + env(safe-area-inset-bottom));gap:6px;justify-content:center;flex-wrap:wrap}
+.accents.on{display:flex}
+.accents button{min-width:44px;padding:8px;background:var(--soft);color:var(--ink);font-size:18px}
+.quizbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.big{font-family:Fraunces,serif;font-size:clamp(40px,8vw,64px);color:var(--pen);line-height:1}
+.muted{color:var(--mute);font-size:15px}
+footer{color:var(--mute);font-size:14px;padding:30px 0}
+@media(max-width:600px){header .wrap{padding-left:calc(max(4vw,16px) + 46px)}.toc a{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){.meter i{transition:width .5s}}
+.tlh{margin:18px 0 10px;font-size:18px}.tlh b{font-family:"Barlow Semi Condensed",sans-serif;margin-right:8px}.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}.tli{background:var(--paper,#fffdf8);border:1.5px solid color-mix(in srgb,var(--pen) 25%,transparent);border-radius:14px}.tli.open{border-color:var(--pen)}.tli.done{border-color:color-mix(in srgb,var(--pen) 15%,transparent)}.tlr{display:flex;align-items:center;gap:12px;padding:12px 14px}.tlc{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #999;background:transparent;color:#fff;font-size:16px;padding:0;display:grid;place-items:center;cursor:pointer}.tli.done .tlc{background:var(--pen);border-color:var(--pen)}.tlt{flex:1;text-align:left;background:none;border:0;padding:0;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px;font:inherit}.tlt span{font-size:18px;font-weight:600}.tli.done .tlt span{opacity:.6}.tlt small{color:var(--red);font-size:14px}.tli.done .tlt small{color:var(--pen)}.tla{color:#999}.tlb{padding:0 16px 14px 56px}@media(max-width:600px){.tlb{padding:0 14px 14px}}
+.mbtn{display:flex;align-items:center;gap:8px;max-width:60vw;white-space:nowrap}.mbtn .hb{font-size:20px;line-height:1}#mcur{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}nav{position:sticky}.menu{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:2px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.12);padding:6px max(2vw,10px) 16px;max-height:calc(100vh - 70px);overflow:auto}.menu[hidden]{display:none}.mh{margin:14px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.mi{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:10px 14px;position:relative}.mi.mtop{margin-top:8px}.mi small{color:var(--mute);font-size:14px}.mi em{font-style:normal;font-size:13px;color:var(--pen);margin-top:4px}.mi[aria-current],.mt a[aria-current]{border-color:var(--pen);background:var(--soft)}.mi:hover{border-color:var(--pen)}.mt{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.mtt{flex:1;font-weight:600}.mt a{text-decoration:none;color:var(--pen);border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-size:15px;min-height:40px;display:flex;align-items:center;gap:6px}.mt a small{color:var(--mute)}@media(max-width:600px){.mt{flex-wrap:wrap}.mtt{flex-basis:100%}}
+.msub{text-align:left;font:inherit;cursor:pointer;min-height:0}.msub b{color:var(--ink)}.mone{grid-template-columns:1fr;max-width:520px;margin-top:8px}.mback{margin-top:8px;min-height:40px;padding:6px 14px}
+.zl{display:flex;flex-wrap:wrap;gap:8px}.zl a{text-decoration:none;color:var(--pen);background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;display:flex;align-items:center;font-size:16px}.zl a:hover{border-color:var(--pen)}
+.sel{display:inline-flex;flex-direction:column;gap:2px;font-size:13px;color:var(--mute)}.sel select{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}.selrow{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.selrow .sel{flex:1 1 150px}.gonext{display:flex;margin-top:12px}
+@media(max-width:600px){header.cahier{padding:8px 0 6px}header h1{font-size:22px}#count{font-size:17px}.runhead{gap:10px}.card{padding:16px;min-height:0}.card .q{font-size:19px}h2{font-size:26px}}
+.menu{animation:mfade .15s ease-out}@keyframes mfade{from{opacity:0;transform:translateY(-6px)}to{opacity:1}}
+
+/* ---- Métro restyle ---- */
+:root{--bg:light-dark(#ffffff,#0e1220);--paper:light-dark(#ffffff,#151a2c);--ink:light-dark(#141a2e,#e9ecf6);--mute:light-dark(#5b6378,#a2a9bf);--pen:light-dark(#1f2f73,#9fb0ff);--red:light-dark(#d1202f,#ff6b74);--ok:light-dark(#11804a,#5ad08f);--line:light-dark(#dfe3ec,#283048);--line2:light-dark(#eef0f5,#1c2236);--soft:light-dark(#f3f5f9,#1a2034);--enamel:#1f2f73}
+h1,h2,h3,.big{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,38px)}h3{font-size:22px}
+.pen{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;font-weight:600;color:var(--pen);font-size:21px;line-height:1.15}
+.red{color:var(--red)}
+.cahier{background:var(--paper)}
+header.sign{background:var(--enamel);color:#fff;padding:14px 0}
+header.sign .wrap{padding-left:max(4vw,16px);max-width:920px}
+header.sign .hrow{align-items:center;gap:10px 16px}
+header.sign h1{font-size:clamp(24px,4vw,34px);border:3px solid #fff;border-radius:10px;padding:2px 16px 4px;line-height:1.15}
+header.sign #count{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;font-size:18px;color:#1a1a1a;background:#ffcd00;border-radius:999px;padding:4px 14px;line-height:1.2}
+.wrap{max-width:920px}
+nav{background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--line)}
+button,a.btn{border-radius:8px;font-weight:700}
+button.ghost{border:2px solid var(--line);color:var(--pen)}
+button.ghost:hover,.mi:hover,.zl a:hover,.mt a:hover{border-color:var(--pen)}
+#ub{background:var(--pen);color:var(--bg)}
+.lb{display:inline-grid;place-items:center;flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--lc);color:var(--lt);font:700 15px/1 "Barlow Semi Condensed",sans-serif;margin-right:.45em;vertical-align:.12em}
+.lbb{font-size:22px;width:1.55em;height:1.55em;vertical-align:-.05em}
+.th2{display:flex;align-items:center;flex-wrap:wrap}
+.mtt,.mi b{display:flex;align-items:center}
+.ovl{margin:10px 0 18px}
+.ov{border-top:0;border-left:6px solid var(--lc,var(--line));padding:12px 0 12px 14px;margin:0 0 10px;background:var(--soft);border-radius:0 12px 12px 0;padding-right:12px}
+.ov:last-child{--lc:var(--pen)}
+.ovt b{font-family:"Barlow Semi Condensed",sans-serif;font-size:21px;display:inline}
+.ovt small{margin-top:2px}
+.ovc{background:var(--paper)}
+.meter{height:8px;border-radius:4px}
+.meter i,.pbar i{background:var(--pen)}
+.card{border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(20,26,46,.06)}
+.drill{border:1px solid var(--line)}
+.tli{border-radius:12px;border:1px solid var(--line)}.tli.open{border:2px solid var(--pen)}
+.zl a{border-radius:8px;border:2px solid var(--line);color:var(--ink);font-weight:700;font-family:"Barlow Semi Condensed",sans-serif;font-size:17px}
+.mi{border:1px solid var(--line);border-radius:10px}
+.mh{font-size:14px;text-transform:none;letter-spacing:0;font-weight:700;color:var(--mute)}
+.seg{border-color:var(--pen);border-radius:8px}
+.big{color:var(--pen)}
+@media(max-width:600px){header.sign{padding:10px 0}header.sign h1{font-size:22px;padding:1px 10px 3px}header.sign #count{font-size:15px}}
+
+/* ---- design switcher ---- */
+.dsw{display:flex;gap:4px;margin-bottom:6px}.dsw i{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}.dpick{text-align:left;font:inherit;cursor:pointer;min-height:0}.dpick.on{border:2px solid var(--pen)}.dpick b{color:var(--ink)}
+/* Cahier */
+body.d-cahier h1,body.d-cahier h2,body.d-cahier h3,body.d-cahier .big,body.d-cahier .ovt b,body.d-cahier .tlh b{font-family:Fraunces,Georgia,serif;font-weight:600}
+body.d-cahier .pen{font-family:Caveat,cursive;font-size:26px;font-weight:600;line-height:1}
+body.d-cahier{--pen:light-dark(#2340a8,#8fa6ff);--red:light-dark(#d62839,#ff6b78);--line:light-dark(#c9d6f2,#27304f);--line2:light-dark(#e5ecfa,#1d2541);--soft:light-dark(#f2f5fd,#1b2240)}
+body.d-cahier header.sign{color:var(--ink);background-color:var(--paper);background-image:linear-gradient(90deg,transparent calc(max(4vw,16px) + 34px),var(--red) calc(max(4vw,16px) + 34px),var(--red) calc(max(4vw,16px) + 36px),transparent 0),repeating-linear-gradient(var(--paper) 0 31px,var(--line) 31px 32px),repeating-linear-gradient(var(--paper) 0 7px,var(--line2) 7px 8px)}
+body.d-cahier header.sign .wrap{padding-left:calc(max(4vw,16px) + 54px)}
+body.d-cahier header.sign h1{border:0;padding:0}
+body.d-cahier header.sign #count{background:none;color:var(--red);font-family:Caveat,cursive;font-size:24px;padding:0}
+body.d-cahier button,body.d-cahier a.btn{border-radius:10px;font-weight:400}
+body.d-cahier .ov{border-left:0;border-top:2px solid var(--line);background:none;border-radius:0;padding-left:0}
+body.d-cahier .lb{background:none;color:var(--pen);border:2px solid var(--pen)}
+/* Nuit */
+/* Schlicht */
+body.d-simple{--bg:#fff;--paper:#fff;--ink:#111;--mute:#666;--pen:#0057d9;--red:#d0021b;--line:#e3e3e3;--line2:#f0f0f0;--soft:#f6f6f6;font-family:Inter,system-ui,sans-serif}
+body.d-simple h1,body.d-simple h2,body.d-simple h3,body.d-simple .big,body.d-simple .pen,body.d-simple .ovt b,body.d-simple .tlh b,body.d-simple .zl a{font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em}
+body.d-simple .pen{font-size:17px;font-weight:600}
+body.d-simple header.sign{background:#fff;color:#111;border-bottom:1px solid var(--line)}
+body.d-simple header.sign h1{border:0;padding:0}
+body.d-simple header.sign #count{background:none;color:#666;font-family:Inter,sans-serif;font-weight:400;padding:0}
+body.d-simple .lb{background:#111;color:#fff}
+body.d-simple .ov{border-left:0;border-top:1px solid var(--line);background:none;border-radius:0;padding-left:0}
+body.d-simple .card,body.d-simple .drill{box-shadow:none}
+/* Bonbon */
+body.d-bonbon{--bg:#fff4e6;--paper:#ffffff;--ink:#3a2a1f;--mute:#8a6f5c;--pen:#ff6b4a;--red:#e5383b;--ok:#1f9d7a;--line:#ffd9b8;--line2:#ffe9d4;--soft:#ffecd9;--okbg:#dff5ec;--badbg:#ffe1df;--enamel:#ff6b4a}
+body.d-bonbon h1,body.d-bonbon h2,body.d-bonbon h3,body.d-bonbon .big,body.d-bonbon .pen,body.d-bonbon .ovt b,body.d-bonbon .tlh b,body.d-bonbon .zl a,body.d-bonbon .lb{font-family:Fredoka,system-ui,sans-serif;font-weight:600}
+body.d-bonbon header.sign h1{border:0;padding:0}
+body.d-bonbon header.sign #count{background:#ffc53d}
+body.d-bonbon button,body.d-bonbon a.btn,body.d-bonbon .card,body.d-bonbon .mi,body.d-bonbon .zl a,body.d-bonbon .tli,body.d-bonbon input[type=text],body.d-bonbon textarea,body.d-bonbon .sel select{border-radius:20px}
+body.d-bonbon .ov{border-left:0;border-radius:20px;padding-left:14px;border:2px solid var(--lc)}
+body.d-bonbon .card{border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+body.d-bonbon button:not(.ghost):not(.opt):not(.mi):not(.tlc):not(.tlt){box-shadow:0 3px 0 #c9452b}
+
+/* ---- Variante B: drei Spalten ---- */
+#side{display:none}
+.thh{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:4px 0 10px}.thh b{font:700 20px "Barlow Semi Condensed",sans-serif}.thh .muted{flex-basis:100%;font-size:14px}
+.thd{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:0 0 8px}.thd[open]{border-color:var(--pen)}
+.thd summary{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;font-weight:700;list-style:none}.thd summary::-webkit-details-marker{display:none}
+.thd .tlc{width:26px;height:26px;font-size:14px}.thd.done .tlc{background:var(--pen);border-color:var(--pen)}.thd.done summary span{opacity:.6}
+.thdb{padding:0 12px 12px;font-size:15px}
+@media(min-width:1100px){
+body.wide nav{border:0;box-shadow:none}body.wide nav .navrow{display:none}
+body.wide .app{grid-template-columns:230px minmax(0,1fr) minmax(320px,380px)}
+body.wide #side{display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;overflow:auto;padding:14px 10px 40px;border-right:1px solid var(--line);background:var(--soft)}
+body.wide #th{display:block;position:sticky;top:0;height:100vh;overflow:auto;background:var(--soft);border-left:1px solid var(--line);padding:10px 16px 80px;box-shadow:none;width:auto}
+body.wide #thx{display:none}
+body.wide main{padding-top:22px}
+body.wide .menu{position:fixed;top:0;left:230px;right:auto;width:min(720px,calc(100vw - 260px));max-height:100vh;border:1px solid var(--line);border-radius:0 0 12px 0}
+}
+#side a{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);padding:7px 10px;border-radius:8px;font-size:15px;min-height:40px}
+#side a .lb{margin-right:2px}
+#side a .sn{flex:1}
+#side a small{color:var(--mute);font-size:13px;margin-left:auto}
+#side a:hover{background:var(--paper)}
+#side a[aria-current]{background:var(--paper);box-shadow:inset 3px 0 0 var(--pen);font-weight:700}
+#side .sh{margin:14px 10px 4px;font-size:13px;font-weight:700;color:var(--mute)}
+#side button{margin:4px 10px;min-height:40px}
+
+#bd{display:none;position:fixed;inset:0;background:rgba(10,14,30,.45);z-index:19}
+body.side-open #bd,body.th-open:not(.wide) #bd{display:block}
+@media(max-width:1099px){
+body.side-open #side{display:flex;flex-direction:column;gap:2px;position:fixed;top:0;left:0;bottom:0;width:min(300px,86vw);z-index:20;overflow:auto;background:var(--soft);padding:14px 10px 40px;box-shadow:10px 0 30px rgba(0,0,0,.25);animation:sll .18s ease-out}
+body.th-open #th{position:fixed;top:0;right:0;bottom:0;width:min(440px,92vw);height:auto;z-index:20;display:block;box-shadow:-10px 0 30px rgba(0,0,0,.25);animation:slr .18s ease-out}
+body.th-open .app{grid-template-columns:minmax(0,1fr)!important}
+}
+@keyframes sll{from{transform:translateX(-100%)}to{transform:none}}@keyframes slr{from{transform:translateX(100%)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){#side,#th{animation:none!important}}
+.sclose{display:none}@media(max-width:1099px){.sclose{display:flex;align-self:flex-end;margin:0 4px 6px!important}}
+
+
+/* ---- Nuit calme ---- */
+body.d-nuit{color-scheme:dark;--tc:#f59eb3;--bg:#0f1322;--paper:#161b2e;--ink:#e8ebf5;--mute:#8e96b0;--pen:color-mix(in srgb,var(--tc) 72%,#fff);--red:#ff8086;--ok:#6fd8a0;--line:#262d48;--line2:#1c2238;--soft:#121728;--okbg:#13301f;--badbg:#3a1b25;--enamel:#0b0e1a;font-family:"Instrument Sans",system-ui,sans-serif;background:var(--bg)}
+body.d-nuit h1,body.d-nuit h2,body.d-nuit h3,body.d-nuit .big,body.d-nuit .ovt b,body.d-nuit .tlh b,body.d-nuit .thh b,body.d-nuit .card .q,body.d-nuit .drill .prompt{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:0}
+body.d-nuit h2{font-size:clamp(32px,4.4vw,44px);line-height:1.05}
+body.d-nuit .card .q{font-size:clamp(22px,2.6vw,27px);line-height:1.3}
+body.d-nuit .ovt b{font-size:22px;line-height:1.15}
+body.d-nuit .pen{font-family:"Instrument Sans",sans-serif;font-weight:700;font-size:13px;letter-spacing:.02em;color:var(--pen)}
+body.d-nuit header.sign{background:var(--enamel);border-bottom:1px solid var(--line)}
+body.d-nuit header.sign h1{border:0;padding:0;font-size:clamp(24px,3.4vw,32px)}
+body.d-nuit header.sign #count{background:none;color:#ffcd00;border:1px solid #4a4220;font-family:"Instrument Sans",sans-serif;font-size:14px}
+body.d-nuit nav{background:var(--bg);border-bottom:1px solid var(--line);box-shadow:none}
+body.d-nuit button,body.d-nuit a.btn{border-radius:999px;font-weight:600}
+body.d-nuit button:not(.ghost):not(.opt):not(.mi):not(.tlc):not(.tlt):not(.sclose),body.d-nuit a.btn,body.d-nuit #ub{background:var(--pen);color:#161020}
+body.d-nuit button.ghost,body.d-nuit .sclose{background:transparent;border:1px solid #3a4365;color:var(--ink)}
+body.d-nuit button.opt{background:var(--bg);border:1px solid #3a4365;color:var(--ink);border-radius:14px}
+body.d-nuit .card{background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:none;padding:24px 26px}
+body.d-nuit .drill,body.d-nuit .box{background:var(--paper);border:1px solid var(--line);border-radius:20px}
+body.d-nuit input[type=text],body.d-nuit textarea,body.d-nuit .sel select,body.d-nuit .thtop select{background:var(--bg);border:1px solid #3a4365;color:var(--ink);border-radius:12px}
+body.d-nuit input:focus,body.d-nuit textarea:focus{outline:2px solid var(--pen);outline-offset:1px}
+body.d-nuit .pbar{height:6px;background:var(--line2)}body.d-nuit .pbar i,body.d-nuit .meter i{background:var(--pen)}
+body.d-nuit .meter{background:var(--line2)}
+body.d-nuit .ov{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--lc);border-radius:16px}
+body.d-nuit .ovc{background:var(--bg)}
+body.d-nuit .seg{border:1px solid #3a4365;border-radius:999px}body.d-nuit .seg a{color:var(--ink)}body.d-nuit .seg a[aria-current]{background:var(--pen);color:#161020}
+body.d-nuit #side,body.d-nuit.wide #side{background:var(--enamel);border-right:1px solid var(--line)}
+body.d-nuit #side a{color:#c9cee0}body.d-nuit #side a:hover{background:#151a2c}body.d-nuit #side a[aria-current]{background:#1a2036;color:#fff;box-shadow:inset 3px 0 0 var(--pen)}
+body.d-nuit #th,body.d-nuit.wide #th,body.d-nuit .thtop{background:var(--soft)}
+body.d-nuit .thd,body.d-nuit .tli,body.d-nuit .mi{background:var(--paper);border:1px solid var(--line)}body.d-nuit .thd[open],body.d-nuit .tli.open{border-color:var(--pen)}
+body.d-nuit .tlc{border-color:#59628a}body.d-nuit .thd.done .tlc,body.d-nuit .tli.done .tlc{background:var(--pen);border-color:var(--pen);color:#161020}
+body.d-nuit .menu{background:var(--bg);border-color:var(--line)}
+body.d-nuit .fb.good b{color:var(--ok)}
+body.d-nuit .accents{background:var(--paper);border-top:1px solid var(--line)}body.d-nuit .accents button{background:var(--bg);color:var(--ink);border:1px solid #3a4365}
+body.d-nuit .th table td,body.d-nuit .th table th{border-color:var(--line)}
+body.d-nuit a{color:var(--pen)}
+body.d-nuit footer{color:var(--mute)}
+body.d-nuit .card .pen,body.d-nuit .card p.pen{font-size:14px!important;letter-spacing:.03em;margin-bottom:8px!important}
+
+/* ---- Phone first ---- */
+button,a,select,summary,.tlc{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:700px){
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+body:not([data-page=start]) header.sign{display:none}
+header.sign{padding:12px 0 10px}
+header.sign .hrow{flex-direction:column;align-items:flex-start;gap:6px}
+nav{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:15;border-top:1px solid var(--line);border-bottom:0;padding-bottom:env(safe-area-inset-bottom);background:var(--bg)}
+nav .navrow{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px 10px}
+nav .navrow .sp,nav .navrow>span[style]{display:none}
+nav .navrow button{justify-content:center;min-height:50px;font-size:15px;max-width:none;width:100%}
+#mcur{display:none}#mb::after{content:"Menü";font-weight:700}
+.menu{top:auto;bottom:100%;max-height:75vh;border-top:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -12px 30px rgba(0,0,0,.35)}
+body.typing nav{display:none}
+main{padding:18px 0 40px}
+.runhead{align-items:flex-start}
+.runhead .sel{width:100%}
+.ov{grid-template-columns:1fr 1fr;padding:12px}
+.ovc{padding:8px 10px;font-size:14px}
+.card{margin-top:10px}
+.row>button,.row>a.btn{min-height:48px}
+#rnav{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));background:var(--bg);padding:8px 0;margin-top:8px!important;z-index:5}
+body.typing #rnav{bottom:0}
+.accents{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.accents button{min-width:40px;min-height:42px}
+body.th-open #th{width:100vw}
+body.side-open #side{width:min(320px,88vw)}
+}
+
+/* ---- Jour (hell) ---- */
+body.d-nuit.d-jour{color-scheme:light;--bg:#ffffff;--paper:#ffffff;--ink:#161a2b;--mute:#5f6680;--pen:color-mix(in srgb,var(--tc) 62%,#000);--red:#c81e2c;--ok:#0f7a45;--line:#e2e5ee;--line2:#eef0f5;--soft:#f4f5f9;--okbg:#e6f5ec;--badbg:#fdeaec;--enamel:#f4f5f9}
+body.d-jour header.sign{background:#fff;color:var(--ink)}
+body.d-jour header.sign #count{color:#7a5f00;border-color:#e6d58a}
+body.d-jour button:not(.ghost):not(.opt):not(.mi):not(.tlc):not(.tlt):not(.sclose),body.d-jour a.btn,body.d-jour #ub,body.d-jour .seg a[aria-current]{background:var(--tc);color:var(--tct,#161020)}
+body.d-jour button.ghost,body.d-jour .sclose,body.d-jour button.opt,body.d-jour .seg{border-color:#cfd4e0}
+body.d-jour #side a{color:var(--ink)}body.d-jour #side a:hover{background:#fff}body.d-jour #side a[aria-current]{background:#fff;color:var(--ink)}
+body.d-jour .thd.done .tlc,body.d-jour .tli.done .tlc{background:var(--tc);border-color:var(--tc);color:var(--tct)}
+body.d-jour .tlc{border-color:#a7adbf}
+body.d-jour input[type=text],body.d-jour textarea,body.d-jour .sel select,body.d-jour .thtop select{background:#fff;border-color:#cfd4e0}
+body.d-jour .ovc{background:var(--soft)}
+body.d-jour .menu{box-shadow:0 12px 30px rgba(20,26,46,.15)}
+body.d-jour .card{box-shadow:0 1px 3px rgba(20,26,46,.06)}
+@media(max-width:700px){body.d-jour .menu{box-shadow:0 -12px 30px rgba(20,26,46,.15)}}
+</style>
+</head>
+<body>
+<header class="sign cahier"><div class="wrap hrow">
+  <h1>Examen de grammaire</h1>
+  <p class="pen red" id="count" style="margin:0"></p>
+</div></header>
+<nav><div class="navrow"><button class="ghost mbtn" id="mb" aria-expanded="false" aria-controls="menu"><span class="hb" aria-hidden="true">☰</span> <span id="mcur">Mein Stand</span></button><button class="mbtn" id="ub" aria-expanded="false" aria-controls="menu">Üben ▾</button><span style="flex:1"></span><button class="ghost" id="thb" aria-expanded="false" aria-controls="th">Theorie</button></div><div id="menu" class="menu" hidden></div></nav>
+<div class="app"><aside id="side" aria-label="Navigation"></aside><main><div class="wrap" id="view"></div></main>
+<aside id="th" aria-label="Theorie"><div class="thtop"><select id="thsel" aria-label="Thema"></select><button class="ghost" id="thx">Schliessen</button></div><div id="thbody" class="th"></div></aside></div>
+<div id="bd"></div><div class="accents" id="acc"></div>
+<footer><div class="wrap">Stoff aus deinen OneNote-Notizbüchern Französisch AlF KS1–KS4 (Fabrique à défis grammaticaux, 2. Quintal). Übungssätze teils aus euren Unterlagen, teils neu.</div></footer>
+
+<script>
+{
+/* ---------- verbs ---------- */
+const V={
+parler:{pp:'parlé',n:'parl',i:'parl',f:'parler',de:'sprechen'},finir:{pp:'fini',n:'finiss',i:'finiss',f:'finir',de:'beenden'},
+attendre:{pp:'attendu',n:'attend',i:'attend',f:'attendr',de:'warten'},manger:{pp:'mangé',n:'mange',i:'mang',f:'manger',de:'essen'},
+commencer:{pp:'commencé',n:'commenç',i:'commenc',f:'commencer',de:'beginnen'},acheter:{pp:'acheté',n:'achet',i:'achèt',f:'achèter',de:'kaufen'},
+appeler:{pp:'appelé',n:'appel',i:'appell',f:'appeller',de:'rufen'},envoyer:{pp:'envoyé',n:'envoy',i:'envoi',f:'enverr',de:'schicken'},
+choisir:{pp:'choisi',n:'choisiss',i:'choisiss',f:'choisir',de:'wählen'},vendre:{pp:'vendu',n:'vend',i:'vend',f:'vendr',de:'verkaufen'},
+aller:{pp:'allé',e:1,n:'all',f:'ir',sj:['aille','ailles','aille','allions','alliez','aillent'],de:'gehen'},
+venir:{pp:'venu',e:1,n:'ven',i:'vienn',f:'viendr',de:'kommen'},devenir:{pp:'devenu',e:1,n:'deven',i:'devienn',f:'deviendr',de:'werden'},
+partir:{pp:'parti',e:1,n:'part',i:'part',f:'partir',de:'weggehen'},sortir:{pp:'sorti',e:1,n:'sort',i:'sort',f:'sortir',de:'ausgehen'},
+arriver:{pp:'arrivé',e:1,n:'arriv',i:'arriv',f:'arriver',de:'ankommen'},naître:{pp:'né',e:1,n:'naiss',i:'naiss',f:'naîtr',de:'geboren werden'},
+mourir:{pp:'mort',e:1,n:'mour',i:'meur',f:'mourr',de:'sterben'},descendre:{pp:'descendu',e:1,n:'descend',i:'descend',f:'descendr',de:'hinuntergehen'},
+rester:{pp:'resté',e:1,n:'rest',i:'rest',f:'rester',de:'bleiben'},tomber:{pp:'tombé',e:1,n:'tomb',i:'tomb',f:'tomber',de:'fallen'},
+faire:{pp:'fait',n:'fais',f:'fer',sj:['fasse','fasses','fasse','fassions','fassiez','fassent'],de:'machen'},
+prendre:{pp:'pris',n:'pren',i:'prenn',f:'prendr',de:'nehmen'},mettre:{pp:'mis',n:'mett',i:'mett',f:'mettr',de:'legen'},
+dire:{pp:'dit',n:'dis',i:'dis',f:'dir',de:'sagen'},écrire:{pp:'écrit',n:'écriv',i:'écriv',f:'écrir',de:'schreiben'},
+lire:{pp:'lu',n:'lis',i:'lis',f:'lir',de:'lesen'},voir:{pp:'vu',n:'voy',i:'voi',f:'verr',de:'sehen'},
+croire:{pp:'cru',n:'croy',i:'croi',f:'croir',de:'glauben'},boire:{pp:'bu',n:'buv',i:'boiv',f:'boir',de:'trinken'},
+recevoir:{pp:'reçu',n:'recev',i:'reçoiv',f:'recevr',de:'erhalten'},devoir:{pp:'dû',n:'dev',i:'doiv',f:'devr',de:'müssen'},
+pouvoir:{pp:'pu',n:'pouv',f:'pourr',sj:['puisse','puisses','puisse','puissions','puissiez','puissent'],de:'können'},
+savoir:{pp:'su',n:'sav',f:'saur',sj:['sache','saches','sache','sachions','sachiez','sachent'],pr:'sachant',de:'wissen'},
+vouloir:{pp:'voulu',n:'voul',f:'voudr',sj:['veuille','veuilles','veuille','voulions','vouliez','veuillent'],de:'wollen'},
+avoir:{pp:'eu',n:'av',f:'aur',sj:['aie','aies','ait','ayons','ayez','aient'],pr:'ayant',de:'haben'},
+être:{pp:'été',n:'ét',f:'ser',sj:['sois','sois','soit','soyons','soyez','soient'],pr:'étant',de:'sein'},
+connaître:{pp:'connu',n:'connaiss',i:'connaiss',f:'connaîtr',de:'kennen'},vivre:{pp:'vécu',n:'viv',i:'viv',f:'vivr',de:'leben'},
+ouvrir:{pp:'ouvert',n:'ouvr',i:'ouvr',f:'ouvrir',de:'öffnen'},courir:{pp:'couru',n:'cour',i:'cour',f:'courr',de:'rennen'},
+tenir:{pp:'tenu',n:'ten',i:'tienn',f:'tiendr',de:'halten'}};
+const PER=['je','tu','il','elle','nous','vous','ils','elles'],PI=[0,1,2,2,3,4,5,5];
+const A={pres:['ai','as','a','avons','avez','ont'],imp:['avais','avais','avait','avions','aviez','avaient'],cond:['aurais','aurais','aurait','aurions','auriez','auraient']};
+const E={pres:['suis','es','est','sommes','êtes','sont'],imp:['étais','étais','était','étions','étiez','étaient'],cond:['serais','serais','serait','serions','seriez','seraient']};
+const IMP=['ais','ais','ait','ions','iez','aient'],FUT=['ai','as','a','ons','ez','ont'],SUB=['e','es','e','ions','iez','ent'];
+const join=(s,e)=>/ge$/.test(s)&&/^[ie]/.test(e)?s.slice(0,-1)+e:/ç$/.test(s)&&/^[ie]/.test(e)?s.slice(0,-1)+'c'+e:s+e;
+const agr=(pp,p)=>[[pp,pp+'e'],[pp,pp+'e'],[pp],[pp+'e'],[pp+'s',pp+'es'],[pp,pp+'e',pp+'s',pp+'es'],[pp+'s'],[pp+'es']][p];
+const comp=(k,v,p)=>v.e?agr(v.pp,p).map(x=>E[k][PI[p]]+' '+x):[A[k][PI[p]]+' '+v.pp];
+const TN={pc:'passé composé',imp:'imparfait',pqp:'plus-que-parfait',fut:'futur simple',cond:'conditionnel présent',condp:'conditionnel passé',subj:'subjonctif présent',ppr:'participe présent',ger:'gérondif'};
+function conj(inf,t,p){const v=V[inf],q=PI[p];
+ if(t==='pc')return comp('pres',v,p);if(t==='pqp')return comp('imp',v,p);if(t==='condp')return comp('cond',v,p);
+ if(t==='imp')return[join(v.n,IMP[q])];if(t==='fut')return[v.f+FUT[q]];if(t==='cond')return[v.f+IMP[q]];
+ if(t==='subj')return[v.sj?v.sj[q]:(q===3||q===4)?join(v.n,SUB[q]):v.i+SUB[q]];
+ const pr=v.pr||join(v.n,'ant');return t==='ppr'?[pr]:['en '+pr];}
+const RULE={pc:'Präsens von avoir/être + participe passé. Mit être: Angleichung an das Subjekt.',imp:'Stamm der nous-Form (Präsens) + -ais, -ais, -ait, -ions, -iez, -aient. Ausnahme: être → ét-.',
+pqp:'Imparfait von avoir/être + participe passé.',fut:'Infinitiv (bei -re ohne e) bzw. unregelmässiger Stamm + -ai, -as, -a, -ons, -ez, -ont.',
+cond:'Futur-Stamm + Imparfait-Endungen (-ais, -ais, -ait, -ions, -iez, -aient).',condp:'Conditionnel présent von avoir/être + participe passé.',
+subj:'Stamm der ils-Form −ent + -e, -es, -e, -ions, -iez, -ent (nous/vous vom nous-Stamm). Unregelmässig: être, avoir, aller, faire, pouvoir, savoir, vouloir.',
+ppr:'nous-Form Präsens −ons + -ant. Ausnahmen: étant, ayant, sachant.',ger:'en + participe présent.'};
+
+/* ---------- content ---------- */
+const LINE={passe:["1","#ffcd00","#1a1a1a"],hypo:["4","#c04191","#fff"],subj:["7","#f59eb3","#1a1a1a"],indirect:["9","#b6bd00","#1a1a1a"],passif:["11","#8d5e2a","#fff"],relatifs:["14","#62259d","#fff"],gerondif:["6","#6eca97","#1a1a1a"]};
+const lb=(id,big)=>{const l=LINE[id];return l?`<span class="lb${big?" lbb":""}" style="--lc:${l[1]};--lt:${l[2]}" aria-hidden="true">${l[0]}</span>`:""};
+const TOPICS=[
+{id:'passe',nav:'Temps du passé',title:'Les temps du passé',sub:'passé composé, imparfait, plus-que-parfait',drill:['pc','imp','pqp'],
+goal:'Tu sais former le passé composé, l’imparfait et le plus-que-parfait et tu sais quand employer quel temps (inkl. accord du participe passé).',
+theory:`<h3>Bildung</h3><div class="scroll"><table><tr><th>Zeit</th><th>Bildung</th><th>Beispiel</th></tr>
+<tr><td>passé composé</td><td>avoir/être (Präsens) + participe passé</td><td>j’ai parlé · elle est partie</td></tr>
+<tr><td>imparfait</td><td>nous-Form Präsens −ons + -ais, -ais, -ait, -ions, -iez, -aient</td><td>nous finissons → je finissais · être → j’étais</td></tr>
+<tr><td>plus-que-parfait</td><td>avoir/être (imparfait) + participe passé</td><td>j’avais parlé · elle était partie</td></tr></table></div>
+<p>Achtung Schreibweise: manger → je mangeais / nous mangions; commencer → je commençais / nous commencions.</p>
+<h3>avoir oder être?</h3><p><b>être</b> bei den Bewegungs-/Zustandsverben (Merkwort <i>DR &amp; MRS VANDERTRAMP</i>): devenir, revenir, monter, rester, sortir, venir, aller, naître, descendre, entrer, rentrer, tomber, retourner, arriver, mourir, partir – und bei <b>allen reflexiven Verben</b> (se lever → je me suis levé). Alle anderen: <b>avoir</b>.</p>
+<h3>Accord du participe passé</h3><ul><li>Mit <b>être</b>: Angleichung an das Subjekt → <i>Elles sont arrivées.</i></li>
+<li>Mit <b>avoir</b>: keine Angleichung an das Subjekt, <b>aber</b> an ein <b>vorangestelltes direktes Objekt</b> (COD: que, la, les, l’) → <i>la lettre que j’ai écrite · ces films, je les ai vus</i>.</li></ul>
+<h3>Passé composé oder imparfait?</h3><div class="scroll"><table><tr><th>passé composé – Vordergrund</th><th>imparfait – Hintergrund</th></tr>
+<tr><td>einmalige, abgeschlossene Handlung; Handlungskette; neu eintretende Handlung</td><td>Beschreibung, Zustand, Gefühle, Gewohnheit, andauernde Handlung</td></tr>
+<tr><td>soudain, tout à coup, un jour, une fois, mardi dernier, à huit heures, une heure après, d’abord … ensuite … puis … enfin</td><td>d’habitude, souvent, toujours, chaque jour, tous les matins, le lundi (= montags), avant, autrefois, pendant que</td></tr></table></div>
+<p>Bild: Das imparfait <i>läuft</i>, das passé composé <i>schlägt ein</i>: <i>Je lisais quand le téléphone a sonné.</i><br>Plus-que-parfait = Vorvergangenheit: Es war schon vorher passiert. <i>Quand je suis arrivé, le film avait déjà commencé.</i></p>
+<p class="muted">Passé simple (Literatur, Les Misérables!) nur erkennen: il parla, il finit, il fut, il eut, il fit, il vint, ils furent.</p>`},
+{id:'hypo',nav:'Si-Sätze',title:'Les phrases hypothétiques',sub:'si + 3 Typen, futur, conditionnel I und II',drill:['fut','cond','condp'],
+goal:'Tu sais former le futur simple, le conditionnel présent et passé et tu sais employer les trois types de phrases hypothétiques.',
+theory:`<div class="scroll"><table><tr><th>Typ</th><th>si-Satz</th><th>Hauptsatz</th><th>Beispiel</th></tr>
+<tr><td>1 · real</td><td>si + présent</td><td>futur simple / présent / impératif</td><td>Si tu révises, tu réussiras.</td></tr>
+<tr><td>2 · irreal Gegenwart</td><td>si + imparfait</td><td>conditionnel présent</td><td>Si j’avais le temps, je voyagerais.</td></tr>
+<tr><td>3 · irreal Vergangenheit</td><td>si + plus-que-parfait</td><td>conditionnel passé</td><td>Si tu avais révisé, tu aurais réussi.</td></tr></table></div>
+<p><b>Nie</b> futur oder conditionnel im si-Satz! <i>Si j’aurais</i> ist immer falsch. si + il → <b>s’il</b> (aber: si elle).</p>
+<p>Gemischt (Vergangenheit → Folge jetzt): <i>Si j’avais dormi, je ne serais pas fatigué maintenant.</i> (si + pqp → conditionnel présent)</p>
+<h3>Bildung</h3><p><b>Futur simple</b>: Infinitiv (bei -re ohne e) + -ai, -as, -a, -ons, -ez, -ont → parlerai, finirai, prendrai.<br>
+Unregelmässige Stämme: être <b>ser-</b>, avoir <b>aur-</b>, aller <b>ir-</b>, faire <b>fer-</b>, venir <b>viendr-</b>, voir <b>verr-</b>, pouvoir <b>pourr-</b>, vouloir <b>voudr-</b>, savoir <b>saur-</b>, devoir <b>devr-</b>, falloir <b>faudr-</b>, envoyer <b>enverr-</b>, courir <b>courr-</b>, mourir <b>mourr-</b>, recevoir <b>recevr-</b>, tenir <b>tiendr-</b>; acheter → achèterai, appeler → appellerai.</p>
+<p><b>Conditionnel présent</b> = Futur-Stamm + Imparfait-Endungen → je serais, tu aurais, il irait, nous ferions.<br>
+<b>Conditionnel passé</b> = avoir/être im conditionnel + participe passé → j’aurais réussi, elle serait venue.<br>Euer Merksatz für -er-Verben: 1. Person Präsens + -rai → j’achète → j’achèterai, j’appelle → j’appellerai, je jette → je jetterai.</p><h3>Die 5 Verwendungen des conditionnel (KS3)</h3><div class="scroll"><table><tr><td>un désir (Wunsch)</td><td>J’aimerais être en vacances.</td></tr><tr><td>une supposition (Vermutung)</td><td>Serait-il malade ?</td></tr><tr><td>un conseil (Ratschlag)</td><td>À sa place, je ferais … / Tu devrais …</td></tr><tr><td>une possibilité (Möglichkeit)</td><td>Peut-être la suite deviendrait plus intéressante.</td></tr><tr><td>une demande (höfliche Bitte)</td><td>Est-ce que tu pourrais venir au tableau ?</td></tr></table></div>`},
+{id:'subj',nav:'Subjonctif',title:'Le subjonctif',sub:'Bildung und subjonctif oder indicatif?',drill:['subj'],
+goal:'Tu sais former le subjonctif présent (aussi les verbes irréguliers) et tu sais décider s’il faut le subjonctif ou l’indicatif.',
+theory:`<h3>Bildung (subjonctif présent)</h3><p>ils-Form Präsens −ent + <b>-e, -es, -e, -ions, -iez, -ent</b>. nous/vous nehmen den Stamm der nous-Form: ils viennent → que je vienne, mais que nous venions.</p>
+<div class="scroll"><table><tr><th>être</th><th>avoir</th><th>aller</th><th>faire</th><th>pouvoir</th><th>savoir</th><th>vouloir</th></tr>
+<tr><td>sois, sois, soit, soyons, soyez, soient</td><td>aie, aies, ait, ayons, ayez, aient</td><td>aille, ailles, aille, allions, alliez, aillent</td><td>fasse … fassions</td><td>puisse … puissions</td><td>sache … sachions</td><td>veuille … voulions, vouliez, veuillent</td></tr></table></div>
+<p>Ebenso: falloir → qu’il faille, pleuvoir → qu’il pleuve.</p>
+<h3>Wann subjonctif? (nach que)</h3><ul>
+<li><b>Wille, Wunsch</b>: vouloir que, souhaiter que, aimer que, préférer que, exiger que, demander que</li>
+<li><b>Gefühl, Bewertung</b>: être content / triste / fier / surpris que, avoir peur que, avoir honte que, regretter que, ça m’énerve que, je trouve bien / normal / bizarre que, c’est dommage / une chance que, il est incroyable que</li>
+<li><b>Notwendigkeit, Urteil</b>: il faut que, il est important / nécessaire / normal que, il vaut mieux que</li>
+<li><b>Zweifel, Möglichkeit</b>: douter que, craindre que, il est possible que, il se peut que, <b>il semble que</b>, <b>il est peu probable que</b>, <b>ne pas penser / ne pas croire que</b>, ne pas être sûr que, penser que? (Frage)</li>
+<li><b>Konjunktionen</b>: bien que, quoique, malgré que, pour que, afin que, avant que, jusqu’à ce que, à condition que, sans que, à moins que, de peur que</li></ul><p class="muted">Liste nach eurem Blatt „Déclencheurs du subjonctif et de l’indicatif“ (KS3).</p>
+<h3>Indicatif bleibt bei</h3><p>Sicherheit und Meinung (bejaht): je pense que, je crois que, il est sûr / certain / <b>vrai</b> / évident / <b>probable</b> que, il paraît que, il me semble que, <b>j’espère que</b> (!) · parce que, pendant que, <b>après que</b> (!), dès que, depuis que, quand, si.</p>
+<p>Gleiches Subjekt → Infinitiv: <i>Je veux partir</i> (nicht: je veux que je parte) · <i>avant de partir</i>, <i>pour réussir</i>.</p>`},
+{id:'indirect',nav:'Discours indirect',title:'Le discours indirect',sub:'Zeitverschiebung, Fragen, Befehle, Zeitangaben',drill:null,
+goal:'Tu sais transformer le discours direct en discours indirect au présent et au passé (temps, pronoms, questions, impératif, indications de temps).',
+theory:`<p>Einleitendes Verb im <b>Präsens</b> → keine Zeitverschiebung: <i>Il dit qu’il est fatigué.</i><br>Einleitendes Verb in der <b>Vergangenheit</b> (il a dit, il disait …) → Zeitverschiebung:</p>
+<div class="scroll"><table><tr><th>discours direct</th><th>discours indirect</th><th>Beispiel (… il a dit)</th></tr>
+<tr><td>présent</td><td>imparfait</td><td>« J’aime le chocolat. » → qu’il aimait le chocolat</td></tr>
+<tr><td>passé composé</td><td>plus-que-parfait</td><td>« J’ai fait … » → qu’il avait fait …</td></tr>
+<tr><td>futur simple</td><td>conditionnel présent</td><td>« Je mangerai … » → qu’il mangerait …</td></tr>
+<tr><td>futur composé (aller + inf.)</td><td>allait + infinitif</td><td>« Je vais acheter … » → qu’il allait acheter …</td></tr>
+<tr><td>futur antérieur</td><td>conditionnel passé</td><td>« J’aurai fini. » → qu’il aurait fini</td></tr>
+<tr><td>impératif</td><td>de + infinitif</td><td>« Range ta chambre ! » → de ranger sa chambre</td></tr>
+<tr><td>imparfait, plus-que-parfait, conditionnel, subjonctif</td><td>bleiben gleich</td><td>« J’aimerais … » → qu’il aimerait …</td></tr></table></div>
+<h3>Fragen</h3><div class="scroll"><table><tr><th>direkt</th><th>indirekt</th></tr>
+<tr><td>est-ce que / Intonationsfrage</td><td>si</td></tr><tr><td>qui est-ce qui / qui est-ce que</td><td>qui</td></tr>
+<tr><td>qu’est-ce qui</td><td>ce qui</td></tr><tr><td>qu’est-ce que / que</td><td>ce que</td></tr>
+<tr><td>où, quand, comment, pourquoi, combien, à qui, de quoi …</td><td>bleiben (ohne est-ce que!)</td></tr></table></div>
+<h3>Zeitangaben (bei Vergangenheit)</h3><div class="scroll"><table>
+<tr><td>aujourd’hui → ce jour-là</td><td>hier → la veille</td><td>demain → le lendemain</td></tr>
+<tr><td>avant-hier → deux jours plus tôt</td><td>après-demain → le surlendemain / deux jours plus tard</td><td>ici → là</td></tr>
+<tr><td>prochain → suivant</td><td>dernier → précédent</td><td>dans une heure → une heure plus tard</td></tr>
+<tr><td>il y a une semaine → une semaine avant</td><td>ce soir → ce soir-là</td><td>maintenant → à ce moment-là</td></tr></table></div>
+<p>Pronomen und Begleiter anpassen: « Je range <b>ma</b> chambre » → il a dit qu’<b>il</b> rangeait <b>sa</b> chambre. Einleitende Verben variieren: dire, expliquer, raconter, avouer, affirmer, annoncer, ajouter, répondre, demander, vouloir savoir, se demander.</p>`},
+{id:'passif',nav:'Voix passive',title:'La voix passive',sub:'être + participe passé (+ par)',drill:null,
+goal:'Tu sais mettre une phrase active au passif (à tous les temps) et inversement, avec l’accord du participe passé.',
+theory:`<p>Das direkte Objekt (COD) des Aktivsatzes wird Subjekt. <b>être</b> steht in der Zeit des Aktivverbs, das participe passé wird an das neue Subjekt angeglichen. Der Handelnde wird mit <b>par</b> angeschlossen (bei Gefühl/Zustand oft <b>de</b>: aimé de, respecté de, couvert de). Bei <b>on</b> fällt der Handelnde weg.</p>
+<div class="scroll"><table><tr><th>Zeit (aktiv)</th><th>passiv</th></tr>
+<tr><td>présent: on publie le livre</td><td>le livre <b>est publié</b></td></tr>
+<tr><td>passé composé: on a publié</td><td>il <b>a été publié</b></td></tr>
+<tr><td>imparfait: on publiait</td><td>il <b>était publié</b></td></tr>
+<tr><td>plus-que-parfait: on avait publié</td><td>il <b>avait été publié</b></td></tr>
+<tr><td>futur simple: on publiera</td><td>il <b>sera publié</b></td></tr>
+<tr><td>conditionnel: on publierait / aurait publié</td><td>il <b>serait publié</b> / <b>aurait été publié</b></td></tr>
+<tr><td>subjonctif: qu’on publie</td><td>qu’il <b>soit publié</b></td></tr></table></div>
+<p>Beispiel aus euren Unterlagen: <i>Ces quelques mots bouleverseraient ma vie.</i> → <i>Ma vie serait bouleversée par ces quelques mots.</i><br>Nur Verben mit direktem Objekt können ins Passiv. Alternativen im Französischen: on, se faire + Infinitiv, reflexiv (<i>ce livre se vend bien</i>).</p>
+<p><b>Achtung:</b> « été » bleibt immer unverändert (<i>Elles ont été invitées</i>). Mit « par » nur, wenn der Handelnde wichtig ist (<i>peint par Picasso</i>); unbekannt oder unwichtig → ohne (<i>Ma voiture a été volée</i>). Nur Verben mit <b>COD</b>: appeler qn → <i>Il a été appelé</i> ✓, aber téléphoner <b>à</b> qn → nicht <i>Il est téléphoné</i>, sondern <i>On lui a téléphoné</i>.</p>`},
+{id:'relatifs',nav:'Pronoms relatifs',title:'Les pronoms relatifs',sub:'qui, que, où, dont, lequel, ce qui / ce que',drill:null,
+goal:'Tu sais relier deux phrases avec qui, que, où, dont, lequel (auquel, duquel …) et ce qui / ce que / ce dont.',
+theory:`<div class="scroll"><table><tr><th>Pronomen</th><th>ersetzt</th><th>Beispiel</th></tr>
+<tr><td><b>qui</b></td><td>Subjekt</td><td>J’ai un ami qui joue au football.</td></tr>
+<tr><td><b>que / qu’</b></td><td>direktes Objekt (COD)</td><td>Voici le film que je regarde. (→ Accord: la clé que j’ai utilisée)</td></tr>
+<tr><td><b>où</b></td><td>Ort <i>oder Zeit</i></td><td>la ville où j’habite · le jour où je suis né</td></tr>
+<tr><td><b>dont</b></td><td>Ergänzung mit <b>de</b></td><td>le livre dont je parle (parler de) · un roman dont l’auteur est célèbre</td></tr>
+<tr><td><b>lequel</b> …</td><td>nach Präposition (Sachen, oft auch Personen)</td><td>le stylo avec lequel j’écris</td></tr>
+<tr><td>ce qui / ce que / ce dont</td><td>„das, was“</td><td>Dis-moi ce qui te fait peur. · Je comprends ce que tu dis. · Ce dont j’ai besoin, c’est …</td></tr></table></div>
+<h3>lequel nach Präposition</h3><div class="scroll"><table><tr><th></th><th>m. sg.</th><th>f. sg.</th><th>m. pl.</th><th>f. pl.</th></tr>
+<tr><td>à +</td><td>auquel</td><td>à laquelle</td><td>auxquels</td><td>auxquelles</td></tr>
+<tr><td>de +</td><td>duquel</td><td>de laquelle</td><td>desquels</td><td>desquelles</td></tr>
+<tr><td>avec, pour, sur, sans …</td><td>lequel</td><td>laquelle</td><td>lesquels</td><td>lesquelles</td></tr></table></div>
+<p><b>dont oder duquel?</b> dont, wenn <i>de</i> direkt vom Verb/Adjektiv abhängt (avoir besoin de, être fier de, se souvenir de, parler de). <b>duquel / de laquelle</b> nach zusammengesetzten Präpositionen: près de, à côté de, au milieu de, en face de → <i>la maison près de laquelle j’habite</i>. Bei Personen nach Präposition geht auch <b>qui</b>: <i>la fille à qui j’ai écrit</i>.</p>`},
+{id:'gerondif',nav:'Gérondif',title:'Gérondif et participe présent',sub:'en + -ant oder nur -ant?',drill:['ppr','ger'],
+goal:'Tu sais former le gérondif et le participe présent et tu sais transformer des phrases avec ces formes (et inversement).',
+theory:`<h3>Bildung</h3><p><b>Participe présent</b>: nous-Form Präsens −ons + <b>-ant</b>: nous parlons → parlant, nous finissons → finissant, nous faisons → faisant.<br>
+Ausnahmen: être → <b>étant</b>, avoir → <b>ayant</b>, savoir → <b>sachant</b>.<br><b>Gérondif</b>: <b>en</b> + participe présent → en parlant.<br>
+Vorzeitigkeit: <b>ayant / étant + participe passé</b> → <i>Ayant fini ses devoirs, Léa est sortie. · Étant arrivée tôt, elle a attendu.</i> Verneinung: <i>Ne sachant pas quoi répondre …</i></p>
+<div class="scroll"><table><tr><th>gérondif (en + -ant)</th><th>participe présent (-ant)</th></tr>
+<tr><td>Gleichzeitigkeit: <i>Il écoute de la musique en travaillant.</i></td><td>ersetzt einen Relativsatz mit qui: <i>Les élèves parlant français …</i> (= qui parlent)</td></tr>
+<tr><td>Art und Weise / Mittel: <i>On apprend en lisant.</i></td><td>Grund: <i>Étant fatiguée, Salomé est rentrée tôt.</i> (= comme elle était fatiguée)</td></tr>
+<tr><td>Bedingung: <i>En prenant le train, vous serez à Lyon ce soir.</i> (= si vous prenez)</td><td>eher Schriftsprache, unveränderlich</td></tr>
+<tr><td>gleiches Subjekt in beiden Teilen!</td><td>bezieht sich auf das Nomen davor</td></tr></table></div>
+<p>tout en + gérondif = Gegensatz: <i>Tout en travaillant beaucoup, il fait du sport.</i></p><h3>Bemerkungen aus eurer Theorie (KS3)</h3><ul><li>Das participe présent ist <b>unveränderlich</b> und braucht immer eine <b>Ergänzung</b>: <i>Daria chantant une chanson traverse la rue</i> (nicht nur: Daria chantant traverse …).</li><li>Es steht mit allen Zeiten: <i>Étant fatiguée, Doria ne sort pas / n’est pas sortie / ne sortira pas.</i></li><li>Vor allem Schriftsprache.</li><li>Verneinung umschliesst die Form, Pronomen (y, en, me …) stehen davor: <i>N’étant pas fatiguée, Doria sort. · Ne m’intéressant pas aux films d’horreur, je regarde des comédies.</i></li><li>-cer / -ger: lançant, nageant.</li></ul>`}
+];
+
+const DATA=`
+#passe
+@Passé composé oder imparfait?
+f|Quand j'étais petit, je ___ (jouer) souvent au foot.|jouais|Gewohnheit früher (souvent) → imparfait.
+f|Hier soir, nous ___ (regarder) un film.|avons regardé|Einmalige, abgeschlossene Handlung (hier soir) → passé composé.
+f|Il ___ (pleuvoir) quand nous sommes sortis.|pleuvait|Hintergrund/Situation → imparfait.
+f|Soudain, le téléphone ___ (sonner).|a sonné|soudain = neu eintretende Handlung → passé composé.
+f|D'habitude, elle ___ (prendre) le bus.|prenait|d'habitude → imparfait.
+f|Je dormais quand ma sœur ___ (rentrer).|est rentrée|Die Handlung „schlägt ein“ → passé composé, être-Verb → Angleichung (sœur → -e).
+f|En 2020, ils ___ (déménager) à Genève.|ont déménagé|Datierte, abgeschlossene Handlung → passé composé.
+f|Le ciel ___ (être) gris et il faisait froid.|était|Beschreibung → imparfait.
+f|Pendant que je ___ (faire) mes devoirs, mon frère jouait.|faisais|pendant que + andauernde Handlung → imparfait.
+f|Ce jour-là, Jean Valjean ___ (voler) les chandeliers de l'évêque.|a volé|Einmalige Handlung → passé composé.
+f|Autrefois, les gens ___ (écrire) beaucoup de lettres.|écrivaient|autrefois → imparfait (nous écrivons → écriv-).
+f|Tout à coup, nous ___ (entendre) un cri.|avons entendu|tout à coup → passé composé.
+f|Cosette ___ (avoir) peur dans la forêt sombre.|avait|Gefühl/Zustand → imparfait.
+f|D'abord il a ouvert la porte, ensuite il ___ (entrer).|est entré|Handlungskette → passé composé; entrer mit être.
+@Plus-que-parfait
+f|Quand je suis arrivé, le film ___ (commencer) déjà.|avait commencé|Schon vorher passiert → plus-que-parfait.
+f|Elle m'a rendu le livre que je lui ___ (prêter).|avais prêté|Vorvergangenheit. Kein Accord: COD „que“ = le livre (m. sg.).
+f|Nous étions fatigués parce que nous ___ (marcher) toute la journée.|avions marché|Vorher passiert → plus-que-parfait.
+f|Il a raconté qu'il ___ (partir) très tôt.|était parti|partir mit être → était parti.
+f|Ils sont arrivés à la gare, mais le train ___ (partir).|était parti|Der Zug war schon weg → plus-que-parfait.
+f|J'ai retrouvé la clé que j'___ (perdre) la veille.|avais perdue|Vorangestelltes COD que = la clé (f.) → perdue.
+f|Elle ___ (ne jamais voir) la mer avant ce voyage.|n'avait jamais vu|Verneinung umschliesst das Hilfsverb: n'avait jamais vu.
+f|Les élèves avaient appris le vocabulaire que la prof leur ___ (donner).|avait donné|Kein Accord: que = le vocabulaire (m. sg.).
+@Accord du participe passé
+c|Les lettres que j'ai ___ hier sont parties. (écrire)|écrit;écrits;écrite;écrites|écrites|COD „que“ = les lettres (f. pl.) steht vor avoir → écrites.
+c|Elle est ___ hier soir. (sortir)|sorti;sortie;sortis|sortie|être → Angleichung an elle.
+c|Nous avons ___ des pommes. (manger)|mangé;mangés;mangées|mangé|COD steht nach dem Verb → keine Angleichung.
+c|Ces films, je les ai ___ deux fois. (voir)|vu;vus;vues|vus|les = ces films (m. pl.) steht davor → vus.
+c|Ils se sont ___ tôt. (lever)|levé;levés;levées|levés|Reflexiv → être → Angleichung an ils.
+c|Marie et Léa sont ___ en retard. (arriver)|arrivé;arrivés;arrivées|arrivées|être → f. pl.
+c|Quelle robe as-tu ___ ? (choisir)|choisi;choisie;choisis|choisie|COD quelle robe steht davor → choisie.
+c|Elles ont ___ le train. (prendre)|pris;prises;prise|pris|avoir, COD danach → keine Angleichung.
+@Text: Vacances en Guadeloupe (aus euren Unterlagen)
+f|L'année dernière, nous ___ (arriver) à l'aéroport un samedi à 10 heures.|sommes arrivés;sommes arrivées|Handlung → passé composé; arriver mit être → arrivés.
+f|L'avion ___ (devoir) normalement partir à 13 heures.|devait|Plan/Hintergrund → imparfait.
+f|Mais à 10 heures et demie, je ___ (découvrir) un problème.|ai découvert|Neu eintretende Handlung → passé composé.
+f|J'___ (acheter) les billets sur Internet trois mois avant …|avais acheté|Vorvergangenheit (trois mois avant) → plus-que-parfait.
+f|… mais je les ___ (oublier) sur la table de la cuisine !|avais oubliés|Vorvergangenheit; les = les billets (m. pl.) davor → oubliés.
+f|Je ___ (ne pas savoir) quoi faire.|ne savais pas|Zustand → imparfait.
+f|Nous ___ (avoir) peur de ne pas pouvoir partir.|avions;avons eu|Gefühl → imparfait (passé composé möglich, wenn als Reaktion gemeint).
+f|Heureusement, nous ___ (trouver) un accès à Internet à l'aéroport.|avons trouvé|Handlung → passé composé.
+#hypo
+@Phrases hypothétiques
+f|Si tu ___ (réviser) toutes les phrases hypothétiques, tu réussiras ton examen.|révises|Typ 1: si + présent.
+f|Si tu révises bien, tu ___ (réussir) l'examen.|réussiras|Typ 1: Hauptsatz im futur simple.
+f|Si j'___ (avoir) plus de temps, je lirais Les Misérables en entier.|avais|Typ 2: si + imparfait.
+f|Si j'avais plus d'argent, je ___ (voyager) au Canada.|voyagerais|Typ 2: conditionnel présent.
+f|Si nous ___ (partir) plus tôt, nous n'aurions pas raté le train.|étions partis;étions parties|Typ 3: si + plus-que-parfait (partir mit être).
+f|Si elle avait su la vérité, elle ___ (ne pas venir).|ne serait pas venue|Typ 3: conditionnel passé, venir mit être → venue.
+f|S'il ___ (faire) beau demain, nous irons au lac.|fait|Typ 1: si + présent.
+f|Si vous ___ (être) à ma place, que feriez-vous ?|étiez|Typ 2: si + imparfait.
+f|Si on m'avait invité, j'___ (aller) à la fête.|serais allé;serais allée|Typ 3: conditionnel passé (aller mit être).
+f|Si tu as faim, ___ (prendre) un sandwich ! (impératif)|prends|Typ 1 mit Imperativ.
+f|Si Jean Valjean n'avait pas volé de pain, il ___ (ne pas aller) au bagne.|ne serait pas allé|Typ 3: conditionnel passé.
+f|Si je ___ (pouvoir), je t'aiderais.|pouvais|Typ 2: si + imparfait.
+f|Si les élèves ___ (savoir) la réponse, ils lèveraient la main.|savaient|Typ 2: si + imparfait.
+f|Si tu m'avais appelé, je t'___ (aider).|aurais aidé|Typ 3: conditionnel passé.
+f|Si nous gagnons le match, nous ___ (faire) la fête.|ferons|Typ 1: futur (faire → fer-).
+f|Si j'avais écouté le prof, je ___ (comprendre) mieux maintenant.|comprendrais|Gemischt: Vergangenheit → Folge jetzt → conditionnel présent.
+f|Si tu ___ (venir) demain, on pourra réviser ensemble.|viens|Typ 1: si + présent.
+f|Si elle ___ (ne pas manquer) le bus, elle serait arrivée à l'heure.|n'avait pas manqué|Typ 3: si + plus-que-parfait.
+c|Si j'___ le temps, je viendrais.|aurais;avais;aurai|avais|Nie conditionnel/futur nach si!
+c|Si tu viens, je ___ content.|serais;serai;étais|serai|Typ 1: si + présent → futur.
+c|___ il pleut, nous restons à la maison.|Si;S'|S'|si + il → s'il.
+@Die 5 Verwendungen des conditionnel
+c|J'aimerais partir en vacances.|un désir;une supposition;un conseil;une possibilité;une demande|un désir|Wunsch.
+c|Le prof a l'air bizarre… Serait-il malade ?|un désir;une supposition;un conseil;une possibilité;une demande|une supposition|Vermutung.
+c|À ta place, je réviserais le subjonctif.|un désir;une supposition;un conseil;une possibilité;une demande|un conseil|Ratschlag.
+c|Est-ce que vous pourriez fermer la fenêtre ?|un désir;une supposition;un conseil;une possibilité;une demande|une demande|Höfliche Bitte.
+c|Peut-être tu pourrais boire un café.|un désir;une supposition;un conseil;une possibilité;une demande|une possibilité|Möglichkeit.
+c|Ils devraient jouer au foot avant qu'il pleuve.|un désir;une supposition;un conseil;une possibilité;une demande|un conseil|Ratschlag (devoir im conditionnel).
+c|Nous aimerions manger un gâteau.|un désir;une supposition;un conseil;une possibilité;une demande|un désir|Wunsch.
+c|Selon la radio, le ministre serait malade.|un désir;une supposition;un conseil;une possibilité;une demande|une supposition|Unbestätigte Information = Vermutung.
+#subj
+@Subjonctif bilden
+f|Il faut que tu ___ (faire) tes devoirs.|fasses|il faut que → subjonctif; faire → fass-.
+f|Je veux que nous ___ (aller) au cinéma.|allions|Wunsch → subjonctif; nous → allions.
+f|Je suis heureux que vous ___ (être) ici.|soyez|Gefühl → subjonctif.
+f|Il est important que vous ___ (savoir) la vérité.|sachiez|Urteil → subjonctif; savoir → sach-.
+f|Le prof explique la règle pour que tout le monde la ___ (comprendre).|comprenne|pour que → subjonctif; ils comprennent → comprenn-.
+f|Attends-moi jusqu'à ce que je ___ (revenir).|revienne|jusqu'à ce que → subjonctif.
+f|Il est possible qu'elle ___ (pouvoir) le faire.|puisse|Möglichkeit → subjonctif.
+f|Je doute que ce film ___ (plaire) à mes parents.|plaise|douter que → subjonctif.
+f|Nous partirons avant qu'il ne ___ (faire) nuit.|fasse|avant que → subjonctif (ne explétif).
+f|Elle regrette que tu ne ___ (vouloir) pas venir.|veuilles|Gefühl → subjonctif; vouloir → veuill-.
+f|Il faut qu'ils ___ (prendre) le train de 8 heures.|prennent|il faut que → subjonctif.
+f|C'est dommage que vous ___ (ne pas avoir) le temps.|n'ayez pas|Gefühl → subjonctif; avoir → ayez.
+f|J'ai peur qu'il ne ___ (être) trop tard.|soit|avoir peur que → subjonctif.
+f|À condition que tu ___ (finir) tes devoirs, tu peux sortir.|finisses|à condition que → subjonctif.
+f|Ma mère exige que je ___ (mettre) la table.|mette|exiger que → subjonctif.
+f|Bien qu'il ___ (pleuvoir), nous sortons.|pleuve|bien que → subjonctif.
+f|Je souhaite que tu ___ (recevoir) une bonne note.|reçoives|Wunsch → subjonctif; ils reçoivent.
+f|Il vaut mieux que nous ___ (partir) maintenant.|partions|il vaut mieux que → subjonctif.
+@Subjonctif oder indicatif?
+f|Je pense qu'il ___ (avoir) raison.|a|Bejahte Meinung → indicatif.
+f|Je ne pense pas qu'il ___ (avoir) raison.|ait|Verneinte Meinung = Zweifel → subjonctif.
+f|J'espère que tu ___ (venir) demain.|viendras;viens|espérer que → indicatif (!).
+f|Il est certain qu'elle ___ (pouvoir) le faire.|peut|Gewissheit → indicatif.
+f|Je crois que nous ___ (devoir) partir.|devons|Bejahte Meinung → indicatif.
+f|Je travaille parce que je ___ (vouloir) réussir.|veux|parce que → indicatif.
+f|Il est évident que tu ___ (connaître) la réponse.|connais|Gewissheit → indicatif.
+f|Pensez-vous qu'il ___ (dire) la vérité ?|dise|Frage mit penser → Zweifel → subjonctif.
+f|Il est probable qu'il ___ (pleuvoir) demain.|pleuvra|probable → indicatif (possible → subjonctif).
+f|Après que tu ___ (partir), j'ai rangé la cuisine.|étais parti;étais partie|après que → indicatif (!).
+@Auslöser erkennen
+c|bien que …|Subjonctif;Indicatif|Subjonctif|Konjunktion des Zugeständnisses.
+c|parce que …|Subjonctif;Indicatif|Indicatif|Grund = Tatsache.
+c|je ne pense pas que …|Subjonctif;Indicatif|Subjonctif|Verneinte Meinung.
+c|j'espère que …|Subjonctif;Indicatif|Indicatif|Typische Falle: espérer → indicatif.
+c|après que …|Subjonctif;Indicatif|Indicatif|après que → indicatif, avant que → subjonctif.
+c|avant que …|Subjonctif;Indicatif|Subjonctif|Noch nicht geschehen.
+c|il est probable que …|Subjonctif;Indicatif|Indicatif|Hohe Wahrscheinlichkeit gilt als sicher.
+c|il est possible que …|Subjonctif;Indicatif|Subjonctif|Möglichkeit.
+c|je suis sûr que …|Subjonctif;Indicatif|Indicatif|Gewissheit.
+c|pour que …|Subjonctif;Indicatif|Subjonctif|Zweck.
+c|pendant que …|Subjonctif;Indicatif|Indicatif|Zeitangabe, Tatsache.
+c|il paraît que …|Subjonctif;Indicatif|Indicatif|Information.
+c|à condition que …|Subjonctif;Indicatif|Subjonctif|Bedingung.
+c|je doute que …|Subjonctif;Indicatif|Subjonctif|Zweifel.
+c|il vaut mieux que …|Subjonctif;Indicatif|Subjonctif|Urteil.
+c|dès que …|Subjonctif;Indicatif|Indicatif|Zeitangabe.
+c|je regrette que …|Subjonctif;Indicatif|Subjonctif|Gefühl.
+c|il me semble que …|Subjonctif;Indicatif|Indicatif|Meinung (bejaht).
+c|il semble que …|Subjonctif;Indicatif|Subjonctif|Steht auf eurem Blatt bei den Zweifeln (anders als il me semble que).
+c|il est peu probable que …|Subjonctif;Indicatif|Subjonctif|Zweifel (aber: il est probable que → indicatif).
+c|il est vrai que …|Subjonctif;Indicatif|Indicatif|Gewissheit.
+c|je trouve normal que …|Subjonctif;Indicatif|Subjonctif|Bewertung → subjonctif.
+c|ça m’énerve que …|Subjonctif;Indicatif|Subjonctif|Gefühl.
+c|nous ne sommes pas sûrs que …|Subjonctif;Indicatif|Subjonctif|Verneinte Gewissheit = Zweifel.
+c|malgré que …|Subjonctif;Indicatif|Subjonctif|Konjunktion wie bien que.
+#indirect
+@Discours direct → indirect
+f|Il a dit : « Je suis fatigué. » → Il a dit qu'il ___ fatigué.|était|présent → imparfait.
+f|Elle a dit : « J'ai perdu mes clés. » → Elle a dit qu'elle ___ ses clés.|avait perdu|passé composé → plus-que-parfait.
+f|Il a annoncé : « Je partirai demain. » → Il a annoncé qu'il ___ le lendemain.|partirait|futur → conditionnel présent.
+f|Elle a expliqué : « Je vais acheter du pain. » → Elle a expliqué qu'elle ___ acheter du pain.|allait|futur composé → allait + infinitif.
+f|Le prof a ordonné : « Fermez vos livres ! » → Le prof nous a ordonné ___ fermer nos livres.|de|impératif → de + infinitif.
+f|Ma mère m'a dit : « Range ta chambre ! » → Ma mère m'a dit de ___ ma chambre.|ranger|impératif → de + infinitif.
+f|Il m'a demandé : « Est-ce que tu viens ? » → Il m'a demandé ___ je venais.|si|est-ce que → si.
+f|Elle a demandé : « Qu'est-ce que tu fais ? » → Elle a demandé ___ je faisais.|ce que|qu'est-ce que → ce que.
+f|Il a demandé : « Qu'est-ce qui se passe ? » → Il a demandé ___ se passait.|ce qui|qu'est-ce qui → ce qui.
+f|Il a demandé : « Qui est-ce qui a gagné ? » → Il a demandé ___ avait gagné.|qui|qui est-ce qui → qui.
+f|Elle a voulu savoir : « Où est-ce que tu habites ? » → Elle a voulu savoir ___ j'habitais.|où|Fragewort bleibt, est-ce que fällt weg.
+f|Il a dit : « Je suis venu hier. » → Il a dit qu'il était venu ___.|la veille|hier → la veille.
+f|Elle a dit : « Je pars aujourd'hui. » → Elle a dit qu'elle partait ___.|ce jour-là|aujourd'hui → ce jour-là.
+f|Il a dit : « Je reviendrai la semaine prochaine. » → Il a dit qu'il reviendrait la semaine ___.|suivante|prochain → suivant.
+f|Le narrateur a dit : « Je suis recalé. » → Le narrateur a dit qu'il ___ recalé.|était|présent → imparfait.
+f|Il a avoué : « J'aurais dû réussir sans peine. » → Il a avoué qu'il ___ réussir sans peine.|aurait dû|conditionnel passé bleibt.
+f|Il a dit : « Je reviendrai l'année prochaine. » → Il a dit qu'il ___ l'année suivante.|reviendrait|futur → conditionnel.
+f|Il s'est demandé : « Comment est-ce arrivé ? » → Il s'est demandé comment c'___ arrivé.|était|passé composé → plus-que-parfait (c'était arrivé).
+f|Elle a dit : « Je ne crois pas que tu saches nager. » → Elle a dit qu'elle ne croyait pas que je ___ nager.|sache|Subjonctif bleibt, nur der Auslöser ändert sich.
+f|Il a dit : « Je voulais partir. » → Il a dit qu'il ___ partir.|voulait|imparfait bleibt.
+f|Elle a dit : « J'aimerais voyager. » → Elle a dit qu'elle ___ voyager.|aimerait|conditionnel bleibt.
+f|Le prof dit : « Le test sera facile. » → Le prof dit que le test ___ facile.|sera|Einleitung im Präsens → keine Zeitverschiebung!
+f|Il a dit : « J'aurai fini à midi. » → Il a dit qu'il ___ fini à midi.|aurait|futur antérieur → conditionnel passé.
+@Ganze Sätze umformen
+t|Paul a dit : « Je vais au cinéma ce soir. »|Paul a dit qu'il allait au cinéma ce soir-là.;Paul a dit qu'il allait au cinéma ce soir.|présent → imparfait; ce soir → ce soir-là.
+t|Marie a demandé à Luc : « Est-ce que tu as fini ton travail ? »|Marie a demandé à Luc s'il avait fini son travail.|si + il → s'il; passé composé → plus-que-parfait; ton → son.
+t|Le narrateur a dit : « Demain, j'irai me réinscrire en classe de terminale. »|Le narrateur a dit que le lendemain, il irait se réinscrire en classe de terminale.;Le narrateur a dit que le lendemain il irait se réinscrire en classe de terminale.;Le narrateur a dit qu'il irait se réinscrire en classe de terminale le lendemain.|demain → le lendemain; futur → conditionnel; me → se.
+t|La mère a dit à ses enfants : « Ne faites pas de bruit ! »|La mère a dit à ses enfants de ne pas faire de bruit.|Verneinter Imperativ → de ne pas + infinitif.
+t|Il m'a demandé : « Pourquoi est-ce que tu ris ? »|Il m'a demandé pourquoi je riais.|Fragewort bleibt, est-ce que fällt weg; présent → imparfait.
+#passif
+@Aktiv → Passiv
+f|Un collectionneur a acheté ce portrait. → Ce portrait ___ par un collectionneur.|a été acheté|passé composé → a été + participe passé.
+f|On examinait les documents. → Les documents ___.|étaient examinés|imparfait → étaient + pp (m. pl.).
+f|Les spécialistes publieront les résultats. → Les résultats ___ par les spécialistes.|seront publiés|futur → seront + pp.
+f|Les héritiers avaient caché les bijoux. → Les bijoux ___ par les héritiers.|avaient été cachés|plus-que-parfait → avaient été + pp.
+f|Le jeune garçon harcelait la voisine. → La voisine ___ par le jeune garçon.|était harcelée|imparfait; Angleichung an la voisine.
+f|Ces mots bouleverseraient ma vie. → Ma vie ___ par ces mots.|serait bouleversée|conditionnel → serait + pp (f.).
+f|On a adopté le jeune garçon. → Le jeune garçon ___.|a été adopté|on → kein „par“.
+f|Le chat mange la souris. → La souris ___ par le chat.|est mangée|présent → est + pp (f.).
+f|Victor Hugo a écrit Les Misérables. → Les Misérables ___ par Victor Hugo.|ont été écrits|passé composé, m. pl.
+f|La police arrêtera les voleurs. → Les voleurs ___ par la police.|seront arrêtés|futur → seront + pp.
+f|Javert poursuit Jean Valjean. → Jean Valjean ___ par Javert.|est poursuivi|présent → est + pp.
+f|On avait invité les filles. → Les filles ___.|avaient été invitées|plus-que-parfait, f. pl.
+f|Il faut qu'on répare la voiture. → Il faut que la voiture ___.|soit réparée|subjonctif → soit + pp.
+f|Tout le monde respecte ce professeur. → Ce professeur est respecté ___ tout le monde.|de;par|Bei Gefühl/Haltung oft „de“ (par ist auch möglich).
+f|La neige couvre les montagnes. → Les montagnes sont couvertes ___ neige.|de|Zustand → „de“ (couvert de).
+f|On aurait vendu la maison. → La maison ___.|aurait été vendue|conditionnel passé → aurait été + pp.
+f|Le directeur signe le contrat. → Le contrat ___ par le directeur.|est signé|présent → est + pp (aus Jeu 2 eurer Präsentation).
+f|Les pompiers ont sauvé le chien. → Le chien ___ par les pompiers.|a été sauvé|passé composé → a été + pp.
+f|Ma grand-mère préparait les repas. → Les repas ___ par ma grand-mère.|étaient préparés|imparfait → étaient + pp (m. pl.).
+f|Les élèves présenteront les projets. → Les projets ___ par les élèves.|seront présentés|futur → seront + pp.
+f|On a volé mon vélo. → Mon vélo ___.|a été volé|on → kein Agent (pas de « par »).
+@Passiv → Aktiv
+f|La lettre a été écrite par Marie. → Marie ___ la lettre.|a écrit|Zeit von être (a été) = passé composé.
+f|Les élèves seront interrogés par le prof. → Le prof ___ les élèves.|interrogera|sera → futur.
+f|Le vase était cassé par les enfants. → Les enfants ___ le vase.|cassaient|était → imparfait.
+f|Les chandeliers avaient été volés par Valjean. → Valjean ___ les chandeliers.|avait volé|avaient été → plus-que-parfait.
+@Aktiv oder Passiv? (Jeu 1 aus eurer Präsentation)
+c|Le chat mange la souris.|Actif;Passif|Actif|Das Subjekt führt die Handlung aus.
+c|Le match est gagné par la Suisse.|Actif;Passif|Passif|être + participe passé + par.
+c|La maison a été construite en 1990.|Actif;Passif|Passif|a été + pp = passé composé im Passiv.
+c|Elle est partie à Paris.|Actif;Passif|Actif|Falle: est partie = passé composé aktiv. partir hat kein COD.
+c|Les élèves ont fini les exercices.|Actif;Passif|Actif|avoir + pp = passé composé aktiv.
+c|Les fenêtres seront fermées par le concierge.|Actif;Passif|Passif|seront + pp = futur im Passiv.
+c|Nous sommes arrivés en retard.|Actif;Passif|Actif|arriver bildet das passé composé mit être, hat aber kein COD → aktiv.
+c|Le voleur a été arrêté hier.|Actif;Passif|Passif|a été + pp.
+@Quiz (Jeu 3 aus eurer Präsentation)
+c|Les lettres ___ par la secrétaire hier.|sont écrit;ont été écrites;ont été écrits|ont été écrites|passé composé (hier); Angleichung f. pl.; « été » bleibt immer gleich.
+c|Quelle phrase est correcte ?|Marie est téléphonée.;On a téléphoné à Marie.;Marie a été téléphonée.|On a téléphoné à Marie.|téléphoner à qn hat ein COI → kein Passiv möglich.
+c|Trouve l'erreur : « La pizza sera mangé par les enfants. »|sera → est;mangé → mangée;par → pour|mangé → mangée|Das participe passé wird an la pizza (f.) angeglichen.
+c|Demain, le maire ouvrira la piscine. → Passif ?|La piscine est ouverte …;La piscine sera ouverte …;La piscine serait ouverte …|La piscine sera ouverte …|ouvrira = futur → sera.
+#relatifs
+@qui, que, où oder dont?
+c|J'ai un ami ___ joue au football.|qui;que;où;dont|qui|Subjekt → qui.
+c|Voici le film ___ je regarde.|qui;que;où;dont|que|COD → que.
+c|Voici la ville ___ j'habite.|qui;que;où;dont|où|Ort → où.
+c|Voici le livre ___ je parle.|qui;que;où;dont|dont|parler de → dont.
+c|Le jour ___ je suis né, il neigeait.|qui;que;où;dont|où|Zeit → où.
+c|La fille ___ tu as rencontrée est ma cousine.|qui;que;où;dont|que|COD (rencontrer qn) → que.
+c|C'est un roman ___ l'auteur est célèbre.|qui;que;où;dont|dont|l'auteur du roman → dont.
+c|Le stylo ___ j'ai besoin est sur la table.|qui;que;où;dont|dont|avoir besoin de → dont.
+c|Jean Valjean est un homme ___ la société a condamné.|qui;que;où;dont|que|COD → que (la société ist das Subjekt).
+c|Le musée ___ nous sommes allés était fermé.|qui;que;où;dont|où|Ort → où.
+c|C'est le résultat ___ je suis fier.|qui;que;où;dont|dont|être fier de → dont.
+c|Les chandeliers ___ l'évêque lui a donnés sont en argent.|qui;que;où;dont|que|COD → que (→ donnés).
+c|Cosette est l'enfant ___ Valjean s'occupe.|qui;que;où;dont|dont|s'occuper de → dont.
+c|La personne ___ parle est mon prof.|qui;que;où;dont|qui|Subjekt von parle → qui.
+c|Les vacances ___ je me souviens étaient en Bretagne.|qui;que;où;dont|dont|se souvenir de → dont.
+c|L'année ___ j'ai commencé le lycée, j'ai déménagé.|qui;que;où;dont|où|Zeit → où.
+@lequel, auquel, duquel, ce qui / ce que
+f|Voici le projet ___ je participe. (participer à)|auquel|à + lequel = auquel.
+f|Voici les questions ___ je réponds. (répondre à)|auxquelles|à + lesquelles = auxquelles.
+f|Voici la maison près de ___ j'habite.|laquelle|près de → de laquelle (nicht dont).
+f|C'est le stylo avec ___ j'écris.|lequel|avec + lequel.
+f|La table sur ___ tu as posé le livre est cassée.|laquelle|sur + laquelle (f. sg.).
+f|Le parc au milieu ___ se trouve la fontaine est joli.|duquel|au milieu de + lequel = duquel.
+f|Les raisons pour ___ il est parti restent un mystère.|lesquelles|pour + lesquelles (f. pl.).
+f|L'immeuble en face ___ j'habite est neuf.|duquel|en face de + lequel = duquel.
+f|La fille à ___ j'ai écrit s'appelle Léa.|qui;laquelle|Person nach Präposition → qui (oder laquelle).
+f|Dis-moi ___ te fait peur.|ce qui|„das, was“ als Subjekt → ce qui.
+f|Je ne comprends pas ___ tu dis.|ce que|„das, was“ als Objekt → ce que.
+f|___ j'ai besoin, c'est de vacances.|Ce dont|avoir besoin de → ce dont.
+f|Les amis avec ___ je pars en vacances sont sympas.|lesquels;qui|avec + lesquels (Personen: auch qui).
+f|C'est une question à ___ je n'ai pas pensé.|laquelle|penser à → à laquelle.
+@Zwei Sätze verbinden
+t|Je connais une fille. Elle chante très bien.|Je connais une fille qui chante très bien.|elle = Subjekt → qui.
+t|Voici le livre. Je t'ai parlé de ce livre.|Voici le livre dont je t'ai parlé.|parler de → dont.
+t|C'est la ville. Je suis né dans cette ville.|C'est la ville où je suis né.;C'est la ville où je suis née.|Ort → où.
+t|J'ai lu le roman. Tu m'as prêté ce roman.|J'ai lu le roman que tu m'as prêté.|COD → que.
+t|Voici l'ordinateur. Je travaille avec cet ordinateur.|Voici l'ordinateur avec lequel je travaille.|avec + lequel.
+t|Lucas est le suspect. Le sac de ce suspect est rouge.|Lucas est le suspect dont le sac est rouge.|le sac du suspect → dont.
+#gerondif
+@Formen einsetzen
+f|On apprend en ___ (lire).|lisant|nous lisons → lisant.
+f|Les élèves ___ (parler) français progressent vite.|parlant|Ersetzt „qui parlent“ → participe présent.
+f|___ (être) malade, il est resté à la maison.|Étant|Ausnahme: être → étant.
+f|Elle s'est blessée en ___ (faire) du ski.|faisant|nous faisons → faisant.
+f|___ (savoir) la réponse, il a levé la main.|Sachant|Ausnahme: savoir → sachant.
+f|___ (avoir) fini ses devoirs, Léa est sortie.|Ayant|ayant + participe passé = vorzeitig.
+f|Il est tombé en ___ (courir).|courant|nous courons → courant.
+f|En ___ (manger) trop vite, on a mal au ventre.|mangeant|nous mangeons → mangeant (e bleibt!).
+f|Nous avons vu un homme ___ (porter) un grand chapeau.|portant|Ersetzt „qui portait“ → participe présent.
+f|En ___ (commencer) tôt, tu finiras plus vite.|commençant|nous commençons → commençant.
+f|___ (ne pas savoir) quoi faire, il est parti.|Ne sachant pas|Verneinung umschliesst das participe.
+f|Tout en ___ (travailler) beaucoup, il trouve le temps de faire du sport.|travaillant|tout en + gérondif = Gegensatz.
+f|En ___ (choisir) bien tes mots, tu convaincras le jury.|choisissant|nous choisissons → choisissant.
+f|___ (arriver) en retard, elle a raté le début du film. (vorzeitig)|Étant arrivée|être-Verb: étant + pp, Angleichung an elle.
+@Gérondif oder participe présent? (aus Spiel 2)
+t|On voit notre chien qui court dans le jardin.|On voit notre chien courant dans le jardin.|Relativsatz → participe présent.
+t|Marc a sauté et s'est tordu la cheville.|En sautant, Marc s'est tordu la cheville.;Marc s'est tordu la cheville en sautant.|Gleichzeitig, gleiches Subjekt → gérondif.
+t|Voici notre maire. Il a mis son écharpe tricolore pour le mariage.|Voici notre maire ayant mis son écharpe tricolore pour le mariage.|Vorzeitig → ayant + pp.
+t|Si vous prenez le train, vous serez à Lyon ce soir.|En prenant le train, vous serez à Lyon ce soir.|Bedingung → gérondif.
+t|Camille s'est cassé la jambe pendant qu'elle faisait du ski.|Camille s'est cassé la jambe en faisant du ski.|Gleichzeitigkeit → gérondif.
+t|Une jeune femme qui travaille chez un dentiste s'est présentée pour travailler chez nous.|Une jeune femme travaillant chez un dentiste s'est présentée pour travailler chez nous.|Relativsatz → participe présent.
+t|Comme cette serveuse est très sympathique, elle reçoit de gros pourboires.|Étant très sympathique, cette serveuse reçoit de gros pourboires.|Grund → participe présent.
+t|Si on fait de la gymnastique, on aura moins de maladies.|En faisant de la gymnastique, on aura moins de maladies.|Bedingung → gérondif.
+t|Nous commençons à manger et écoutons les informations en même temps.|Nous commençons à manger en écoutant les informations.|Gleichzeitigkeit → gérondif.
+t|Comme Clara et Hugo étaient mariés, ils pouvaient voyager autour du monde.|Étant mariés, Clara et Hugo pouvaient voyager autour du monde.|Grund → participe présent.
+t|Comme Léa connaît bien la ville, elle nous sert de guide.|Connaissant bien la ville, Léa nous sert de guide.|Grund → participe présent.
+t|Les candidats qui attendent devant la salle sont nerveux.|Les candidats attendant devant la salle sont nerveux.|Relativsatz → participe présent.
+t|Si vous lisez les consignes attentivement, vous éviterez les erreurs.|En lisant les consignes attentivement, vous éviterez les erreurs.|Bedingung → gérondif.
+t|Comme Paul ne savait pas quoi répondre, il est resté silencieux.|Ne sachant pas quoi répondre, Paul est resté silencieux.|Grund + Verneinung → ne sachant pas.
+t|Les élèves qui ont terminé leur examen peuvent sortir.|Les élèves ayant terminé leur examen peuvent sortir.|Vorzeitig → ayant + pp.
+t|Comme elle était fatiguée, Salomé est rentrée tôt.|Étant fatiguée, Salomé est rentrée tôt.|Grund → participe présent.
+t|Il a appris de nouveaux mots pendant qu'il regardait des films français.|Il a appris de nouveaux mots en regardant des films français.|Gleichzeitigkeit → gérondif.
+t|Comme j'avais retrouvé une ancienne photographie dans un tiroir, j'étais très ému.|Ayant retrouvé une ancienne photographie dans un tiroir, j'étais très ému.;J'étais très ému ayant retrouvé une ancienne photographie dans un tiroir.|Grund + vorzeitig → ayant + pp (Examensaufgabe aus euren Unterlagen).
+t|Quand j'ai aperçu la lumière au fond du couloir, je me suis arrêté net.|En apercevant la lumière au fond du couloir, je me suis arrêté net.|Gleichzeitig → gérondif.
+t|En feuilletant les lettres, je repensais à ce qu'on m'avait raconté. (→ anderer Nebensatz)|Pendant que je feuilletais les lettres, je repensais à ce qu'on m'avait raconté.;Quand je feuilletais les lettres, je repensais à ce qu'on m'avait raconté.|Umgekehrt: gérondif → pendant que + imparfait.
+t|Je lui explique les raisons m'ayant conduit à revenir dans cette maison. (→ Relativsatz)|Je lui explique les raisons qui m'ont conduit à revenir dans cette maison.|participe → qui + passé composé.
+`;
+
+/* parse */
+const SETS={};let cur,curSet;
+DATA.trim().split('\n').forEach(l=>{l=l.trim();if(!l)return;
+ if(l[0]==='#'){cur=l.slice(1);SETS[cur]=[];return}
+ if(l[0]==='@'){curSet={title:l.slice(1),items:[]};SETS[cur].push(curSet);return}
+ const p=l.split('|');const it={t:p[0],q:p[1]};
+ if(it.t==='c'){it.opts=p[2].split(';');it.a=[p[3]];it.h=p[4]}else{it.a=p[2].split(';');it.h=p[3]}
+ it.st=curSet.title;it.id=cur+'-'+SETS[cur].length+'-'+curSet.items.length;curSet.items.push(it)});
+
+/* ---------- state ---------- */
+let ST={};try{ST=JSON.parse(localStorage.getItem('fp-v1')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('fp-v1',JSON.stringify(ST))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().replace(/[’‘`´]/g,"'").replace(/[«»"]/g,'').replace(/œ/g,'oe').replace(/\s*'\s*/g,"'").replace(/[.!?;,:]+/g,' ').replace(/\s+/g,' ').trim();
+const flat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const strip=s=>s.replace(/^(que |qu')/,'').replace(/^(je |j'|tu |il |elle |on |nous |vous |ils |elles )/,'');
+function judge(input,answers,loose){const u=norm(input);if(!u)return 'empty';
+ const opts=answers.map(norm);const us=loose?[u,strip(u)]:[u];
+ if(opts.some(a=>us.includes(a)))return 'ok';
+ if(opts.some(a=>us.map(flat).includes(flat(a))))return 'near';return 'bad'}
+function topicScore(id){let ok=0,n=0;(SETS[id]||[]).forEach(s=>s.items.forEach(it=>{n++;if(ST[it.id]===1)ok++}));return{ok,n}}
+
+/* ---------- render ---------- */
+const view=document.getElementById('view');
+const ROUTES=[{id:'start',nav:'Mein Stand'},{id:'formen',nav:'Formen üben'},...TOPICS,{id:'quiz',nav:'Gemischtes Quiz'}];
+const TYPES={f:{nav:"Lückentext",d:"Die richtige Form in die Lücke schreiben"},c:{nav:"Multiple Choice",d:"Aus zwei bis vier Möglichkeiten wählen"},t:{nav:"Sätze umformen",d:"Ganze Sätze umschreiben, z. B. ins Passiv oder in die indirekte Rede"}};
+const EXTRA={formen:"Konjugationstabellen",blitz:"Blitz-Formen",quiz:"Gemischtes Quiz",fehler:"Fehler wiederholen","typ-f":TYPES.f.nav,"typ-c":TYPES.c.nav,"typ-t":TYPES.t.nav,start:"Mein Stand"};
+const allItems=()=>{const p=[];Object.values(SETS).forEach(ss=>ss.forEach(s=>p.push(...s.items)));return p};
+let menuOn=null;
+function curLabel(r){if(r==="zeiten")return "Zeiten";if(/^zeit-/.test(r))return TN[r.slice(5)]||"Zeiten";if(/^(formen|blitz)-/.test(r))return (r[0]==="f"?"Tabelle · ":"Blitz · ")+(TN[r.split("-")[1]]||"");const id=r.replace(/-theorie$/,"");const t=TOPICS.find(x=>x.id===id);return t?t.nav+(r.endsWith("-theorie")?" · Theorie":" · Üben"):(EXTRA[r]||"Mein Stand")}
+function renderNav(r){document.getElementById("mcur").textContent=curLabel(r);closeMenu()}
+function closeMenu(){menuOn=null;const m=document.getElementById("menu");m.hidden=true;document.getElementById("mb").setAttribute("aria-expanded",false);document.getElementById("ub").setAttribute("aria-expanded",false)}
+function openMenu(which){if(menuOn===which){closeMenu();return}menuOn=which;const m=document.getElementById("menu"),r=location.hash.slice(1)||"start",cur=h=>h===r?' aria-current="page"':"";
+ document.getElementById("mb").setAttribute("aria-expanded",which.startsWith("hb"));document.getElementById("ub").setAttribute("aria-expanded",which==="ueben");
+ if(which==="hb"||which.startsWith("hb:")){const sub=which.split(":")[1]||"";const back=`<button class="ghost mback" data-sub="">‹ Menü</button>`;
+  const row=(h,b,d,extra)=>`<a class="mi" href="#${h}"${cur(h)}><b>${b}</b>${d?`<small>${d}</small>`:""}${extra?`<em>${extra}</em>`:""}</a>`;
+  const sm=(k,b,d)=>`<button class="mi msub" data-sub="${k}"><b>${b} ›</b><small>${d}</small></button>`;
+  if(!sub)m.innerHTML=`<div class="mg mone">${row("start","Mein Stand","Was du schon verstanden und geübt hast")}${sm("zeiten","Zeiten","Alle Zeiten antippen: Bildung, Gebrauch, üben")}${sm("themen","Themen","Theorie und Aufgaben pro Prüfungsthema")}${sm("uebungen","Übungen","Lückentext, Multiple Choice, Umformen, Quiz …")}${sm("design","Design","Aussehen der Seite wählen")}</div>`;
+  else if(sub==="zeiten")m.innerHTML=back+`<p class="mh">Zeiten</p><div class="mg">${row("zeiten","Übersicht aller Zeiten","")}${Object.keys(TN).map(t=>row("zeit-"+t,TN[t],RULE[t])).join("")}</div>`;
+  else if(sub==="design"){m.innerHTML=back+`<p class="mh">Design wählen</p><div class="mg">${DESIGNS.map(d=>`<button class="mi dpick${d.id===curDesign?" on":""}" data-d="${d.id}"><span class="dsw">${d.c.map(c=>`<i style="background:${c}"></i>`).join("")}</span><b>${d.n}${d.id===curDesign?" ✓":""}</b><small>${d.d}</small></button>`).join("")}</div>`;
+   m.querySelectorAll(".dpick").forEach(b=>b.onclick=e=>{e.stopPropagation();setDesign(b.dataset.d);menuOn=null;openMenu("hb:design")});bindSub(m);m.hidden=false;return}
+  else if(sub==="themen")m.innerHTML=back+`<p class="mh">Themen</p>${TOPICS.map(t=>{const th=thScore(t),ex=topicScore(t.id);return `<div class="mt"><span class="mtt">${lb(t.id)}${t.title}</span><a href="#${t.id}-theorie"${cur(t.id+"-theorie")}>Theorie <small>${th.ok}/${th.n}</small></a><a href="#${t.id}"${cur(t.id)}>Üben <small>${ex.ok}/${ex.n}</small></a></div>`}).join("")}`;
+  else {menuOn=null;openMenu("ueben");m.insertAdjacentHTML("afterbegin",back);menuOn="hb:uebungen";bindSub(m);return}
+  bindSub(m);m.hidden=false;return}
+ else{const all=allItems(),cnt=k=>all.filter(x=>x.t===k).length,fx=all.filter(x=>ST[x.id]===0).length;
+  const card=(h,b,d,n)=>`<a class="mi" href="#${h}"${cur(h)}><b>${b}</b><small>${d}</small>${n!=null?`<em>${n}</em>`:""}</a>`;
+  m.innerHTML=`<p class="mh">Formen</p><div class="mg">${card("formen","Konjugationstabellen","Ein Verb, eine Zeit, alle Personen ausfüllen")}${card("blitz","Blitz-Formen","Eine Form nach der anderen, Zeiten frei wählbar")}</div>
+<p class="mh">Übungssorten (alle Themen)</p><div class="mg">${["f","c","t"].map(k=>card("typ-"+k,TYPES[k].nav,TYPES[k].d,cnt(k)+" Aufgaben")).join("")}${card("quiz","Gemischtes Quiz","20 zufällige Aufgaben, wie eine Probe")}${card("fehler","Fehler wiederholen","Nur was du falsch hattest",fx?fx+" offen":"keine")}</div>
+<p class="mh">Nach Thema</p><div class="mg">${TOPICS.map(t=>{const ex=topicScore(t.id);return card(t.id,lb(t.id)+t.nav,t.sub,ex.ok+"/"+ex.n)}).join("")}</div>`}
+ m.hidden=false}
+function bindSub(m){m.querySelectorAll("[data-sub]").forEach(b=>b.onclick=e=>{e.stopPropagation();menuOn=null;openMenu(b.dataset.sub?"hb:"+b.dataset.sub:"hb")})}
+const DESIGNS=[{id:"nuit",n:"Nuit calme",d:"Dunkel und weich, Serifenschrift, Themenfarbe leuchtet",c:["#0f1322","#161b2e","#f59eb3","#ffcd00"]},{id:"jour",n:"Jour (hell)",d:"Wie Nuit calme, aber hell für den Tag",c:["#ffffff","#f4f5f9","#f59eb3","#161a2b"]},{id:"metro",n:"Métro",d:"Pariser Métro: Linienfarben, Stationsschild",c:["#1f2f73","#ffcd00","#c04191","#6eca97"]},
+{id:"cahier",n:"Cahier",d:"Französisches Schulheft mit Linien und rotem Rand",c:["#ffffff","#2340a8","#d62839","#c9d6f2"]},
+{id:"simple",n:"Schlicht",d:"Weiss, schwarz, ein Blau, keine Ablenkung",c:["#ffffff","#111111","#0057d9","#e5e5e5"]},
+{id:"bonbon",n:"Bonbon",d:"Verspielt, runde Formen, warme Farben",c:["#fff4e6","#ff6b4a","#ffc53d","#2fb8a6"]}];
+const sysMode=matchMedia("(prefers-color-scheme: light)").matches?"jour":"nuit";let curDesign=sysMode;try{curDesign=localStorage.getItem("fp-design2")||sysMode}catch(e){}
+function setDesign(id){curDesign=id;document.body.className=document.body.className.replace(/(^| )d-[a-z]+/g," ").trim();document.body.classList.add("d-"+id);if(id==="jour")document.body.classList.add("d-nuit");try{localStorage.setItem("fp-design2",id)}catch(e){}const tm=document.querySelector("meta[name=theme-color]");if(tm)tm.content=id==="jour"?"#ffffff":"#0b0e1a";document.querySelectorAll(".modebtn").forEach(b=>b.textContent=id==="jour"?"☾ Dunkel":"☀ Hell")}
+function toggleMode(){setDesign(curDesign==="jour"?"nuit":"jour")}
+function renderType(k){const items=allItems().filter(x=>x.t===k);runner(items,{title:TYPES[k].nav,sub:TYPES[k].d+" · alle Themen"})}
+function renderFehler(){const items=allItems().filter(x=>ST[x.id]===0);if(!items.length){view.innerHTML=`<h2>Fehler wiederholen</h2><p>Im Moment hast du keine falschen Aufgaben. Üb ein Thema oder mach das Quiz, dann landen Fehler hier.</p><p><a class="btn" href="#quiz">Gemischtes Quiz →</a></p>`;return}runner(items,{title:"Fehler wiederholen",sub:"Alle Aufgaben, die du zuletzt falsch hattest"})}
+const USE={pc:{w:"Abgeschlossene, einmalige Handlung in der Vergangenheit; die Handlung, die „passiert“ (Vordergrund).",s:"hier, soudain, tout à coup, un jour, ce matin-là, d'abord, ensuite",tp:"passe"},
+imp:{w:"Beschreibung, Zustand, Gewohnheit, Hintergrund in der Vergangenheit; Handlung, die gerade lief, als etwas passierte.",s:"autrefois, d'habitude, souvent, toujours, chaque jour, pendant que",tp:"passe"},
+pqp:{w:"Vorvergangenheit: was vor einer anderen vergangenen Handlung geschah. Auch im si-Satz Typ 3 (si + plus-que-parfait).",s:"déjà, avant, la veille",tp:"passe"},
+fut:{w:"Zukunft. Im si-Satz Typ 1 im Hauptsatz: Si j'ai le temps, je viendrai.",s:"demain, la semaine prochaine, dans deux ans, bientôt",tp:"hypo"},
+cond:{w:"Wunsch, Höflichkeit, Ratschlag, Vermutung, Zukunft in der Vergangenheit; im si-Satz Typ 2 im Hauptsatz: Si j'avais le temps, je viendrais.",s:"si + imparfait → conditionnel",tp:"hypo"},
+condp:{w:"Nicht realisierte Möglichkeit in der Vergangenheit, Bedauern; im si-Satz Typ 3 im Hauptsatz: Si j'avais su, je serais venu.",s:"si + plus-que-parfait → conditionnel passé",tp:"hypo"},
+subj:{w:"Nach que bei Wunsch, Gefühl, Notwendigkeit, Zweifel und nach Konjunktionen wie bien que, pour que, avant que.",s:"il faut que, je veux que, je suis content que, bien que, pour que",tp:"subj"},
+ppr:{w:"Ersetzt einen Relativsatz (qui + Verb) oder einen Grund: Les élèves ayant fini peuvent partir. Unveränderlich.",s:"-ant, ohne en",tp:"gerondif"},
+ger:{w:"Gleichzeitigkeit, Art und Weise oder Bedingung; gleiches Subjekt wie im Hauptsatz: Il chante en travaillant.",s:"en + -ant",tp:"gerondif"}};
+function renderZeiten(){view.innerHTML=`<h2>Die Zeiten</h2><p class="muted" style="margin:6px 0 0">Tipp auf eine Zeit: Bildung, Gebrauch, Beispiel und Übungen.</p>
+<div class="mg" style="margin-top:14px">${Object.keys(TN).map(t=>`<a class="mi" href="#zeit-${t}"><b>${TN[t]}</b><small>${esc(RULE[t])}</small></a>`).join("")}</div>`}
+function renderZeit(t){const u=USE[t],tp=TOPICS.find(x=>x.id===u.tp),pp=t==='ppr'||t==='ger';
+ const verbs=["parler","finir","être","aller"];
+ const tab=pp?`<table><tr>${verbs.map(v=>`<th>${v}</th>`).join("")}</tr><tr>${verbs.map(v=>`<td>${esc(conj(v,t,0)[0])}</td>`).join("")}</tr></table>`
+  :`<table><tr><th></th>${verbs.map(v=>`<th>${v}</th>`).join("")}</tr>${[0,1,2,4,5,6].map(p=>`<tr><td class="muted">${t==='subj'?(/^[ie]/.test(PER[p])?'qu\'':'que '):''}${PER[p]}</td>${verbs.map(v=>`<td>${esc(conj(v,t,p)[0])}</td>`).join("")}</tr>`).join("")}</table>`;
+ view.innerHTML=`<p style="margin:0"><a href="#zeiten">← Alle Zeiten</a></p><h2 style="margin-top:6px">${TN[t]}</h2>
+<div class="card" style="min-height:0"><p class="pen" style="font-size:20px;margin:0 0 4px">Bildung</p><p style="margin:0">${esc(RULE[t])}</p>
+<p class="pen" style="font-size:20px;margin:14px 0 4px">Wann?</p><p style="margin:0">${esc(u.w)}</p><p class="muted" style="margin:6px 0 0">Signal: ${esc(u.s)}</p>
+<p class="pen" style="font-size:20px;margin:14px 0 4px">Beispiel</p><div class="scroll">${tab}</div></div>
+<p class="mh">Üben</p><div class="mg"><a class="mi" href="#formen-${t}"><b>Tabelle ausfüllen</b><small>Ganze Konjugation dieser Zeit</small></a><a class="mi" href="#blitz-${t}"><b>Blitz-Formen</b><small>Einzelne Formen, nur diese Zeit</small></a><a class="mi" href="#${tp.id}"><b>Aufgaben: ${esc(tp.nav)}</b><small>Sätze, in denen die Zeit vorkommt</small></a><a class="mi" href="#${tp.id}-theorie"><b>Theorie: ${esc(tp.nav)}</b><small>Die Abschnitte zum Abhaken</small></a></div>`}
+function renderBlitz(only){view.innerHTML=`<h2>Blitz-Formen</h2><p class="muted" style="margin:6px 0 12px">Zufälliges Verb, zufällige Person. Häk die Zeiten an, die du üben willst.</p>`+drillHTML(only?[only]:["pc","imp","pqp","fut","cond","condp","subj","ppr","ger"]);bindDrill()}
+
+function itemHTML(it,i){const q=esc(it.q).replace('___','<b>_____</b>');
+ const st=ST[it.id]===1?' done-ok':ST[it.id]===0?' done-bad':'';
+ let ctl;
+ if(it.t==='c')ctl=`<div class="row">${it.opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+ else if(it.t==='t')ctl=`<textarea aria-label="Umformung" placeholder="Schreibe den ganzen Satz …"></textarea><div class="row" style="margin-top:8px"><button data-k>Prüfen</button><button class="ghost" data-s>Lösung zeigen</button></div>`;
+ else ctl=`<div class="row"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Antwort"><button data-k>Prüfen</button><button class="ghost" data-s>Lösung</button></div>`;
+ return `<div class="ex${st}" data-id="${it.id}"><p class="q">${i+1}. ${q}</p>${ctl}<div class="fb" aria-live="polite"></div></div>`}
+
+function bind(root,items,onDone){root.querySelectorAll('.ex').forEach(el=>{
+ const it=items.find(x=>x.id===el.dataset.id),fb=el.querySelector('.fb');
+ const mark=(ok,html,cls)=>{fb.className='fb '+(cls||(ok?'good':'bad'));fb.innerHTML=html;
+   if(cls!=='near'){ST[it.id]=ok?1:(ST[it.id]===1?1:0);save();el.classList.remove('done-ok','done-bad');el.classList.add(ok?'done-ok':'done-bad');onDone&&onDone(it,ok)}};
+ const sol=it.a.map(esc).join(' <span class="muted">oder</span> ');
+ if(it.t==='c'){el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.o===it.a[0];
+   el.querySelectorAll('.opt').forEach(x=>{x.classList.remove('good','bad');if(x.dataset.o===it.a[0])x.classList.add('good')});if(!ok)b.classList.add('bad');
+   mark(ok,(ok?'<b>Richtig!</b> ':'<b>Leider falsch.</b> Richtig: '+esc(it.a[0])+'. ')+esc(it.h||''))});return}
+ const inp=el.querySelector('input,textarea');
+ const check=()=>{const r=judge(inp.value,it.a,it.t==='f');
+   if(r==='empty'){fb.className='fb near';fb.textContent='Schreib zuerst eine Antwort.';return}
+   if(r==='ok')mark(true,'<b>Richtig!</b> '+esc(it.h||''));
+   else if(r==='near')mark(false,'Fast! Schau auf die <b>Akzente</b>.','near');
+   else if(it.t==='t'){mark(false,'<b>Nicht ganz gleich wie die Musterlösung:</b> '+sol+'<br>'+esc(it.h||'')+' <button class="ghost" data-self style="margin-top:8px">Meins war auch richtig</button>');
+     fb.querySelector('[data-self]').onclick=()=>mark(true,'<b>Als richtig gezählt.</b> Musterlösung: '+sol)}
+   else mark(false,'<b>Falsch.</b> Richtig: '+sol+'. '+esc(it.h||''))};
+ el.querySelector('[data-k]').onclick=check;
+ el.querySelector('[data-s]').onclick=()=>mark(false,'Lösung: <b>'+sol+'</b>. '+esc(it.h||''));
+ if(it.t==='f')inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check()}});
+})}
+
+function drillHTML(tenses){return `<div class="drill" id="drill"><div class="sethead" style="margin:0"><h3 style="margin:0">Konjugationstrainer</h3><span class="pen" id="dstreak"></span></div>
+<div class="chips" id="dt">${tenses.map(t=>`<label><input type="checkbox" value="${t}" checked> ${TN[t]}</label>`).join('')}</div>
+<p class="prompt" id="dp"></p><div class="row"><input type="text" id="di" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Verbform"><button id="dk">Prüfen</button><button class="ghost" id="dn">Weiter</button></div><div class="fb" id="dfb" aria-live="polite"></div>
+<p class="muted" style="margin:10px 0 0">Nur die Verbform eintippen (Pronomen darfst du weglassen). Enter = prüfen, nochmals Enter = weiter.</p></div>`}
+function bindDrill(){const box=document.getElementById('drill');if(!box)return;let cur=null,done=false,streak=0;
+ const verbs=Object.keys(V);
+ const next=(fo)=>{const ts=[...box.querySelectorAll('#dt input:checked')].map(x=>x.value);if(!ts.length){box.querySelector('#dp').textContent='Wähle mindestens eine Zeit.';return}
+  const t=ts[Math.random()*ts.length|0],inf=verbs[Math.random()*verbs.length|0],p=Math.random()*8|0;
+  cur={t,inf,p,a:conj(inf,t,p)};done=false;
+  const who=(t==='ppr'||t==='ger')?'':(t==='subj'?'que '+PER[p]:PER[p])+' · ';
+  box.querySelector('#dp').innerHTML=`${who}<b>${esc(inf)}</b> <span class="muted">(${esc(V[inf].de)})</span> → <span class="red">${TN[t]}</span>`;
+  const i=box.querySelector('#di');i.value='';box.querySelector('#dfb').className='fb';box.querySelector('#dfb').innerHTML='';if(fo)i.focus({preventScroll:true})};
+ const check=()=>{if(done){next(1);return}const i=box.querySelector('#di'),fb=box.querySelector('#dfb');const r=judge(i.value,cur.a,true);
+  if(r==='empty')return;done=r!=='near';
+  if(r==='ok'){streak++;fb.className='fb good';fb.innerHTML='<b>Richtig!</b> '+esc(cur.a.join(' / '))}
+  else if(r==='near'){fb.className='fb near';fb.innerHTML='Fast! Schau auf die <b>Akzente</b>.'}
+  else{streak=0;fb.className='fb bad';fb.innerHTML='<b>Falsch.</b> Richtig: <b>'+esc(cur.a.join(' / '))+'</b><br>'+esc(RULE[cur.t])}
+  box.querySelector('#dstreak').textContent=streak?streak+' in Folge':''};
+ box.querySelector('#dk').onclick=check;box.querySelector('#dn').onclick=()=>next(1);
+ box.querySelector('#di').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check()}});
+ box.querySelector('#dt').onchange=()=>next();next()}
+
+function daysLeft(){const now=new Date(),ex=new Date(2026,11,10);now.setHours(0,0,0,0);return Math.round((ex-now)/864e5)}
+function thCards(t){const parts=t.theory.split('<h3>');const out=[];if(parts[0].replace(/<[^>]+>/g,'').trim())out.push({h:'Überblick',html:parts[0]});
+ parts.slice(1).forEach(p=>{const k=p.indexOf('</h3>');out.push({h:p.slice(0,k).replace(/<[^>]+>/g,''),html:p.slice(k+5)})});return out}
+const thKey=(t,k)=>'th:'+t.id+':'+k;
+function thScore(t){const c=thCards(t);return{ok:c.filter((x,k)=>ST[thKey(t,k)]===1).length,n:c.length}}
+const seg=(t,on)=>`<div class="seg" role="tablist"><a href="#${t.id}-theorie" ${on==='th'?'aria-current="page"':''}>Theorie</a><a href="#${t.id}" ${on==='ex'?'aria-current="page"':''}>Üben</a></div>`;
+function renderTheoryCards(t){const cards=thCards(t);let open=cards.findIndex((x,k)=>ST[thKey(t,k)]!==1);
+ function show(){const s=thScore(t);
+  view.innerHTML=`<div class="runhead"><div><h2 class="th2">${lb(t.id,1)}${esc(t.title)}</h2><p class="muted" style="margin:4px 0 0">Theorie · ${esc(t.sub)}</p></div>${seg(t,"th")}</div>
+<p class="tlh"><b>Abschnitte</b> <span class="muted">${s.ok} von ${s.n} verstanden</span></p>
+<ul class="tl">${cards.map((c,k)=>{const got=ST[thKey(t,k)]===1,op=k===open;return `<li class="tli${got?" done":""}${op?" open":""}"><div class="tlr"><button class="tlc" data-k="${k}" aria-pressed="${got}" aria-label="${got?"Nicht mehr als verstanden markieren":"Als verstanden markieren"}">${got?"✓":""}</button><button class="tlt" data-o="${k}" aria-expanded="${op}"><span>${esc(c.h)}</span><small>${got?"✓ verstanden":"noch offen"} · Abschnitt ${k+1}</small></button><span class="tla">${op?"▾":"▸"}</span></div>${op?`<div class="tlb">${c.html}<div class="row"><button data-got="${k}">${got?"Weiter ↓":"Verstanden ✓"}</button></div></div>`:""}</li>`}).join("")}</ul>
+<div class="row" style="margin-top:14px"><a class="btn" href="#${t.id}">Jetzt üben →</a></div>`;
+  view.querySelectorAll(".tlc").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;ST[thKey(t,k)]=ST[thKey(t,k)]===1?0:1;save();show()});
+  view.querySelectorAll(".tlt").forEach(b=>b.onclick=()=>{const k=+b.dataset.o;open=open===k?-1:k;show();const el=view.querySelectorAll(".tli")[k];if(el&&open===k)el.scrollIntoView({block:"nearest"})});
+  view.querySelectorAll("[data-got]").forEach(b=>b.onclick=()=>{const k=+b.dataset.got;ST[thKey(t,k)]=1;save();open=cards.findIndex((x,j)=>j>k&&ST[thKey(t,j)]!==1);show();const el=view.querySelectorAll(".tli")[open<0?k:open];if(el)el.scrollIntoView({block:"start",behavior:"smooth"})})}
+ show()}
+
+function renderStart(){const d=daysLeft();
+ const row=t=>{const th=thScore(t),ex=topicScore(t.id),thd=th.ok===th.n;
+  return `<li class="ov" style="--lc:${LINE[t.id][1]}"><div class="ovt">${lb(t.id)}<b>${t.title}</b><small>${t.sub}</small></div>
+<a class="ovc" href="#${t.id}-theorie"><span>Theorie ${thd?'<span class="okc">✓ verstanden</span>':th.ok?th.ok+' / '+th.n+' verstanden':'noch nicht angeschaut'}</span><span class="meter"><i style="width:${th.ok/th.n*100}%"></i></span></a>
+<a class="ovc" href="#${t.id}"><span>Üben ${ex.ok} / ${ex.n} richtig</span><span class="meter"><i style="width:${ex.n?ex.ok/ex.n*100:0}%"></i></span></a></li>`};
+ const tot=TOPICS.reduce((a,t)=>{const s=topicScore(t.id),h=thScore(t);return{eo:a.eo+s.ok,en:a.en+s.n,to:a.to+h.ok,tn:a.tn+h.n}},{eo:0,en:0,to:0,tn:0});
+ view.innerHTML=`<div class="runhead"><h2>Dein Stand</h2><button class="ghost modebtn" id="smode2">${curDesign==="jour"?"☾ Dunkel":"☀ Hell"}</button></div><p class="muted" style="margin:6px 0 0">Theorie: ${tot.to} von ${tot.tn} Abschnitten verstanden · Üben: ${tot.eo} von ${tot.en} Aufgaben richtig</p>
+<ol class="ovl">${TOPICS.map(row).join('')}
+<li class="ov"><div class="ovt"><b>Formen üben</b><small>Konjugationstabellen, alle Zeiten</small></div><a class="ovc" href="#formen"><span>Tabellen üben →</span></a><a class="ovc" href="#quiz"><span>Gemischtes Quiz →</span></a></li></ol>
+<p class="row"><button class="ghost" id="dsg">Design wählen</button><button class="ghost" id="reset">Fortschritt zurücksetzen</button></p>`;
+ document.getElementById('count').textContent=d>1?`Noch ${d} Tage bis zum Examen`:d===1?'Morgen ist das Examen!':d===0?'Heute ist das Examen. Bonne chance !':'';
+ document.getElementById("smode2").onclick=e=>{e.stopPropagation();toggleMode()};document.getElementById("dsg").onclick=e=>{e.stopPropagation();scrollTo(0,0);menuOn=null;openMenu("hb:design")};const rb=document.getElementById('reset');rb.onclick=()=>{if(rb.dataset.c){ST={};save();renderStart()}else{rb.dataset.c=1;rb.textContent='Wirklich alles löschen? Nochmals klicken'}}}
+
+function renderFormen(pre){
+ const tl=['pc','imp','pqp','fut','cond','condp','subj','ppr'];const irr=['être','avoir','aller','faire','venir','prendre','voir','pouvoir','savoir','vouloir','devoir','dire','écrire','lire','mettre','boire','recevoir','croire','connaître','vivre','ouvrir','courir','tenir','mourir','naître','devenir'];
+ let tense='pc';try{tense=localStorage.getItem('fp-ft')||'pc'}catch(e){}if(pre&&TN[pre])tense=pre==='ger'?'ppr':pre;let mode='alle',verb=null,done=false;let wins=0;try{wins=+localStorage.getItem('fp-fw')||0}catch(e){}
+ view.innerHTML=`<h2>Formen üben</h2><p class="muted" style="margin:6px 0 0">Wähle eine Zeit, füll die ganze Tabelle aus, dann „Prüfen“. Enter springt ins nächste Feld.</p>
+<div class="selrow"><label class="sel"><span>Zeit</span><select id="ft">${tl.map(t=>`<option value="${t}" ${t===tense?'selected':''}>${TN[t]}</option>`).join('')}</select></label>
+<label class="sel"><span>Verben</span><select id="fm"><option value="alle">alle</option><option value="irr">nur unregelmässige</option><option value="reg">nur regelmässige</option></select></label>
+<label class="sel"><span>Verb</span><select id="fv"><option value="">Zufall</option>${Object.keys(V).sort((a,b)=>a.localeCompare(b,'fr')).map(v=>`<option>${v}</option>`).join('')}</select></label></div>
+<div class="drill"><div class="sethead" style="margin:0"><p class="prompt" id="fh" style="margin:0"></p><span class="pen" id="fw"></span></div>
+<div id="tab" style="margin-top:10px"></div>
+<div class="row" style="margin-top:12px"><button id="fc">Prüfen</button><button class="ghost" id="fn">Neues Verb</button><button class="ghost" id="fr">Regel</button></div>
+<div class="fb" id="ffb" aria-live="polite"></div></div>`;
+ const rows=()=>tense==='ppr'?[{l:'participe présent',p:0,t:'ppr'},{l:'gérondif',p:0,t:'ger'}]:[0,1,2,4,5,6].map(p=>({l:(tense==='subj'?'que ':'')+['je','tu','il / elle','','nous','vous','ils / elles'][p],p,t:tense}));
+ const pool=()=>{const all=Object.keys(V);return mode==='irr'?irr:mode==='reg'?all.filter(v=>!irr.includes(v)):all};
+ function draw(){const sel=view.querySelector('#fv').value;verb=sel||(()=>{const p=pool();let v;do{v=p[Math.random()*p.length|0]}while(v===verb&&p.length>1);return v})();done=false;
+  view.querySelector('#fh').innerHTML=`<b>${esc(verb)}</b> <span class="muted">(${esc(V[verb].de)})</span> · <span class="red">${TN[tense]}</span>`;
+  view.querySelector('#fw').textContent=wins?wins+' Tabellen fehlerfrei':'';
+  view.querySelector('#ffb').className='fb';view.querySelector('#ffb').innerHTML='';
+  view.querySelector('#tab').innerHTML=rows().map((r,i)=>`<div class="row frow" style="margin:6px 0;flex-wrap:nowrap"><span style="flex:0 0 7.5em;text-align:right;color:var(--mute)">${r.l}</span><input type="text" data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(r.l)}" style="flex:1 1 auto"><span class="fsol" style="flex:0 0 auto;font-size:15px"></span></div>`).join('')}
+ function check(){if(done){draw();view.querySelector('#tab input').focus();return}
+  let ok=0;const rs=rows();view.querySelectorAll('#tab input').forEach((inp,i)=>{const a=conj(verb,rs[i].t,rs[i].p).concat(rs[i].p===2?conj(verb,rs[i].t,3):[]).concat(rs[i].p===6?conj(verb,rs[i].t,7):[]);
+   const r=judge(inp.value,a,true),s=inp.parentNode.querySelector('.fsol');
+   inp.style.borderColor=r==='ok'?'var(--ok)':r==='near'?'var(--pen)':'var(--red)';inp.style.background=r==='ok'?'var(--okbg)':r==='near'?'var(--soft)':'var(--badbg)';
+   if(r==='ok'){ok++;s.textContent='✓';s.style.color='var(--ok)'}else{s.textContent=(r==='near'?'Akzent! ':'')+conj(verb,rs[i].t,rs[i].p)[0];s.style.color='var(--red)'}});
+  const fb=view.querySelector('#ffb');done=true;
+  if(ok===rs.length){wins++;try{localStorage.setItem('fp-fw',wins)}catch(e){}fb.className='fb good';fb.innerHTML='<b>Alles richtig!</b> Enter oder „Neues Verb“ für die nächste Tabelle.'}
+  else{fb.className='fb bad';fb.innerHTML=`<b>${ok} von ${rs.length} richtig.</b> Die Lösung steht rechts. ${esc(RULE[tense])}`}
+  view.querySelector('#fw').textContent=wins?wins+' Tabellen fehlerfrei':''}
+ view.querySelector('#tab').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const ins=[...view.querySelectorAll('#tab input')],i=ins.indexOf(e.target);if(!done&&i<ins.length-1)ins[i+1].focus();else check()});
+ view.querySelector('#ft').onchange=e=>{tense=e.target.value;try{localStorage.setItem('fp-ft',tense)}catch(x){}draw()};
+ view.querySelector('#fm').onchange=e=>{mode=e.target.value;view.querySelector('#fv').value='';draw()};view.querySelector('#fv').onchange=()=>draw();
+ view.querySelector('#fc').onclick=check;view.querySelector('#fn').onclick=()=>{view.querySelector('#fv').value='';draw()};
+ view.querySelector('#fr').onclick=()=>{const fb=view.querySelector('#ffb');fb.className='fb near';fb.textContent=RULE[tense]+(tense==='ppr'?' '+RULE.ger:'')};
+ draw()}
+
+function renderTopic(t){const items=[];(SETS[t.id]||[]).forEach(s=>items.push(...s.items));
+ const nx=ROUTES[ROUTES.indexOf(t)+1];
+ runner(items,{title:t.title,sub:t.sub,next:nx,topic:t})}
+
+function runner(all,o){let mode='seq',order=[],i=0,okR=0,doneR=0,doneFlag=false;
+ const build=()=>{order=mode==='open'?all.filter(x=>ST[x.id]!==1):all.slice();if(mode==='mix'||o.quiz)for(let k=order.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[order[k],order[j]]=[order[j],order[k]]}
+  if(o.quiz)order=order.slice(0,20);i=0;okR=0;doneR=0};
+ view.innerHTML=`<div class="runhead"><div><h2 class="th2">${o.topic?lb(o.topic.id,1):''}${esc(o.title)}</h2>${o.sub?`<p class="muted" style="margin:4px 0 0">${esc(o.sub)}</p>`:''}</div>
+${o.topic?seg(o.topic,'ex'):''}${o.quiz?'':`<label class="sel"><span>Reihenfolge</span><select id="rf"><option value="seq">der Reihe nach</option><option value="open">nur offene &amp; falsche</option><option value="mix">gemischt</option></select></label>`}</div>
+<div class="pbar"><i id="pb"></i></div><p class="muted" id="pc" style="margin:6px 0 0"></p>
+<div id="card" class="card"></div>
+<div class="row" id="rnav" style="margin-top:14px"><button class="ghost" id="prev">← Zurück</button><button class="ghost" id="thq">Theorie</button><span style="flex:1"></span><button id="nxt">Weiter →</button></div>`;
+ const card=document.getElementById('card');
+ const stat=()=>{const total=o.quiz?order.length:all.length,okAll=all.filter(x=>ST[x.id]===1).length;
+  document.getElementById('pb').style.width=(order.length?Math.min(i,order.length)/order.length*100:100)+'%';
+  document.getElementById('pc').textContent=o.quiz?`Aufgabe ${Math.min(i+1,order.length)} von ${order.length} · ${okR} richtig`:`Aufgabe ${Math.min(i+1,order.length)} von ${order.length} · insgesamt ${okAll} von ${total} richtig`};
+ function show(){doneFlag=false;stat();document.getElementById('rnav').style.display=i<order.length?'flex':'none';
+  if(i>=order.length){const fx=order.filter(x=>ST[x.id]!==1).length;
+   card.innerHTML=order.length?`<p class="big">${o.quiz?okR+' / '+order.length:'Fertig!'}</p><p>${o.quiz?(okR>=17?'Très bien ! Das sitzt.':okR>=12?'Gut! Wiederhole die Fehler.':'Lies die Theorie nochmals und versuch es erneut.'):`Du hast diese Runde abgeschlossen: ${okR} von ${doneR} beim ersten Versuch richtig.`}</p>
+<div class="row">${fx&&!o.quiz?'<button id="again">Fehler wiederholen ('+fx+')</button>':''}<button ${fx&&!o.quiz?'class="ghost"':''} id="restart">${o.quiz?'Neues Quiz':'Nochmals von vorn'}</button>${o.next?`<a href="#${o.next.id}" style="align-self:center;margin-left:8px">Weiter: ${o.next.nav} →</a>`:''}</div>`
+   :`<p>Alles richtig gelöst! Wähle „der Reihe nach“, um nochmals alles zu üben.</p>`;
+   const a=document.getElementById('again');if(a)a.onclick=()=>{mode='open';const r=view.querySelector('#rf');if(r)r.value='open';build();show()};
+   const rs=document.getElementById('restart');if(rs)rs.onclick=()=>{if(o.quiz){renderQuiz();return}build();show()};return}
+  const it=order[i];card.innerHTML=`<p class="pen" style="font-size:22px;margin:0 0 6px">${esc(it.st)}</p>`+itemHTML(it,i).replace(/<p class="q">\d+\. /,'<p class="q">');
+  const ex=card.querySelector('.ex');ex.classList.remove('done-ok','done-bad');
+  bind(card,[it],(x,good)=>{if(!doneFlag){doneR++;if(good)okR++}doneFlag=true;stat();const fb=card.querySelector(".fb");if(fb&&!fb.querySelector(".gonext")){const b=document.createElement("button");b.className="gonext";b.textContent=i+1<order.length?"Nächste Aufgabe →":"Fertig →";b.onclick=()=>{i++;show()};fb.appendChild(b);if(!matchMedia("(min-width:700px)").matches)b.scrollIntoView({block:"nearest",behavior:"smooth"});else b.focus({preventScroll:true})}});
+  const inp=card.querySelector('input,textarea,.opt');if(inp&&matchMedia('(min-width:700px)').matches)inp.focus({preventScroll:true})}
+ card.addEventListener('keydown',e=>{if(e.key!=='Enter')return;
+  if(doneFlag&&!e.target.matches('[data-self]')){e.preventDefault();e.stopPropagation();i++;show();return}
+  if(e.target.tagName==='TEXTAREA'&&!e.shiftKey){e.preventDefault();e.stopPropagation();card.querySelector('[data-k]').click()}},true);
+ document.getElementById('nxt').onclick=()=>{i++;show()};
+ document.getElementById('prev').onclick=()=>{if(i>0){i--;show()}};
+ document.getElementById('thq').onclick=()=>openTheory(true);
+ const rf=document.getElementById('rf');if(rf)rf.onchange=e=>{mode=e.target.value;build();show()};
+ build();show()}
+
+function renderQuiz(){const pool=[];Object.values(SETS).forEach(ss=>ss.forEach(s=>s.items.forEach(it=>{if(it.t!=='t')pool.push(it)})));
+ runner(pool,{title:'Gemischtes Quiz',sub:'20 zufällige Aufgaben aus allen Themen',quiz:true})}
+
+/* theory side panel */
+let thTopic='passe';
+function renderTheory(){const sel=document.getElementById('thsel');if(sel)sel.value=thTopic;
+ const body=document.getElementById('thbody');
+ if(thTopic==='forms'){body.innerHTML='<div class="scroll"><table>'+Object.keys(TN).map(k=>`<tr><td><b>${TN[k]}</b></td><td>${esc(RULE[k])}</td></tr>`).join('')+'</table></div>'+TOPICS[0].theory.split('<h3>avoir oder être?</h3>')[1].split('<h3>Passé composé oder imparfait?</h3>')[0].replace(/^/,'<h3>avoir oder être?</h3>');return}
+ const t=TOPICS.find(x=>x.id===thTopic)||TOPICS[0],cards=thCards(t),sc=thScore(t);let first=cards.findIndex((x,k)=>ST[thKey(t,k)]!==1);
+ body.innerHTML=`<p class="thh">${lb(t.id)}<b>${esc(t.title)}</b><span class="muted">${sc.ok} von ${sc.n} verstanden</span></p>`+cards.map((c,k)=>{const got=ST[thKey(t,k)]===1;return `<details class="thd${got?" done":""}" ${k===first?"open":""}><summary><button class="tlc" data-k="${k}" aria-pressed="${got}" aria-label="Als verstanden markieren">${got?"✓":""}</button><span>${esc(c.h)}</span></summary><div class="thdb">${c.html}</div></details>`}).join("");
+ body.querySelectorAll(".tlc").forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const k=+b.dataset.k;ST[thKey(t,k)]=ST[thKey(t,k)]===1?0:1;save();renderTheory();renderSide()})}
+const WIDE=()=>matchMedia("(min-width:1100px)").matches;
+function renderSide(){const el=document.getElementById("side");if(!el)return;const r=location.hash.slice(1)||"start",cur=h=>h===r?' aria-current="page"':"";
+ const L=(h,txt,extra)=>`<a href="#${h}"${cur(h)}>${txt}${extra?`<small>${extra}</small>`:""}</a>`;
+ el.innerHTML=`<button class="ghost sclose">Schliessen ✕</button>${L("start","Mein Stand")}${L("zeiten","Zeiten")}<p class="sh">Themen</p>${TOPICS.map(t=>{const ex=topicScore(t.id),th=thScore(t);const on=r===t.id||r===t.id+"-theorie";return `<a href="#${t.id}"${on?' aria-current="page"':""}>${lb(t.id)}<span class="sn">${esc(t.nav)}</span><small>${ex.ok}/${ex.n}</small></a>`}).join("")}
+<p class="sh">Übungssorten</p>${L("formen","Konjugationstabellen")}${L("blitz","Blitz-Formen")}${L("typ-f","Lückentext")}${L("typ-c","Multiple Choice")}${L("typ-t","Sätze umformen")}${L("quiz","Gemischtes Quiz")}${L("fehler","Fehler wiederholen")}
+<p class="sh">Ansicht</p><button class="ghost modebtn" id="smode">${curDesign==="jour"?"☾ Dunkel":"☀ Hell"}</button><button class="ghost" id="sdes">Design wählen</button>`;
+ el.querySelector("#smode").onclick=e=>{e.stopPropagation();toggleMode()};
+ el.querySelector("#sdes").onclick=e=>{e.stopPropagation();openSide(false);menuOn=null;openMenu("hb:design")}}
+function applyWide(){document.body.classList.toggle("wide",WIDE());if(WIDE())renderTheory()}
+addEventListener("resize",()=>{const w=document.body.classList.contains("wide");if(w!==WIDE())applyWide()});
+function openTheory(on){document.body.classList.toggle('th-open',on);document.getElementById('thb').setAttribute('aria-expanded',on);try{localStorage.setItem('fp-th',on?1:0)}catch(e){}if(on)renderTheory()}
+
+function route(){document.body.dataset.page=(location.hash.slice(1)||"start");{const id0=(location.hash.slice(1)||"").replace(/-theorie$/,"");document.body.style.setProperty("--tc",LINE[id0]?LINE[id0][1]:"#f59eb3");document.body.style.setProperty("--tct",LINE[id0]?LINE[id0][2]:"#1a1a1a")}const r=location.hash.slice(1)||'start';const isTh=/-theorie$/.test(r),id=r.replace(/-theorie$/,'');const t=TOPICS.find(x=>x.id===id);if(t)thTopic=t.id;else if(r==='formen')thTopic='forms';if(document.body.classList.contains('th-open')||WIDE())renderTheory();renderNav(r);renderSide();
+ if(t)(isTh?renderTheoryCards(t):renderTopic(t));else if(r==='formen')renderFormen();else if(r==='quiz')renderQuiz();else if(r==='blitz')renderBlitz();else if(/^blitz-/.test(r)&&TN[r.slice(6)])renderBlitz(r.slice(6));else if(/^formen-/.test(r))renderFormen(r.slice(7));else if(r==='zeiten')renderZeiten();else if(/^zeit-/.test(r)&&USE[r.slice(5)])renderZeit(r.slice(5));else if(r==='fehler')renderFehler();else if(/^typ-[fct]$/.test(r))renderType(r[4]);else renderStart();
+ window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* accent bar */
+const acc=document.getElementById('acc');let lastInp=null;
+acc.innerHTML=['é','è','ê','à','â','ç','ù','û','î','ï','ô','œ','ë','É','À'].map(c=>`<button type="button" data-c="${c}" aria-label="${c} einfügen">${c}</button>`).join('');
+acc.addEventListener('mousedown',e=>e.preventDefault());
+acc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!lastInp)return;const i=lastInp,s=i.selectionStart??i.value.length,en=i.selectionEnd??s;
+ i.value=i.value.slice(0,s)+b.dataset.c+i.value.slice(en);i.focus();i.setSelectionRange(s+1,s+1)});
+document.addEventListener('focusin',e=>{if(e.target.matches('input[type=text],textarea')){lastInp=e.target;acc.classList.add('on');document.body.classList.add("typing")}});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches('input[type=text],textarea')){acc.classList.remove('on');document.body.classList.remove("typing")}},150));
+
+const d0=daysLeft();document.getElementById('count').textContent=d0>1?`Noch ${d0} Tage bis zum Examen (Donnerstag, 10. Dezember)`:d0===1?'Morgen ist das Examen. Du schaffst das!':d0===0?'Heute ist das Examen. Bonne chance !':'';
+document.getElementById('thsel').innerHTML=TOPICS.map(t=>`<option value="${t.id}">${t.title}</option>`).join('')+'<option value="forms">Bildungsregeln aller Zeiten</option>';
+document.getElementById('thsel').onchange=e=>{thTopic=e.target.value;renderTheory();document.getElementById('th').scrollTop=0};
+document.getElementById('thb').onclick=()=>openTheory(!document.body.classList.contains('th-open'));
+function openSide(on){document.body.classList.toggle("side-open",on);document.getElementById("mb").setAttribute("aria-expanded",on);if(on){closeMenu();renderSide()}}
+document.getElementById("mb").onclick=e=>{e.stopPropagation();openSide(!document.body.classList.contains("side-open"))};
+document.getElementById("side").addEventListener("click",e=>{if(e.target.closest("a")||e.target.closest(".sclose"))openSide(false)});
+document.getElementById("bd").onclick=()=>{openSide(false);if(!WIDE())openTheory(false)};
+addEventListener("keydown",e=>{if(e.key==="Escape"){openSide(false)}});document.getElementById("ub").onclick=e=>{e.stopPropagation();openMenu("ueben")};
+document.addEventListener("click",e=>{if(menuOn&&!e.target.closest("#menu"))closeMenu()});document.getElementById("menu").addEventListener("click",e=>{if(e.target.closest("a"))closeMenu()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&menuOn)closeMenu()});
+document.getElementById('thx').onclick=()=>openTheory(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('th-open')&&!WIDE())openTheory(false)});
+setDesign(curDesign);applyWide();route();
+
+}
+</script>
+</body>
+</html>
