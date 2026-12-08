@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0e1a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Examen de grammaire</title>
 <meta name="claude:search" content="Interaktives Übungsheft für eine Französisch-Grammatikprüfung: Theorie auf Deutsch und Übungen auf Französisch mit sofortigem Feedback. Themen sind Vergangenheitszeiten, Bedingungssätze, Subjonctif, indirekte Rede, Passiv, Relativpronomen sowie Gérondif und Participe présent, dazu ein Konjugationstrainer und ein gemischtes Quiz. Gestaltet wie die Pariser Métro: jedes Thema ist eine farbige Linie mit Nummer, der Kopf ein emailliertes Stationsschild.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1039,5 +1044,6 @@ setDesign(curDesign);applyWide();route();
 
 }
 </script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>
