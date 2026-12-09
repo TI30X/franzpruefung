@@ -374,6 +374,62 @@ body.wide .runhead>div:first-child{flex:0 1 auto}
 body.wide .runhead .selbox,body.wide .runhead>.sel{margin-left:auto}
 .fb .l1{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:17px}.fb .okt{color:var(--ok)}.fb .badt{color:var(--red)}.fb .you{color:var(--red);text-decoration:line-through}.fb .cor{color:var(--ok);font-weight:700}.fb .l2{margin-top:6px;line-height:1.5}.fb .rl{color:var(--mute);font-size:15px}.fb .rl b{color:var(--ink)}
 mark.sig{background:color-mix(in srgb,var(--tc,#ffcd00) 40%,transparent);color:inherit;border-radius:4px;padding:0 3px}
+
+/* A Fokus */
+#fzx{display:none}
+body.focus #side,body.focus #th,body.focus .rsz,body.focus header,body.focus nav,body.focus footer,body.focus #bd,body.focus .runhead,body.focus #rnav{display:none!important}
+body.focus .app{display:block}
+body.focus main{padding:64px 0 60vh}
+body.focus main .wrap{max-width:760px;margin:0 auto}
+body.focus #fzx{display:inline-flex;position:fixed;top:12px;right:14px;z-index:40}
+body.focus #card{border:0;box-shadow:none;background:transparent;padding:6vh 0 0}
+body.focus #card .q{font-size:clamp(24px,3vw,32px)}
+body.focus #card .fb{position:fixed;left:0;right:0;bottom:0;z-index:35;margin:0;border-radius:18px 18px 0 0;padding:18px max(4vw,16px) calc(18px + env(safe-area-inset-bottom));max-height:65vh;overflow:auto;box-shadow:0 -10px 30px rgba(10,14,30,.18);border-top:3px solid var(--red)}
+body.focus #card .fb.good{border-top-color:var(--ok)}
+body.focus #card .fb>*{max-width:760px;margin-left:auto;margin-right:auto}
+/* C Regel rechts */
+.rside .lab,.lab{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:6px 0}
+.rside{line-height:1.6}.rside p{margin:8px 0}.rtip{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+/* E Prüfungsblatt */
+.ptime{align-self:flex-end;font-variant-numeric:tabular-nums;font-weight:700;font-size:20px;padding:6px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
+.psheet{list-style:none;margin:16px 0 0;padding:0}
+.pl{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 20px;padding:14px 0;border-bottom:1px solid var(--line)}
+@media(min-width:900px){.pl{grid-template-columns:minmax(0,1fr) 260px}}
+.pq{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px}.pn{font-weight:700;color:var(--mute);padding-top:4px}
+.pst{margin:0;font-size:12.5px;color:var(--mute);font-weight:600}.pl .q{margin:2px 0 0;font-size:20px;line-height:1.6}
+.pin{font:inherit;font-size:17px;width:9.5em;max-width:60vw;border:0;border-bottom:2px solid var(--ink);background:transparent;color:var(--ink);padding:0 4px;margin:0 2px}
+.pin:focus{outline:none;border-bottom-color:var(--pen);background:color-mix(in srgb,var(--pen) 8%,transparent)}
+.pok .pin{border-bottom-color:var(--ok);color:var(--ok)}.pbad .pin{border-bottom-color:var(--red);color:var(--red);text-decoration:line-through}
+.pcor{color:var(--ok);font-weight:700;margin:0 6px;font-family:"Instrument Sans",sans-serif;font-size:17px}
+.pch{margin-top:8px}.opt.picked{outline:2px solid var(--pen);outline-offset:1px}
+.pnote:not(:empty){border-left:3px solid var(--red);background:var(--paper);border-radius:0 10px 10px 0;padding:8px 12px;font-size:14.5px;line-height:1.5;align-self:start}
+.pnote s{color:var(--red)}.okt{color:var(--ok)}
+/* B Lernpfad */
+.steps{list-style:none;margin:18px 0 0;padding:0;position:relative}
+.steps:before{content:"";position:absolute;left:16px;top:12px;bottom:12px;width:2px;background:var(--line)}
+.steps>li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;margin:0 0 12px;position:relative}
+.steps .sn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--bg);border:2px solid var(--line);z-index:1}
+.steps .sdone .sn{background:var(--ok);border-color:var(--ok);color:#fff}.steps .scur .sn{background:var(--tc);border-color:var(--tc);color:var(--tct)}
+.sbox{border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--paper)}.scur .sbox{border:2px solid var(--pen);padding:16px 18px}
+.slock .sbox{opacity:.6}.shd{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.shd .muted{font-size:14px}.shd .sopen{margin-left:auto;min-height:34px;padding:4px 12px}
+.sbody{margin-top:10px}
+.seg a{white-space:nowrap}
+/* D Karteikasten */
+.boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.bx{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--paper);font-size:12.5px;color:var(--mute)}.bx b{display:block;font-size:24px;color:var(--ink)}
+.bx.on{border:2px solid var(--pen)}
+.deck{position:relative;margin-right:12px}.deck:before,.deck:after{content:"";position:absolute;inset:0;border:1px solid var(--line);border-radius:18px;background:var(--paper);z-index:0}
+.deck:before{transform:translate(10px,10px) rotate(1.4deg)}.deck:after{transform:translate(5px,5px) rotate(.7deg)}
+.deck .kcard{position:relative;z-index:1}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rate button{display:flex;flex-direction:column;align-items:center;justify-content:center;height:auto;min-height:56px;padding:8px;border-radius:12px!important;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);font-weight:700;line-height:1.25}
+.rate button small{font-weight:400;color:var(--mute);font-size:12.5px}
+@media(max-width:600px){.boxes{grid-template-columns:repeat(2,1fr)}.rate{grid-template-columns:1fr}}
+/* Startseite Schnellstart */
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 6px}
+.qk{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.qk:hover{border-color:var(--pen)}.qk b{font-size:16px}.qk small{color:var(--mute);font-size:13.5px}
+.qk:first-child{border:2px solid var(--pen);background:color-mix(in srgb,var(--tc) 10%,var(--paper))}
+@media(max-width:700px){#rnav #thq{display:none}}
 </style>
 </head>
 <body>
@@ -1001,7 +1057,7 @@ const TYPES={f:{nav:"Lückentext",d:"Die richtige Form in die Lücke schreiben"}
 const EXTRA={formen:"Konjugationstabellen",blitz:"Blitz-Formen",quiz:"Gemischtes Quiz",fehler:"Fehler wiederholen",abfrage:"Theorie-Abfrage",knack:"Ausnahmen & Knacknüsse","typ-f":TYPES.f.nav,"typ-c":TYPES.c.nav,"typ-t":TYPES.t.nav,start:"Mein Stand"};
 const allItems=()=>{const p=[];Object.values(SETS).forEach(ss=>ss.forEach(s=>p.push(...s.items)));return p};
 let menuOn=null;
-function curLabel(r){if(/^typ-[fct]-/.test(r)){const t=TOPICS.find(x=>x.id===r.slice(6));return TYPES[r[4]].nav+(t?" · "+t.nav:"")}if(r==="zeiten")return "Zeiten";if(/^zeit-/.test(r))return TN[r.slice(5)]||"Zeiten";if(/^(formen|blitz)-/.test(r))return (r[0]==="f"?"Tabelle · ":"Blitz · ")+(TN[r.split("-")[1]]||"");const id=r.replace(/-theorie$/,"");const t=TOPICS.find(x=>x.id===id);return t?t.nav+(r.endsWith("-theorie")?" · Theorie":" · Üben"):(EXTRA[r]||"Mein Stand")}
+function curLabel(r){{const m=r.match(/^(pruefung|kasten|pfad)(?:-(\w+))?$/);if(m){const t=TOPICS.find(x=>x.id===m[2]);return({pruefung:"Prüfungsblatt",kasten:"Karteikasten",pfad:"Lernpfad"})[m[1]]+(t?" · "+t.nav:"")}}if(/^typ-[fct]-/.test(r)){const t=TOPICS.find(x=>x.id===r.slice(6));return TYPES[r[4]].nav+(t?" · "+t.nav:"")}if(r==="zeiten")return "Zeiten";if(/^zeit-/.test(r))return TN[r.slice(5)]||"Zeiten";if(/^(formen|blitz)-/.test(r))return (r[0]==="f"?"Tabelle · ":"Blitz · ")+(TN[r.split("-")[1]]||"");const id=r.replace(/-theorie$/,"");const t=TOPICS.find(x=>x.id===id);return t?t.nav+(r.endsWith("-theorie")?" · Theorie":" · Üben"):(EXTRA[r]||"Mein Stand")}
 function renderNav(r){document.getElementById("mcur").textContent=curLabel(r);closeMenu()}
 function closeMenu(){menuOn=null;const m=document.getElementById("menu");m.hidden=true;document.getElementById("mb").setAttribute("aria-expanded",false);document.getElementById("ub").setAttribute("aria-expanded",false)}
 function openMenu(which){if(menuOn===which){closeMenu();return}menuOn=which;const m=document.getElementById("menu"),r=location.hash.slice(1)||"start",cur=h=>h===r?' aria-current="page"':"";
@@ -1019,7 +1075,7 @@ function openMenu(which){if(menuOn===which){closeMenu();return}menuOn=which;cons
  else{const all=allItems(),cnt=k=>all.filter(x=>x.t===k).length,mcnt=k=>topicScore(k).n,fx=all.filter(x=>ST[x.id]===0).length;
   const card=(h,b,d,n)=>`<a class="mi" href="#${h}"${cur(h)}><b>${b}</b><small>${d}</small>${n!=null?`<em>${n}</em>`:""}</a>`;
   m.innerHTML=`<p class="mh">Formen</p><div class="mg">${card("formen","Konjugationstabellen","Ein Verb, eine Zeit, alle Personen ausfüllen")}${card("blitz","Blitz-Formen","Eine Form nach der anderen, Zeiten frei wählbar")}</div>
-<p class="mh">Übungssorten (alle Themen)</p><div class="mg">${["f","c","t"].map(k=>card("typ-"+k,TYPES[k].nav,TYPES[k].d,cnt(k)+" Aufgaben")).join("")}${card("abfrage","Theorie-Abfrage","Nur Regeln abfragen, ohne Konjugieren",mcnt("theo")+" Fragen")}${card("knack","Ausnahmen & Knacknüsse","Mit/ohne se, être/avoir, Fallen",mcnt("knack")+" Aufgaben")}${card("quiz","Gemischtes Quiz","20 zufällige Aufgaben, wie eine Probe")}${card("fehler","Fehler wiederholen","Nur was du falsch hattest",fx?fx+" offen":"keine")}</div>
+<p class="mh">Übungssorten (alle Themen)</p><div class="mg">${["f","c","t"].map(k=>card("typ-"+k,TYPES[k].nav,TYPES[k].d,cnt(k)+" Aufgaben")).join("")}${card("pruefung","Prüfungsblatt","10 Sätze ohne Hilfe, Korrektur am Schluss, mit Zeit")}${card("kasten","Karteikasten","Falsches kommt bald wieder, Richtiges seltener")}${card("abfrage","Theorie-Abfrage","Nur Regeln abfragen, ohne Konjugieren",mcnt("theo")+" Fragen")}${card("knack","Ausnahmen & Knacknüsse","Mit/ohne se, être/avoir, Fallen",mcnt("knack")+" Aufgaben")}${card("quiz","Gemischtes Quiz","20 zufällige Aufgaben, wie eine Probe")}${card("fehler","Fehler wiederholen","Nur was du falsch hattest",fx?fx+" offen":"keine")}</div>
 <p class="mh">Nach Thema</p><div class="mg">${TOPICS.map(t=>{const ex=topicScore(t.id);return card(t.id,lb(t.id)+t.nav,t.sub,ex.ok+"/"+ex.n)}).join("")}</div>`}
  m.hidden=false}
 function bindSub(m){m.querySelectorAll("[data-sub]").forEach(b=>b.onclick=e=>{e.stopPropagation();menuOn=null;openMenu(b.dataset.sub?"hb:"+b.dataset.sub:"hb")})}
@@ -1120,7 +1176,7 @@ function thCards(t){const parts=t.theory.split('<h3>');const out=[];if(parts[0].
  parts.slice(1).forEach(p=>{const k=p.indexOf('</h3>');out.push({h:p.slice(0,k).replace(/<[^>]+>/g,''),html:p.slice(k+5)})});return out}
 const thKey=(t,k)=>'th:'+t.id+':'+k;
 function thScore(t){const c=thCards(t);return{ok:c.filter((x,k)=>ST[thKey(t,k)]===1).length,n:c.length}}
-const seg=(t,on)=>`<div class="seg" role="tablist"><a href="#${t.id}-theorie" ${on==='th'?'aria-current="page"':''}>Theorie</a><a href="#${t.id}" ${on==='ex'?'aria-current="page"':''}>Üben</a></div>`;
+const seg=(t,on)=>`<div class="seg" role="tablist"><a href="#pfad-${t.id}" ${on==='pf'?'aria-current="page"':''}>Lernpfad</a><a href="#${t.id}-theorie" ${on==='th'?'aria-current="page"':''}>Theorie</a><a href="#${t.id}" ${on==='ex'?'aria-current="page"':''}>Üben</a></div>`;
 function labelTables(root){root.querySelectorAll("table").forEach(tb=>{const hr=tb.querySelector("tr");const hs=hr&&hr.querySelector("th")?[...hr.children].map(c=>c.textContent.trim()):null;if(hs)hr.classList.add("hr");tb.classList.add("stk");tb.querySelectorAll("tr").forEach(tr=>{if(tr===hr&&hs)return;[...tr.children].forEach((c,i)=>{if(hs&&hs[i])c.dataset.l=hs[i]})})})}
 const SECQ={passe:[{g:["pc","imp","pqp"]},{s:["être oder avoir?","Mit se oder ohne se?"]},{s:["Accord du participe passé","Angleichung bei avoir"]},{s:["Passé composé oder imparfait?","Plus-que-parfait"]}],
 hypo:[{s:["Phrases hypothétiques"]},{g:["fut","cond","condp"],s:["Unregelmässige Futur-Stämme"]},{s:["Die 5 Verwendungen des conditionnel"]}],
@@ -1162,6 +1218,7 @@ function renderStart(){const d=daysLeft();
 <a class="ovc" href="#${t.id}"><span>Üben: ${ex.done} / ${ex.n} gemacht · ${ex.ok} richtig</span><span class="meter m2"><i class="md" style="width:${ex.n?ex.done/ex.n*100:0}%"></i><i style="width:${ex.n?ex.ok/ex.n*100:0}%"></i></span></a></li>`};
  const tot=TOPICS.reduce((a,t)=>{const s=topicScore(t.id),h=thScore(t);return{eo:a.eo+s.ok,en:a.en+s.n,ed:a.ed+s.done,to:a.to+h.ok,tn:a.tn+h.n}},{eo:0,en:0,ed:0,to:0,tn:0});["theo","knack"].forEach(k=>{const s=topicScore(k);tot.eo+=s.ok;tot.en+=s.n;tot.ed+=s.done});
  view.innerHTML=`<div class="runhead"><h2>Dein Stand</h2><button class="ghost modebtn" id="smode2">${curDesign==="jour"?"☾ Dunkel":"☀ Hell"}</button></div><p class="muted" style="margin:6px 0 0">Theorie: ${tot.to} von ${tot.tn} Abschnitten verstanden · Üben: ${tot.ed} von ${tot.en} Aufgaben gemacht, ${tot.eo} davon richtig</p><div class="tbar"><span class="meter m2"><i class="md" style="width:${tot.ed/tot.en*100}%"></i><i style="width:${tot.eo/tot.en*100}%"></i></span><small class="muted">${Math.round(tot.ed/tot.en*100)} % gemacht · ${Math.round(tot.eo/tot.en*100)} % richtig</small></div>
+<div class="quick"><a class="qk" href="#pruefung"><b>Probe-Examen</b><small>10 Sätze ohne Hilfe, wie morgen</small></a><a class="qk" href="#kasten"><b>Karteikasten</b><small>Wiederholen, bis es sitzt</small></a><a class="qk" href="#fehler"><b>Fehler wiederholen</b><small>Nur was falsch war</small></a><a class="qk" href="#pfad-passe"><b>Lernpfad</b><small>Ein Thema Schritt für Schritt</small></a></div>
 <ol class="ovl">${TOPICS.map(row).join('')}
 <li class="ov"><div class="ovt"><b>Spezial</b><small>Nur Theorie oder nur das Schwierige</small></div><a class="ovc" href="#abfrage"><span>Theorie-Abfrage ${topicScore("theo").done} / ${topicScore("theo").n} gemacht</span><span class="meter"><i style="width:${topicScore("theo").ok/topicScore("theo").n*100}%"></i></span></a><a class="ovc" href="#knack"><span>Ausnahmen &amp; Knacknüsse ${topicScore("knack").done} / ${topicScore("knack").n} gemacht</span><span class="meter"><i style="width:${topicScore("knack").ok/topicScore("knack").n*100}%"></i></span></a></li>
 <li class="ov"><div class="ovt"><b>Formen üben</b><small>Konjugationstabellen, alle Zeiten</small></div><a class="ovc" href="#formen"><span>Tabellen üben →</span></a><a class="ovc" href="#quiz"><span>Gemischtes Quiz →</span></a></li></ol>
@@ -1239,7 +1296,7 @@ function runner(all,o){let resumed=0,mode='seq',order=[],i=0,okR=0,doneR=0,doneF
 ${o.topic?seg(o.topic,'ex'):''}${o.quiz?'':`<label class="sel"><span>Reihenfolge</span><select id="rf"><option value="seq">der Reihe nach</option><option value="open">nur offene &amp; falsche</option><option value="mix">gemischt</option></select></label>`}</div>
 <div class="pbar"><i id="pb"></i></div><p class="muted" id="pc" style="margin:6px 0 0"></p>
 <div id="card" class="card"></div>
-<div class="row" id="rnav" style="margin-top:14px"><button class="ghost" id="prev">← Zurück</button><button class="ghost" id="thq">Theorie</button><span style="flex:1"></span><button id="nxt">Weiter →</button></div>`;
+<div class="row" id="rnav" style="margin-top:14px"><button class="ghost" id="prev">← Zurück</button><button class="ghost" id="thq">Theorie</button><button class="ghost" id="fz">${focusPref?"Fokus beenden":"Fokus"}</button><span style="flex:1"></span><button id="nxt">Weiter →</button></div><button class="ghost" id="fzx">✕ Fokus beenden (Esc)</button>`;
  const card=document.getElementById('card');
  const stat=()=>{const total=o.quiz?order.length:all.length,okAll=all.filter(x=>ST[x.id]===1).length,dnAll=all.filter(x=>ST[x.id]===0||ST[x.id]===1).length;
   document.getElementById('pb').style.width=(order.length?Math.min(i,order.length)/order.length*100:100)+'%';
@@ -1252,17 +1309,107 @@ ${o.topic?seg(o.topic,'ex'):''}${o.quiz?'':`<label class="sel"><span>Reihenfolge
    const a=document.getElementById('again');if(a)a.onclick=()=>{mode='open';const r=view.querySelector('#rf');if(r)r.value='open';build();show()};
    const rs=document.getElementById('restart');if(rs)rs.onclick=()=>{if(o.quiz){renderQuiz();return}build();show()};return}
   const it=order[i];const was=ST[it.id];card.innerHTML=`<p class="pen" style="font-size:22px;margin:0 0 6px">${esc(it.st)}${was===1?' <span class="dtag ok">schon gemacht ✓</span>':was===0?' <span class="dtag no">letztes Mal falsch</span>':''}</p>`+itemHTML(it,i).replace(/<p class="q">\d+\. /,'<p class="q">');
-  const ex=card.querySelector('.ex');ex.classList.remove('done-ok','done-bad');
-  bind(card,[it],(x,good)=>{if(!doneFlag){doneR++;if(good)okR++}doneFlag=true;stat();const fb=card.querySelector(".fb");if(fb&&!fb.querySelector(".gonext")){const b=document.createElement("button");b.className="gonext";b.textContent=i+1<order.length?"Nächste Aufgabe →":"Fertig →";b.onclick=()=>{i++;show()};const w=document.createElement("div");w.className="fbrow";const xb=document.createElement("button");xb.className="ghost xbtn";xb.textContent="Genauer erklären";const xd=document.createElement("div");xd.className="xpl";xd.hidden=true;xd.innerHTML=(EXPL[it.st]||"")+thLinkHTML(it.st);xb.onclick=()=>{xd.hidden=!xd.hidden;xb.textContent=xd.hidden?"Genauer erklären":"Erklärung zuklappen";if(!xd.hidden)xd.scrollIntoView({block:"nearest",behavior:"smooth"})};w.append(b,xb);fb.append(w,xd);if(!matchMedia("(min-width:700px)").matches)b.scrollIntoView({block:"nearest",behavior:"smooth"});else b.focus({preventScroll:true})}});
+  const ex=card.querySelector('.ex');ex.classList.remove('done-ok','done-bad');ruleSide(it,false);
+  bind(card,[it],(x,good)=>{if(!doneFlag){doneR++;if(good)okR++}doneFlag=true;stat();ruleSide(it,true);const fb=card.querySelector(".fb");if(fb&&!fb.querySelector(".gonext")){const b=document.createElement("button");b.className="gonext";b.textContent=i+1<order.length?"Nächste Aufgabe →":"Fertig →";b.onclick=()=>{i++;show()};const w=document.createElement("div");w.className="fbrow";const xb=document.createElement("button");xb.className="ghost xbtn";xb.textContent="Genauer erklären";const xd=document.createElement("div");xd.className="xpl";xd.hidden=true;xd.innerHTML=(EXPL[it.st]||"")+thLinkHTML(it.st);xb.onclick=()=>{xd.hidden=!xd.hidden;xb.textContent=xd.hidden?"Genauer erklären":"Erklärung zuklappen";if(!xd.hidden)xd.scrollIntoView({block:"nearest",behavior:"smooth"})};w.append(b,xb);fb.append(w,xd);if(!matchMedia("(min-width:700px)").matches)b.scrollIntoView({block:"nearest",behavior:"smooth"});else b.focus({preventScroll:true})}});
   const inp=card.querySelector('input,textarea,.opt');if(inp&&matchMedia('(min-width:700px)').matches)inp.focus({preventScroll:true})}
  card.addEventListener('keydown',e=>{if(e.key!=='Enter')return;
   if(doneFlag&&!e.target.matches('[data-self]')){e.preventDefault();e.stopPropagation();i++;show();return}
   if(e.target.tagName==='TEXTAREA'&&!e.shiftKey){e.preventDefault();e.stopPropagation();card.querySelector('[data-k]').click()}},true);
  document.getElementById('nxt').onclick=()=>{i++;show()};
  document.getElementById('prev').onclick=()=>{if(i>0){i--;show()}};
- document.getElementById('thq').onclick=()=>openTheory(true);
+ document.getElementById('thq').onclick=()=>openTheory(true);document.getElementById('fz').onclick=()=>setFocus(!focusPref);document.getElementById('fzx').onclick=()=>setFocus(false);
  const rf=document.getElementById('rf');if(rf)rf.onchange=e=>{mode=e.target.value;build();show()};
- build();if(!o.quiz){const k=order.findIndex(x=>ST[x.id]!==0&&ST[x.id]!==1);if(k>0){i=k;resumed=k}}show()}
+ build();if(!o.quiz){const k=order.findIndex(x=>ST[x.id]!==0&&ST[x.id]!==1);if(k>0){i=k;resumed=k}}show();setFocus(focusPref)}
+
+/* ===== Lernmodi: Fokus (A), Lernpfad (B), Regel rechts (C), Karteikasten (D), Prüfungsblatt (E) ===== */
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+const topicItems=(id,inclT)=>(SETS[id]||[]).flatMap(s=>s.items).filter(x=>inclT||x.t!=="t");
+const TEXPL={passe:"Vergangenheit",hypo:"Si-Sätze und conditionnel",subj:"Subjonctif",indirect:"Discours indirect",passif:"Passiv",relatifs:"Pronoms relatifs",gerondif:"Gérondif und participe présent"};
+
+/* A · Fokus */
+let focusPref=LS.get("fp-focus",false);
+function setFocus(on){focusPref=on;LS.set("fp-focus",on);document.body.classList.toggle("focus",on&&!!document.getElementById("card"));const b=document.getElementById("fz");if(b)b.textContent=on?"Fokus beenden":"Fokus";if(on)scrollTo(0,0)}
+addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("focus"))setFocus(false)});
+
+/* C · passende Regel rechts */
+function ruleSide(it,answered){if(!WIDE())return;const body=document.getElementById("thbody");if(!body)return;
+ if(!answered){body.innerHTML=`<div class="rside"><p class="lab">Die Regel zu dieser Aufgabe</p><p class="muted">Sie erscheint hier, sobald du geantwortet hast. Überleg zuerst selbst, so bleibt es besser hängen.</p><button class="ghost" id="rtip">Kleinen Tipp zeigen</button><p id="rtipt" class="rtip" hidden>${KR[it.st]||"Schau auf die Signalwörter im Satz."}</p></div>`;
+  body.querySelector("#rtip").onclick=()=>{body.querySelector("#rtipt").hidden=false;body.querySelector("#rtip").remove()};return}
+ body.innerHTML=`<div class="rside"><p class="lab">Die Regel zu dieser Aufgabe</p>${EXPL[it.st]||`<p>${KR[it.st]||""}</p>`}${thLinkHTML(it.st)}</div>`;document.getElementById("th").scrollTop=0}
+
+/* E · Prüfungsblatt */
+function renderPruefung(tp){const tt=TOPICS.find(x=>x.id===tp);
+ const pool=tt?topicItems(tp):TOPICS.flatMap(t=>topicItems(t.id));
+ const items=shuffle(pool).slice(0,10);let t0=Date.now(),tm=null,done=false;
+ view.innerHTML=`<div class="runhead"><div><h2>Prüfungsblatt</h2><p class="muted" style="margin:4px 0 0">Wie im Examen: ${items.length} Aufgaben ohne Hilfe. Erst „Abgeben“ korrigiert alles.</p></div>
+<div class="selbox"><label class="sel"><span>Thema</span><select id="pts"><option value="">Alle Themen gemischt</option>${TOPICS.map(t=>`<option value="${t.id}"${t.id===tp?" selected":""}>${esc(t.nav)}</option>`).join("")}</select></label><span class="ptime" id="ptime">0:00</span></div></div>
+<ol class="psheet">${items.map((it,j)=>`<li class="pl" data-j="${j}"><div class="pq"><span class="pn">${j+1}</span><div><p class="pst">${esc(it.st)}</p><p class="q">${esc(it.q).replace("___",it.t==="f"?`<input type="text" class="pin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Lücke ${j+1}">`:"<b>_____</b>")}</p>${it.t==="c"?`<div class="row pch">${shuffle(it.opts).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`:""}</div></div><div class="pnote"></div></li>`).join("")}</ol>
+<div class="row" style="margin-top:16px" id="pact"><button id="pgo">Abgeben</button><span class="muted" id="popen"></span></div>`;
+ document.getElementById("pts").onchange=e=>{location.hash="pruefung"+(e.target.value?"-"+e.target.value:"")};
+ const tick=()=>{const s=Math.round((Date.now()-t0)/1000);const el=document.getElementById("ptime");if(!el){clearInterval(tm);return}el.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};tm=setInterval(tick,1000);
+ view.querySelectorAll(".pch").forEach(r=>r.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(done)return;r.querySelectorAll(".opt").forEach(x=>x.classList.remove("picked"));b.classList.add("picked");left()}));
+ view.querySelectorAll(".pin").forEach(i=>{i.oninput=left;i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const all=[...view.querySelectorAll(".pin")];const n=all[all.indexOf(i)+1];if(n)n.focus();else document.getElementById("pgo").focus()}}});
+ function ans(j){const li=view.querySelector(`.pl[data-j="${j}"]`),it=items[j];if(it.t==="c"){const p=li.querySelector(".opt.picked");return p?p.dataset.o:""}return li.querySelector(".pin").value.trim()}
+ function left(){const n=items.filter((x,j)=>!ans(j)).length;document.getElementById("popen").textContent=n?`noch ${n} leer`:"alles ausgefüllt"}left();
+ document.getElementById("pgo").onclick=()=>{if(done)return;done=true;clearInterval(tm);tick();let ok=0;
+  items.forEach((it,j)=>{const li=view.querySelector(`.pl[data-j="${j}"]`),a=ans(j);let good;
+   if(it.t==="c")good=a===it.a[0];else{const r=judge(a,it.a,true);good=r==="ok"}
+   ST[it.id]=good?1:(ST[it.id]===1?1:0);if(good)ok++;li.classList.add(good?"pok":"pbad");
+   if(it.t==="f"){const i=li.querySelector(".pin");i.disabled=true;if(!good){const s=document.createElement("span");s.className="pcor";s.textContent=it.a[0];i.after(s)}}
+   else li.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(b.dataset.o===it.a[0])b.classList.add("good");else if(b.classList.contains("picked"))b.classList.add("bad")});
+   if(!good)li.querySelector(".pnote").innerHTML=`<b>${j+1}</b> · ${a?`<s>${esc(a)}</s> → `:"leer → "}<b class="okt">${esc(it.a[0])}</b><br>${xh(it.h)}`});
+  save();const s=Math.round((Date.now()-t0)/1000);
+  document.getElementById("pact").innerHTML=`<p class="big" style="margin:0">${ok} / ${items.length}</p><span class="muted">in ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")} min · ${ok===items.length?"Perfekt!":ok>=items.length*0.8?"Sehr gut.":ok>=items.length*0.6?"Gut, schau dir die Fehler an.":"Lies die Theorie und üb die Fehler."}</span><a class="btn" href="#fehler">Fehler üben →</a><button class="ghost" id="pnew">Neues Blatt</button>`;
+  document.getElementById("pnew").onclick=()=>renderPruefung(tp);document.getElementById("pact").scrollIntoView({block:"center",behavior:"smooth"})}}
+
+/* B · Lernpfad */
+function renderPfad(t){const K=k=>"pf:"+t.id+":"+k,st=k=>ST[K(k)]===1;
+ const ex=(t.theory.match(/<div class="bsp">[\s\S]*?<\/div>/g)||[]);
+ let cur=[0,1,2,3].find(k=>!st(k));if(cur==null)cur=4;
+ const steps=[["Regel","Die wichtigsten Regeln in einfachen Worten"],["Gelöste Beispiele","Ganze Sätze mit markierter Form"],["Üben","5 Sätze mit Rückmeldung"],["Mini-Test","3 Sätze, alle müssen stimmen"]];
+ let practice=null,test=null;
+ function draw(){view.innerHTML=`<div class="runhead"><div><h2 class="th2">${lb(t.id,1)}${esc(t.title)}</h2><p class="muted" style="margin:4px 0 0">Lernpfad · Schritt für Schritt durch das Thema</p></div>${seg(t,"pf")}</div>
+<ol class="steps">${steps.map((s,k)=>{const d=st(k),c=k===cur,lk=k>cur;return `<li class="${d?"sdone":""}${c?" scur":""}${lk?" slock":""}"><span class="sn">${d?"✓":k+1}</span><div class="sbox"><div class="shd"><b>${s[0]}</b><span class="muted">${d?"erledigt":lk?"öffnet nach Schritt "+k:s[1]}</span>${d&&!c?`<button class="ghost sopen" data-k="${k}">Nochmals</button>`:""}</div>${c?`<div class="sbody" id="sb"></div>`:""}</div></li>`}).join("")}</ol>
+${cur>=4?`<div class="card"><p class="big">Thema geschafft!</p><p>Du hast den ganzen Lernpfad gemacht. Jetzt festigen: im Karteikasten wiederholen oder ein Prüfungsblatt lösen.</p><div class="row"><a class="btn" href="#pruefung-${t.id}">Prüfungsblatt →</a><a class="btn ghost" href="#kasten">Karteikasten</a><button class="ghost" id="preset">Pfad neu starten</button></div></div>`:""}`;
+  view.querySelectorAll(".sopen").forEach(b=>b.onclick=()=>{cur=+b.dataset.k;practice=test=null;draw()});
+  const pr=document.getElementById("preset");if(pr)pr.onclick=()=>{[0,1,2,3].forEach(k=>delete ST[K(k)]);save();cur=0;draw()};
+  const sb=document.getElementById("sb");if(!sb)return;
+  const fin=()=>{ST[K(cur)]=1;save();cur=[0,1,2,3].find(k=>!st(k));if(cur==null)cur=4;practice=test=null;draw();const el=view.querySelector(".scur")||view.querySelector(".card");if(el)el.scrollIntoView({block:"start",behavior:"smooth"})};
+  if(cur===0){sb.innerHTML=`<div class="xpl" style="margin-top:0">${EXPL[TEXPL[t.id]]||""}</div><div class="row" style="margin-top:12px"><button id="sgo">Gelesen, weiter ✓</button><a class="btn ghost" href="#${t.id}-theorie">Ganze Theorie</a></div>`;sb.querySelector("#sgo").onclick=fin}
+  else if(cur===1){sb.innerHTML=(ex.length?ex.join(""):`<p class="muted">Für dieses Thema stehen die Beispiele in der Theorie.</p>`)+`<div class="row" style="margin-top:12px"><button id="sgo">Angeschaut, weiter ✓</button></div>`;sb.querySelector("#sgo").onclick=fin}
+  else{const isT=cur===3,n=isT?3:5;let set=isT?test:practice;if(!set){set=shuffle(topicItems(t.id)).slice(0,n);if(isT)test=set;else practice=set}
+   const res={};sb.innerHTML=(isT?`<p class="muted" style="margin:0 0 6px">Ohne Hilfe. Alle 3 richtig = Schritt geschafft.</p>`:"")+set.map((it,j)=>itemHTML(it,j)).join("")+`<div class="row" id="sres" style="margin-top:12px"><span class="muted">noch ${set.length} offen</span></div>`;
+   bind(sb,set,(it,ok)=>{if(it.id in res)return;res[it.id]=ok;const k=Object.keys(res).length,g=Object.values(res).filter(Boolean).length,out=sb.querySelector("#sres");
+    if(k<set.length){out.innerHTML=`<span class="muted">noch ${set.length-k} offen</span>`;return}
+    if(!isT||g===set.length){out.innerHTML=`<span class="okc">${g} von ${set.length} richtig${isT?" · Test bestanden!":""}</span><button id="sgo">Weiter ✓</button>`;out.querySelector("#sgo").onclick=fin}
+    else{out.innerHTML=`<span class="red"><b>${g} von ${set.length}.</b> Noch nicht ganz.</span><button id="sagain">Neuer Test</button><button class="ghost" id="sback">Nochmals üben</button>`;out.querySelector("#sagain").onclick=()=>{test=null;draw()};out.querySelector("#sback").onclick=()=>{delete ST[K(2)];save();cur=2;practice=null;draw()}}})}}
+ draw()}
+
+/* D · Karteikasten */
+const BOXI=[0,5*60e3,30*60e3,24*3600e3],BOXN=["Fach 1 · jetzt","Fach 2 · in 5 Min","Fach 3 · in 30 Min","Fach 4 · morgen"];
+function renderKasten(tp){let BX=LS.get("fp-box",{});const tt=TOPICS.find(x=>x.id===tp);
+ const pool=(tt?topicItems(tp):TOPICS.flatMap(t=>topicItems(t.id)).concat(topicItems("knack")));const byId={};pool.forEach(x=>byId[x.id]=x);
+ let cur=null,answered=false,last=null;
+ const counts=()=>{const c=[0,0,0,0];pool.forEach(x=>{const b=BX[x.id];c[b?b[0]-1:0]++});return c};
+ function pick(){const now=Date.now();const due=pool.filter(x=>BX[x.id]&&BX[x.id][1]<=now&&x.id!==last).sort((a,b)=>BX[a.id][0]-BX[b.id][0]||BX[a.id][1]-BX[b.id][1]);
+  if(due.length)return due[0];const fresh=shuffle(pool.filter(x=>!BX[x.id]&&x.id!==last));if(fresh.length)return fresh[0];
+  const soon=pool.filter(x=>x.id!==last).sort((a,b)=>BX[a.id][1]-BX[b.id][1]);return soon[0]||pool[0]}
+ function put(it,b){BX[it.id]=[b,Date.now()+(b===1?60e3:BOXI[b-1])];LS.set("fp-box",BX)}
+ function draw(){const c=counts();cur=pick();answered=false;const b=BX[cur.id]?BX[cur.id][0]:1;
+  view.innerHTML=`<div class="runhead"><div><h2>Karteikasten</h2><p class="muted" style="margin:4px 0 0">Richtig: Die Karte rückt ein Fach weiter und kommt seltener. Falsch: zurück in Fach 1, sie kommt bald wieder.</p></div>
+<div class="selbox"><label class="sel"><span>Thema</span><select id="kts"><option value="">Alle Themen + Knacknüsse</option>${TOPICS.map(t=>`<option value="${t.id}"${t.id===tp?" selected":""}>${esc(t.nav)}</option>`).join("")}</select></label></div></div>
+<div class="boxes">${c.map((n,k)=>`<div class="bx${k===b-1?" on":""}"><span>${BOXN[k]}</span><b>${n}</b></div>`).join("")}</div>
+<div class="deck"><div class="card kcard" id="card"><p class="pen" style="font-size:15px;margin:0 0 6px">Karte aus ${BOXN[b-1].split(" · ")[0]} · ${esc(cur.st)}</p>${itemHTML(cur,0).replace(/<p class="q">\d+\. /,'<p class="q">')}<div id="krate"></div></div></div>`;
+  document.getElementById("kts").onchange=e=>{location.hash="kasten"+(e.target.value?"-"+e.target.value:"")};
+  const card=document.getElementById("card");
+  bind(card,[cur],(it,ok)=>{if(answered)return;answered=true;last=it.id;const r=document.getElementById("krate");
+   if(ok){put(it,Math.min(4,b+1));r.innerHTML=`<div class="row" style="margin-top:12px"><span class="okc">Rückt in ${BOXN[Math.min(4,b+1)-1].split(" · ")[0]}</span><button id="knext">Nächste Karte (Enter) →</button></div>`;r.querySelector("#knext").onclick=draw;r.querySelector("#knext").focus({preventScroll:true})}
+   else{r.innerHTML=`<p class="lab" style="margin:14px 0 6px">Was war los?</p><div class="rate"><button data-r="1">Wusste ich nicht<small>bleibt in Fach 1</small></button><button data-r="m">Verwechselt<small>Fach 1 + Merkhilfe</small></button><button data-r="2">Flüchtigkeitsfehler<small>darf in Fach 2</small></button></div><div id="kmerk"></div>`;
+    r.querySelectorAll("[data-r]").forEach(x=>x.onclick=()=>{const v=x.dataset.r;put(it,v==="2"?2:1);
+     if(v==="m"){r.querySelector("#kmerk").innerHTML=`<div class="xpl">${EXPL[it.st]||KR[it.st]||""}</div><div class="row" style="margin-top:10px"><button id="knext">Nächste Karte →</button></div>`;r.querySelector("#knext").onclick=draw;r.querySelectorAll("[data-r]").forEach(y=>y.disabled=true)}else draw()})}});
+  card.addEventListener("keydown",e=>{if(e.key==="Enter"&&answered){const n=document.getElementById("knext");if(n){e.preventDefault();n.click()}}},true)}
+ draw()}
 
 function renderQuiz(){const pool=[];Object.values(SETS).forEach(ss=>ss.forEach(s=>s.items.forEach(it=>{if(it.t!=='t')pool.push(it)})));
  runner(pool,{title:'Gemischtes Quiz',sub:'20 zufällige Aufgaben aus allen Themen',quiz:true})}
@@ -1280,7 +1427,7 @@ const WIDE=()=>matchMedia("(min-width:1100px)").matches;
 function renderSide(){const el=document.getElementById("side");if(!el)return;const r=location.hash.slice(1)||"start",cur=h=>h===r?' aria-current="page"':"";
  const L=(h,txt,extra)=>`<a href="#${h}"${cur(h)}>${txt}${extra?`<small>${extra}</small>`:""}</a>`;
  el.innerHTML=`<div class="brand"><b>Examen de grammaire</b><small>${esc((document.getElementById("count")||{}).textContent||"")}</small></div><button class="ghost sclose">Schliessen ✕</button>${L("start","Mein Stand")}${L("zeiten","Zeiten")}<p class="sh">Themen</p>${TOPICS.map(t=>{const ex=topicScore(t.id),th=thScore(t);const on=r===t.id||r===t.id+"-theorie";return `<a href="#${t.id}"${on?' aria-current="page"':""}>${lb(t.id)}<span class="sn">${esc(t.nav)}</span><small>${ex.ok}/${ex.n}</small></a>`}).join("")}
-<p class="sh">Übungssorten · alle Themen</p>${L("formen","Konjugationstabellen")}${L("blitz","Blitz-Formen")}${L("typ-f","Lückentext")}${L("typ-c","Multiple Choice")}${L("typ-t","Sätze umformen")}${L("abfrage","Theorie-Abfrage")}${L("knack","Ausnahmen & Knacknüsse")}${L("quiz","Gemischtes Quiz")}${L("fehler","Fehler wiederholen")}
+<p class="sh">Übungssorten · alle Themen</p>${L("formen","Konjugationstabellen")}${L("blitz","Blitz-Formen")}${L("typ-f","Lückentext")}${L("typ-c","Multiple Choice")}${L("typ-t","Sätze umformen")}${L("pruefung","Prüfungsblatt")}${L("kasten","Karteikasten")}${L("abfrage","Theorie-Abfrage")}${L("knack","Ausnahmen & Knacknüsse")}${L("quiz","Gemischtes Quiz")}${L("fehler","Fehler wiederholen")}
 <p class="sh">Ansicht</p><button class="ghost modebtn" id="smode">${curDesign==="jour"?"☾ Dunkel":"☀ Hell"}</button><button class="ghost" id="sdes">Design wählen</button>`;
  el.querySelector("#smode").onclick=e=>{e.stopPropagation();toggleMode()};
  el.querySelector("#sdes").onclick=e=>{e.stopPropagation();openSide(false);menuOn=null;openMenu("hb:design")}}
@@ -1294,8 +1441,8 @@ function applyWide(){document.body.classList.toggle("wide",WIDE());if(WIDE())ren
 addEventListener("resize",()=>{const w=document.body.classList.contains("wide");if(w!==WIDE())applyWide()});
 function openTheory(on){document.body.classList.toggle('th-open',on);document.getElementById('thb').setAttribute('aria-expanded',on);try{localStorage.setItem('fp-th',on?1:0)}catch(e){}if(on)renderTheory()}
 
-function route(){document.body.dataset.page=(location.hash.slice(1)||"start");{const id0=(location.hash.slice(1)||"").replace(/-theorie$/,"");document.body.style.setProperty("--tc",LINE[id0]?LINE[id0][1]:"#f59eb3");document.body.style.setProperty("--tct",LINE[id0]?LINE[id0][2]:"#1a1a1a")}const r=location.hash.slice(1)||'start';const isTh=/-theorie$/.test(r),id=r.replace(/-theorie$/,'');const t=TOPICS.find(x=>x.id===id);if(t)thTopic=t.id;else if(r==='formen')thTopic='forms';if(document.body.classList.contains('th-open')||WIDE())renderTheory();renderNav(r);renderSide();
- if(t)(isTh?renderTheoryCards(t):renderTopic(t));else if(r==='formen')renderFormen();else if(r==='quiz')renderQuiz();else if(r==='blitz')renderBlitz();else if(/^blitz-/.test(r)&&TN[r.slice(6)])renderBlitz(r.slice(6));else if(/^formen-/.test(r))renderFormen(r.slice(7));else if(r==='zeiten')renderZeiten();else if(/^zeit-/.test(r)&&USE[r.slice(5)])renderZeit(r.slice(5));else if(r==='fehler')renderFehler();else if(MODES[r])renderMode(r);else if(/^typ-[fct](-[a-z]+)?$/.test(r))renderType(r[4],r.slice(6));else renderStart();
+function route(){document.body.classList.remove("focus");document.body.dataset.page=(location.hash.slice(1)||"start");{const id0=(location.hash.slice(1)||"").replace(/-theorie$/,"");document.body.style.setProperty("--tc",LINE[id0]?LINE[id0][1]:"#f59eb3");document.body.style.setProperty("--tct",LINE[id0]?LINE[id0][2]:"#1a1a1a")}const r=location.hash.slice(1)||'start';const isTh=/-theorie$/.test(r),id=r.replace(/-theorie$/,'');{const pm=r.match(/^(?:pfad|pruefung|kasten)-([a-z]+)$/);if(pm&&TOPICS.find(x=>x.id===pm[1]))thTopic=pm[1]}const t=TOPICS.find(x=>x.id===id);if(t)thTopic=t.id;else if(r==='formen')thTopic='forms';if(document.body.classList.contains('th-open')||WIDE())renderTheory();renderNav(r);renderSide();
+ if(t)(isTh?renderTheoryCards(t):renderTopic(t));else if(r==='formen')renderFormen();else if(r==='quiz')renderQuiz();else if(r==='blitz')renderBlitz();else if(/^blitz-/.test(r)&&TN[r.slice(6)])renderBlitz(r.slice(6));else if(/^formen-/.test(r))renderFormen(r.slice(7));else if(r==='zeiten')renderZeiten();else if(/^zeit-/.test(r)&&USE[r.slice(5)])renderZeit(r.slice(5));else if(r==='fehler')renderFehler();else if(MODES[r])renderMode(r);else if(r==='pruefung'||/^pruefung-/.test(r))renderPruefung(r.slice(9));else if(/^pfad-/.test(r)&&TOPICS.find(x=>x.id===r.slice(5)))renderPfad(TOPICS.find(x=>x.id===r.slice(5)));else if(r==='kasten'||/^kasten-/.test(r))renderKasten(r.slice(7));else if(/^typ-[fct](-[a-z]+)?$/.test(r))renderType(r[4],r.slice(6));else renderStart();
  window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
