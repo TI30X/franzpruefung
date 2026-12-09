@@ -16,7 +16,7 @@
 <style>
 /* VOICE everyday study tool, calm and quick; exam in two days.
    IDEA the Paris Métro: every exam topic is a Métro line with its own colour and round line number, the header is an enamel station sign.
-   PICTURE the network plan on "Mein Stand": topics as coloured lines with stations (theory sections, exercises) filling as you progress.
+   PICTURE the network plan on "Heute": topics as coloured lines with stations (theory sections, exercises) filling as you progress.
    COLOUR white ground, enamel blue #1f2f73 sign band and buttons, line colours per topic, green ok, red error.
    TYPE Barlow Semi Condensed (signage) + Atkinson Hyperlegible (text).
    LAYOUT sign band, sticky bar with menu, one column up to 920px; phone stacks the same. */
@@ -450,6 +450,21 @@ body.focus #card .fb>*{max-width:760px;margin-left:auto;margin-right:auto}
 .ovg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .ovm{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
 .ovm:hover{border-color:var(--pen)}.ovm b{font-size:16.5px}.ovm span{font-size:14.5px;line-height:1.45}.ovm em{font-style:normal;font-size:13.5px;color:var(--mute)}.ovm small{margin-top:auto;padding-top:4px;font-weight:700;font-size:13px;color:var(--pen)}
+
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:0 0 14px}.hero h2{font-size:clamp(30px,4vw,40px)}
+.next{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);border:2px solid var(--pen);border-radius:16px;padding:16px 18px;background:color-mix(in srgb,var(--tc) 12%,var(--paper))}
+.next .lab{margin:0}.next b{font-size:21px;color:var(--pen)}.next small{font-size:15px;color:var(--ink);opacity:.8}.next:hover{background:color-mix(in srgb,var(--tc) 20%,var(--paper))}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 4px}
+.kpis a{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.kpis b{font-size:26px;line-height:1.1}.kpis b small{font-size:15px;color:var(--mute);font-weight:600}.kpis span{font-size:13.5px;color:var(--mute)}
+.rdy{list-style:none;margin:0;padding:0}
+.rdy li{display:grid;grid-template-columns:minmax(0,1fr) auto 140px auto;gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rt{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);min-width:0}.rt span{display:flex;flex-direction:column;min-width:0}.rt small{color:var(--mute);font-size:13px}
+.rchip{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;border:1.5px solid var(--line);white-space:nowrap}
+.rchip.rok{color:var(--ok);border-color:var(--ok)}.rchip.rmid{color:var(--pen);border-color:var(--pen)}.rchip.rlow{color:var(--red);border-color:var(--red)}.rchip.rnone{color:var(--mute)}
+.rbar{width:100%}.racts{display:flex;gap:6px}.racts a{font-size:13.5px;font-weight:700;text-decoration:none;padding:5px 10px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink)}.racts a:hover{border-color:var(--pen)}
+@media(max-width:700px){.rdy li{grid-template-columns:minmax(0,1fr) auto}.rbar{grid-column:1/-1}.racts{grid-column:1/-1}.kpis b{font-size:22px}}
+body:not(.wide) .hero .lab{display:none}
 </style>
 </head>
 <body>
@@ -457,7 +472,7 @@ body.focus #card .fb>*{max-width:760px;margin-left:auto;margin-right:auto}
   <h1>Examen de grammaire</h1>
   <p class="pen red" id="count" style="margin:0"></p>
 </div></header>
-<nav><div class="navrow"><button class="ghost mbtn" id="mb" aria-expanded="false" aria-controls="menu"><span class="hb" aria-hidden="true">☰</span> <span id="mcur">Mein Stand</span></button><button class="mbtn" id="ub" aria-expanded="false" aria-controls="menu">Üben ▾</button><span style="flex:1"></span><button class="ghost" id="thb" aria-expanded="false" aria-controls="th">Theorie</button></div><div id="menu" class="menu" hidden></div></nav>
+<nav><div class="navrow"><button class="ghost mbtn" id="mb" aria-expanded="false" aria-controls="menu"><span class="hb" aria-hidden="true">☰</span> <span id="mcur">Heute</span></button><button class="mbtn" id="ub" aria-expanded="false" aria-controls="menu">Üben ▾</button><span style="flex:1"></span><button class="ghost" id="thb" aria-expanded="false" aria-controls="th">Theorie</button></div><div id="menu" class="menu" hidden></div></nav>
 <div class="app"><aside id="side" aria-label="Navigation"></aside><main><div class="wrap" id="view"></div></main>
 <aside id="th" aria-label="Theorie"><div class="thtop"><select id="thsel" aria-label="Thema"></select><button class="ghost" id="thx">Schliessen</button></div><div id="thbody" class="th"></div></aside></div>
 <div id="bd"></div><div class="accents" id="acc"></div>
@@ -1190,12 +1205,12 @@ function topicScore(id){let ok=0,n=0,done=0;(SETS[id]||[]).forEach(s=>s.items.fo
 
 /* ---------- render ---------- */
 const view=document.getElementById('view');
-const ROUTES=[{id:'start',nav:'Mein Stand'},{id:'formen',nav:'Formen üben'},...TOPICS,{id:'quiz',nav:'Schnelltest gemischt'}];
+const ROUTES=[{id:'start',nav:'Heute'},{id:'formen',nav:'Formen üben'},...TOPICS,{id:'quiz',nav:'Schnelltest gemischt'}];
 const TYPES={f:{nav:"Lücken füllen",d:"Die richtige Form in die Lücke schreiben"},c:{nav:"Ankreuzen",d:"Aus zwei bis vier Möglichkeiten wählen"},t:{nav:"Sätze umformen",d:"Ganze Sätze umschreiben, z. B. ins Passiv oder in die indirekte Rede"}};
-const EXTRA={uebersicht:"Übersicht",formen:"Verbtabellen",blitz:"Formen-Blitz",quiz:"Schnelltest gemischt",fehler:"Meine Fehler",abfrage:"Regeln abfragen",knack:"Fallen & Ausnahmen","typ-f":TYPES.f.nav,"typ-c":TYPES.c.nav,"typ-t":TYPES.t.nav,start:"Mein Stand"};
+const EXTRA={uebersicht:"Übersicht",formen:"Verbtabellen",blitz:"Formen-Blitz",quiz:"Schnelltest gemischt",fehler:"Meine Fehler",abfrage:"Regeln abfragen",knack:"Fallen & Ausnahmen","typ-f":TYPES.f.nav,"typ-c":TYPES.c.nav,"typ-t":TYPES.t.nav,start:"Heute"};
 const allItems=()=>{const p=[];Object.values(SETS).forEach(ss=>ss.forEach(s=>p.push(...s.items)));return p};
 let menuOn=null;
-function curLabel(r){{const m=r.match(/^(pruefung|kasten|pfad|bueffeln)(?:-(\w+))?$/);if(m){const t=TOPICS.find(x=>x.id===m[2]);return({bueffeln:"Lernen bis es sitzt",pruefung:"Probe-Examen",kasten:"Karteikarten",pfad:"Lernpfad"})[m[1]]+(t?" · "+t.nav:"")}}if(/^typ-[fct]-/.test(r)){const t=TOPICS.find(x=>x.id===r.slice(6));return TYPES[r[4]].nav+(t?" · "+t.nav:"")}if(r==="zeiten")return "Zeiten";if(/^zeit-/.test(r))return TN[r.slice(5)]||"Zeiten";if(/^(formen|blitz)-/.test(r))return (r[0]==="f"?"Tabelle · ":"Blitz · ")+(TN[r.split("-")[1]]||"");const id=r.replace(/-theorie$/,"");const t=TOPICS.find(x=>x.id===id);return t?t.nav+(r.endsWith("-theorie")?" · Theorie":" · Üben"):(EXTRA[r]||"Mein Stand")}
+function curLabel(r){{const m=r.match(/^(pruefung|kasten|pfad|bueffeln)(?:-(\w+))?$/);if(m){const t=TOPICS.find(x=>x.id===m[2]);return({bueffeln:"Lernen bis es sitzt",pruefung:"Probe-Examen",kasten:"Karteikarten",pfad:"Lernpfad"})[m[1]]+(t?" · "+t.nav:"")}}if(/^typ-[fct]-/.test(r)){const t=TOPICS.find(x=>x.id===r.slice(6));return TYPES[r[4]].nav+(t?" · "+t.nav:"")}if(r==="zeiten")return "Zeiten";if(/^zeit-/.test(r))return TN[r.slice(5)]||"Zeiten";if(/^(formen|blitz)-/.test(r))return (r[0]==="f"?"Tabelle · ":"Blitz · ")+(TN[r.split("-")[1]]||"");const id=r.replace(/-theorie$/,"");const t=TOPICS.find(x=>x.id===id);return t?t.nav+(r.endsWith("-theorie")?" · Theorie":" · Üben"):(EXTRA[r]||"Heute")}
 function renderNav(r){document.getElementById("mcur").textContent=curLabel(r);closeMenu()}
 function closeMenu(){menuOn=null;const m=document.getElementById("menu");m.hidden=true;document.getElementById("mb").setAttribute("aria-expanded",false);document.getElementById("ub").setAttribute("aria-expanded",false)}
 function openMenu(which){if(menuOn===which){closeMenu();return}menuOn=which;const m=document.getElementById("menu"),r=location.hash.slice(1)||"start",cur=h=>h===r?' aria-current="page"':"";
@@ -1203,7 +1218,7 @@ function openMenu(which){if(menuOn===which){closeMenu();return}menuOn=which;cons
  if(which==="hb"||which.startsWith("hb:")){const sub=which.split(":")[1]||"";const back=`<button class="ghost mback" data-sub="">‹ Menü</button>`;
   const row=(h,b,d,extra)=>`<a class="mi" href="#${h}"${cur(h)}><b>${b}</b>${d?`<small>${d}</small>`:""}${extra?`<em>${extra}</em>`:""}</a>`;
   const sm=(k,b,d)=>`<button class="mi msub" data-sub="${k}"><b>${b} ›</b><small>${d}</small></button>`;
-  if(!sub)m.innerHTML=`<div class="mg mone">${row("start","Mein Stand","Was du schon verstanden und geübt hast")}${sm("zeiten","Zeiten","Alle Zeiten antippen: Bildung, Gebrauch, üben")}${sm("themen","Themen","Theorie und Aufgaben pro Prüfungsthema")}${sm("uebungen","Übungen","Lernen bis es sitzt, Probe-Examen, Karteikarten …")}${sm("design","Design","Aussehen der Seite wählen")}</div>`;
+  if(!sub)m.innerHTML=`<div class="mg mone">${row("start","Heute","Was du schon verstanden und geübt hast")}${sm("zeiten","Zeiten","Alle Zeiten antippen: Bildung, Gebrauch, üben")}${sm("themen","Themen","Theorie und Aufgaben pro Prüfungsthema")}${sm("uebungen","Übungen","Lernen bis es sitzt, Probe-Examen, Karteikarten …")}${sm("design","Design","Aussehen der Seite wählen")}</div>`;
   else if(sub==="zeiten")m.innerHTML=back+`<p class="mh">Zeiten</p><div class="mg">${row("zeiten","Übersicht aller Zeiten","")}${Object.keys(TN).map(t=>row("zeit-"+t,TN[t],RULE[t])).join("")}</div>`;
   else if(sub==="design"){m.innerHTML=back+`<p class="mh">Design wählen</p><div class="mg">${DESIGNS.map(d=>`<button class="mi dpick${d.id===curDesign?" on":""}" data-d="${d.id}"><span class="dsw">${d.c.map(c=>`<i style="background:${c}"></i>`).join("")}</span><b>${d.n}${d.id===curDesign?" ✓":""}</b><small>${d.d}</small></button>`).join("")}</div>`;
    m.querySelectorAll(".dpick").forEach(b=>b.onclick=e=>{e.stopPropagation();setDesign(b.dataset.d);menuOn=null;openMenu("hb:design")});bindSub(m);m.hidden=false;return}
@@ -1348,18 +1363,28 @@ function renderTheoryCards(t){const QZ={};const cards=thCards(t);let open=cards.
  function bindGot(root){root.querySelectorAll("[data-got]").forEach(b=>b.onclick=()=>{const k=+b.dataset.got;ST[thKey(t,k)]=1;save();open=cards.findIndex((x,j)=>j>k&&ST[thKey(t,j)]!==1);show();const el=view.querySelectorAll(".tli")[open<0?k:open];if(el)el.scrollIntoView({block:"start",behavior:"smooth"})})}
  show();if(jump!=null)setTimeout(()=>{const el=view.querySelectorAll(".tli")[jump];if(el){el.scrollIntoView({block:"start"});scrollBy(0,-70)}},60)}
 
-function renderStart(){const d=daysLeft();
- const row=t=>{const th=thScore(t),ex=topicScore(t.id),thd=th.ok===th.n;
-  return `<li class="ov" style="--lc:${LINE[t.id][1]}"><div class="ovt">${lb(t.id)}<b>${t.title}</b><small>${t.sub}</small></div>
-<a class="ovc" href="#${t.id}-theorie"><span>Theorie ${thd?'<span class="okc">✓ verstanden</span>':th.ok?th.ok+' / '+th.n+' verstanden':'noch nicht angeschaut'}</span><span class="meter"><i style="width:${th.ok/th.n*100}%"></i></span></a>
-<a class="ovc" href="#${t.id}"><span>Üben: ${ex.done} / ${ex.n} gemacht · ${ex.ok} richtig</span><span class="meter m2"><i class="md" style="width:${ex.n?ex.done/ex.n*100:0}%"></i><i style="width:${ex.n?ex.ok/ex.n*100:0}%"></i></span></a></li>`};
- const tot=TOPICS.reduce((a,t)=>{const s=topicScore(t.id),h=thScore(t);return{eo:a.eo+s.ok,en:a.en+s.n,ed:a.ed+s.done,to:a.to+h.ok,tn:a.tn+h.n}},{eo:0,en:0,ed:0,to:0,tn:0});["theo","knack"].forEach(k=>{const s=topicScore(k);tot.eo+=s.ok;tot.en+=s.n;tot.ed+=s.done});
- view.innerHTML=`<div class="runhead"><h2>Dein Stand</h2><button class="ghost modebtn" id="smode2">${curDesign==="jour"?"☾ Dunkel":"☀ Hell"}</button></div><p class="muted" style="margin:6px 0 0">Theorie: ${tot.to} von ${tot.tn} Abschnitten verstanden · Üben: ${tot.ed} von ${tot.en} Aufgaben gemacht, ${tot.eo} davon richtig</p><div class="tbar"><span class="meter m2"><i class="md" style="width:${tot.ed/tot.en*100}%"></i><i style="width:${tot.eo/tot.en*100}%"></i></span><small class="muted">${Math.round(tot.ed/tot.en*100)} % gemacht · ${Math.round(tot.eo/tot.en*100)} % richtig</small></div>
-<div class="quick"><a class="qk" href="#bueffeln"><b>Lernen bis es sitzt</b><small>Theorie → Sätze → zurück, bis es sitzt</small></a><a class="qk" href="#pruefung"><b>Probe-Examen</b><small>10 Sätze ohne Hilfe, wie morgen</small></a><a class="qk" href="#kasten"><b>Karteikarten</b><small>Wiederholen, bis es sitzt</small></a><a class="qk" href="#fehler"><b>Meine Fehler</b><small>Nur was falsch war</small></a><a class="qk" href="#pfad-passe"><b>Lernpfad</b><small>Ein Thema Schritt für Schritt</small></a></div>
-<ol class="ovl">${TOPICS.map(row).join('')}
-<li class="ov"><div class="ovt"><b>Spezial</b><small>Nur Theorie oder nur das Schwierige</small></div><a class="ovc" href="#abfrage"><span>Regeln abfragen ${topicScore("theo").done} / ${topicScore("theo").n} gemacht</span><span class="meter"><i style="width:${topicScore("theo").ok/topicScore("theo").n*100}%"></i></span></a><a class="ovc" href="#knack"><span>Fallen & Ausnahmen ${topicScore("knack").done} / ${topicScore("knack").n} gemacht</span><span class="meter"><i style="width:${topicScore("knack").ok/topicScore("knack").n*100}%"></i></span></a></li>
-<li class="ov"><div class="ovt"><b>Formen üben</b><small>Verbtabellen, alle Zeiten</small></div><a class="ovc" href="#formen"><span>Tabellen üben →</span></a><a class="ovc" href="#quiz"><span>Schnelltest gemischt →</span></a></li></ol>
-<p class="row"><button class="ghost" id="dsg">Design wählen</button><button class="ghost" id="reset">Fortschritt zurücksetzen</button></p>`;
+function readiness(t){const c=thCards(t),bf=c.filter((x,j)=>ST["bf:"+t.id+":"+j]===1).length,sc=topicScore(t.id);
+ const acc=sc.done?sc.ok/sc.done:0,cov=sc.n?Math.min(1,sc.done/Math.min(sc.n,20)):0;const r=Math.round(100*(0.5*bf/c.length+0.5*acc*cov));
+ return{r,bf,bn:c.length,sc,lab:r>=80?"sitzt":r>=50?"fast":r>0?"wackelt":"noch offen",cls:r>=80?"rok":r>=50?"rmid":r>0?"rlow":"rnone"}}
+function nextStep(){const fx=allItems().filter(x=>ST[x.id]===0).length;
+ const rs=TOPICS.map(t=>({t,...readiness(t)}));const weak=rs.filter(x=>x.bf<x.bn).sort((x,y)=>x.r-y.r)[0];
+ if(fx>=8)return{h:"#fehler",b:"Meine Fehler wiederholen",d:`Du hast ${fx} offene Fehler. Räum die zuerst weg, dann bleibt es hängen.`};
+ if(weak){const c=thCards(weak.t),k=c.findIndex((x,j)=>ST["bf:"+weak.t.id+":"+j]!==1);return{h:"#bueffeln-"+weak.t.id,b:`Lernen bis es sitzt: ${weak.t.nav}`,d:`Hier bist du am wenigsten sicher. Weiter mit Abschnitt ${k+1} von ${c.length}: „${c[k].h}“.`}}
+ if(fx)return{h:"#fehler",b:"Meine Fehler wiederholen",d:`Noch ${fx} offene Fehler.`};
+ return{h:"#pruefung",b:"Probe-Examen schreiben",d:"Alle Abschnitte sitzen. Teste dich jetzt wie morgen im Examen."}}
+function renderStart(){const d=daysLeft();const fx=allItems().filter(x=>ST[x.id]===0).length;
+ const rs=TOPICS.map(t=>({t,...readiness(t)})),ns=nextStep();
+ const bfD=rs.reduce((a,x)=>a+x.bf,0),bfN=rs.reduce((a,x)=>a+x.bn,0),okAll=allItems().filter(x=>ST[x.id]===1).length,nAll=allItems().length;
+ const avg=Math.round(rs.reduce((a,x)=>a+x.r,0)/rs.length);
+ view.innerHTML=`<div class="hero"><div><p class="lab" style="margin:0">${d>1?"Noch "+d+" Tage":d===1?"Morgen ist das Examen":d===0?"Heute ist das Examen":"Examen vorbei"}</p><h2 style="margin:2px 0 0">Bereit zu ${avg} %</h2></div><button class="ghost modebtn" id="smode2">${curDesign==="jour"?"☾ Dunkel":"☀ Hell"}</button></div>
+<a class="next" href="${ns.h}"><span class="lab">Als Nächstes</span><b>${esc(ns.b)} →</b><small>${esc(ns.d)}</small></a>
+<div class="kpis"><a href="#bueffeln"><b>${bfD}<small>/${bfN}</small></b><span>Abschnitte sitzen</span></a><a href="#uebersicht"><b>${okAll}<small>/${nAll}</small></b><span>Aufgaben richtig</span></a><a href="#fehler"><b>${fx}</b><span>offene Fehler</span></a></div>
+<h3 class="ovh">Wie sicher bist du pro Thema?</h3>
+<ol class="rdy">${rs.map(x=>`<li><a class="rt" href="#${x.t.id}-theorie">${lb(x.t.id)}<span><b>${esc(x.t.title)}</b><small>${x.bf}/${x.bn} Abschnitte sitzen · ${x.sc.done}/${x.sc.n} Aufgaben gemacht, ${x.sc.ok} richtig</small></span></a>
+<span class="rchip ${x.cls}">${x.lab}</span><span class="meter rbar"><i style="width:${x.r}%"></i></span>
+<span class="racts"><a href="#bueffeln-${x.t.id}">Lernen</a><a href="#pruefung-${x.t.id}">Testen</a></span></li>`).join("")}</ol>
+<p class="muted" style="font-size:13.5px">„Bereit“ zählt zur Hälfte die Abschnitte, die bei „Lernen bis es sitzt“ mit 4 von 4 geklappt haben, und zur Hälfte, wie viele deiner Antworten richtig sind.</p>
+<p class="row" style="margin-top:18px"><a class="btn ghost" href="#uebersicht">Alle Übungsarten</a><button class="ghost" id="dsg">Design wählen</button><button class="ghost" id="reset">Fortschritt zurücksetzen</button></p>`;
  document.getElementById('count').textContent=d>1?`Noch ${d} Tage bis zum Examen`:d===1?'Morgen ist das Examen!':d===0?'Heute ist das Examen. Bonne chance !':'';
  document.getElementById("smode2").onclick=e=>{e.stopPropagation();toggleMode()};document.getElementById("dsg").onclick=e=>{e.stopPropagation();scrollTo(0,0);menuOn=null;openMenu("hb:design")};const rb=document.getElementById('reset');rb.onclick=()=>{if(rb.dataset.c){ST={};save();renderStart()}else{rb.dataset.c=1;rb.textContent='Wirklich alles löschen? Nochmals klicken'}}}
 
@@ -1627,7 +1652,7 @@ labelTables(body);
 const WIDE=()=>matchMedia("(min-width:1100px)").matches;
 function renderSide(){const el=document.getElementById("side");if(!el)return;const r=location.hash.slice(1)||"start",cur=h=>h===r?' aria-current="page"':"";
  const L=(h,txt,extra)=>`<a href="#${h}"${cur(h)}>${txt}${extra?`<small>${extra}</small>`:""}</a>`;
- el.innerHTML=`<div class="brand"><b>Examen de grammaire</b><small>${esc((document.getElementById("count")||{}).textContent||"")}</small></div><button class="ghost sclose">Schliessen ✕</button>${L("start","Mein Stand")}${L("zeiten","Zeiten")}<p class="sh">Themen</p>${TOPICS.map(t=>{const ex=topicScore(t.id),th=thScore(t);const on=r===t.id||r===t.id+"-theorie";return `<a href="#${t.id}"${on?' aria-current="page"':""}>${lb(t.id)}<span class="sn">${esc(t.nav)}</span><small>${ex.ok}/${ex.n}</small></a>`}).join("")}
+ el.innerHTML=`<div class="brand"><b>Examen de grammaire</b><small>${esc((document.getElementById("count")||{}).textContent||"")}</small></div><button class="ghost sclose">Schliessen ✕</button>${L("start","Heute")}${L("zeiten","Zeiten")}<p class="sh">Themen</p>${TOPICS.map(t=>{const ex=topicScore(t.id),th=thScore(t);const on=r===t.id||r===t.id+"-theorie";return `<a href="#${t.id}"${on?' aria-current="page"':""}>${lb(t.id)}<span class="sn">${esc(t.nav)}</span><small>${ex.ok}/${ex.n}</small></a>`}).join("")}
 <p class="sh">Üben · alle Themen</p>${L("uebersicht","Übersicht: Was übe ich wann?")}${MG.map(g=>`<p class="sh2">${g.n}</p>`+g.m.map(x=>L(x.h,x.n)).join("")).join("")}
 <p class="sh">Ansicht</p><button class="ghost modebtn" id="smode">${curDesign==="jour"?"☾ Dunkel":"☀ Hell"}</button><button class="ghost" id="sdes">Design wählen</button>`;
  el.querySelector("#smode").onclick=e=>{e.stopPropagation();toggleMode()};
