@@ -196,7 +196,7 @@ body.d-bonbon button:not(.ghost):not(.opt):not(.mi):not(.tlc):not(.tlt){box-shad
 .thdb{padding:0 12px 12px;font-size:15px}
 @media(min-width:1100px){
 body.wide nav{border:0;box-shadow:none}body.wide nav .navrow{display:none}
-body.wide .app{grid-template-columns:var(--sw,230px) minmax(0,1fr) var(--tw,360px);min-height:100vh}
+body.wide .app{grid-template-columns:var(--swe,var(--sw,230px)) minmax(0,1fr) var(--twe,var(--tw,360px));min-height:100vh}
 body.wide #side{display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;overflow:auto;padding:14px 10px 40px;border-right:1px solid var(--line);background:var(--soft)}
 body.wide #th{display:block;position:sticky;top:0;height:100vh;overflow:auto;background:var(--soft);border-left:1px solid var(--line);padding:10px 16px 80px;box-shadow:none;width:auto}
 body.wide #thx{display:none}
@@ -465,6 +465,20 @@ body.focus #card .fb>*{max-width:760px;margin-left:auto;margin-right:auto}
 .rbar{width:100%}.racts{display:flex;gap:6px}.racts a{font-size:13.5px;font-weight:700;text-decoration:none;padding:5px 10px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink)}.racts a:hover{border-color:var(--pen)}
 @media(max-width:700px){.rdy li{grid-template-columns:minmax(0,1fr) auto}.rbar{grid-column:1/-1}.racts{grid-column:1/-1}.kpis b{font-size:22px}}
 body:not(.wide) .hero .lab{display:none}
+
+/* einklappbare Seitenleisten */
+.fold{display:none}
+body.wide .fold{display:grid;place-items:center;position:fixed;top:16px;z-index:32;width:28px;height:28px;min-height:0;padding:0;border-radius:50%!important;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);font-size:18px;font-weight:700;line-height:1;box-shadow:0 2px 6px rgba(10,14,30,.12)}
+body.wide .fold:hover{border-color:var(--pen);color:var(--pen)}
+body.wide .fold-sw{left:calc(var(--swe,var(--sw,230px)) - 14px)}
+body.wide .fold-tw{right:calc(var(--twe,var(--tw,360px)) - 14px)}
+body.wide.sc-sw{--swe:40px}body.wide.sc-tw{--twe:40px}
+body.wide.sc-sw #side>*,body.wide.sc-tw #th>*{display:none!important}
+body.wide.sc-sw #side,body.wide.sc-tw #th{padding:0;overflow:hidden;cursor:pointer}
+body.wide.sc-sw #side::before,body.wide.sc-tw #th::before{content:attr(data-fold);display:block;writing-mode:vertical-rl;margin:64px auto 0;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+body.wide.sc-sw .rsz-sw,body.wide.sc-tw .rsz-tw{display:none}
+body.focus .fold{display:none!important}
+#side a .sn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#side a small{flex:none}
 </style>
 </head>
 <body>
@@ -473,8 +487,8 @@ body:not(.wide) .hero .lab{display:none}
   <p class="pen red" id="count" style="margin:0"></p>
 </div></header>
 <nav><div class="navrow"><button class="ghost mbtn" id="mb" aria-expanded="false" aria-controls="menu"><span class="hb" aria-hidden="true">☰</span> <span id="mcur">Heute</span></button><button class="mbtn" id="ub" aria-expanded="false" aria-controls="menu">Üben ▾</button><span style="flex:1"></span><button class="ghost" id="thb" aria-expanded="false" aria-controls="th">Theorie</button></div><div id="menu" class="menu" hidden></div></nav>
-<div class="app"><aside id="side" aria-label="Navigation"></aside><main><div class="wrap" id="view"></div></main>
-<aside id="th" aria-label="Theorie"><div class="thtop"><select id="thsel" aria-label="Thema"></select><button class="ghost" id="thx">Schliessen</button></div><div id="thbody" class="th"></div></aside></div>
+<div class="app"><aside id="side" data-fold="Menü" aria-label="Navigation"></aside><main><div class="wrap" id="view"></div></main>
+<aside id="th" data-fold="Theorie" aria-label="Theorie"><div class="thtop"><select id="thsel" aria-label="Thema"></select><button class="ghost" id="thx">Schliessen</button></div><div id="thbody" class="th"></div></aside></div>
 <div id="bd"></div><div class="accents" id="acc"></div>
 <footer><div class="wrap">Stoff aus deinen OneNote-Notizbüchern Französisch AlF KS1–KS4 (Fabrique à défis grammaticaux, 2. Quintal). Übungssätze teils aus euren Unterlagen, teils neu.</div></footer>
 
@@ -1662,10 +1676,15 @@ const RSZ={sw:[170,420,230],tw:[260,720,360]};function setW(k,v){const [mn,mx]=R
 ["sw","tw"].forEach(k=>{let v=null;try{v=+localStorage.getItem("fp-"+k)}catch(e){}if(v)setW(k,v);const h=document.createElement("div");h.className="rsz rsz-"+k;h.setAttribute("role","separator");h.setAttribute("aria-orientation","vertical");h.title="Ziehen zum Verbreitern · Doppelklick: Standard";document.body.appendChild(h);
  h.addEventListener("pointerdown",e=>{e.preventDefault();h.setPointerCapture(e.pointerId);document.body.classList.add("resizing");const mv=ev=>{const w=k==="sw"?ev.clientX:innerWidth-ev.clientX;const r=setW(k,w);try{localStorage.setItem("fp-"+k,r)}catch(e){}};const up=()=>{h.removeEventListener("pointermove",mv);h.removeEventListener("pointerup",up);document.body.classList.remove("resizing")};h.addEventListener("pointermove",mv);h.addEventListener("pointerup",up)});
  h.addEventListener("dblclick",()=>{setW(k,RSZ[k][2]);try{localStorage.removeItem("fp-"+k)}catch(e){}})});
+/* Seitenleisten einklappen */
+[["sw","side","Menü"],["tw","th","Theorie"]].forEach(([k,id,lab])=>{const b=document.createElement("button");b.className="fold fold-"+k;document.body.appendChild(b);
+ const set=on=>{document.body.classList.toggle("sc-"+k,on);b.textContent=(k==="sw")===on?"›":"‹";b.title=(on?lab+" aufklappen":lab+" einklappen");b.setAttribute("aria-label",b.title);b.setAttribute("aria-expanded",!on);try{localStorage.setItem("fp-sc-"+k,on?1:0)}catch(e){}};
+ let on=false;try{on=localStorage.getItem("fp-sc-"+k)==="1"}catch(e){}set(on);b.onclick=()=>set(!document.body.classList.contains("sc-"+k));
+ document.getElementById(id).addEventListener("click",e=>{if(document.body.classList.contains("sc-"+k)&&WIDE()&&e.target===e.currentTarget)set(false)})});
 {const ft=document.querySelector("footer"),mn=document.querySelector(".app main");if(ft&&mn)mn.appendChild(ft)}
 function applyWide(){document.body.classList.toggle("wide",WIDE());if(WIDE())renderTheory()}
 addEventListener("resize",()=>{const w=document.body.classList.contains("wide");if(w!==WIDE())applyWide()});
-function openTheory(on){document.body.classList.toggle('th-open',on);document.getElementById('thb').setAttribute('aria-expanded',on);try{localStorage.setItem('fp-th',on?1:0)}catch(e){}if(on)renderTheory()}
+function openTheory(on){if(on&&WIDE()&&document.body.classList.contains("sc-tw")){const fb=document.querySelector(".fold-tw");if(fb)fb.click()}document.body.classList.toggle('th-open',on);document.getElementById('thb').setAttribute('aria-expanded',on);try{localStorage.setItem('fp-th',on?1:0)}catch(e){}if(on)renderTheory()}
 
 function route(){document.body.classList.remove("focus");document.body.dataset.page=(location.hash.slice(1)||"start");{const id0=(location.hash.slice(1)||"").replace(/-theorie$/,"");document.body.style.setProperty("--tc",LINE[id0]?LINE[id0][1]:"#f59eb3");document.body.style.setProperty("--tct",LINE[id0]?LINE[id0][2]:"#1a1a1a")}const r=location.hash.slice(1)||'start';const isTh=/-theorie$/.test(r),id=r.replace(/-theorie$/,'');{const pm=r.match(/^(?:pfad|pruefung|kasten|bueffeln)-([a-z]+)$/);if(pm&&TOPICS.find(x=>x.id===pm[1]))thTopic=pm[1]}const t=TOPICS.find(x=>x.id===id);if(t)thTopic=t.id;else if(r==='formen')thTopic='forms';if(document.body.classList.contains('th-open')||WIDE())renderTheory();renderNav(r);renderSide();
  if(t)(isTh?renderTheoryCards(t):renderTopic(t));else if(r==='formen')renderFormen();else if(r==='quiz')renderQuiz();else if(r==='blitz')renderBlitz();else if(/^blitz-/.test(r)&&TN[r.slice(6)])renderBlitz(r.slice(6));else if(/^formen-/.test(r))renderFormen(r.slice(7));else if(r==='zeiten')renderZeiten();else if(/^zeit-/.test(r)&&USE[r.slice(5)])renderZeit(r.slice(5));else if(r==='fehler')renderFehler();else if(MODES[r])renderMode(r);else if(r==='uebersicht')renderUebersicht();else if(r==='bueffeln'||/^bueffeln-/.test(r))renderBueffeln(r.slice(9));else if(r==='pruefung'||/^pruefung-/.test(r))renderPruefung(r.slice(9));else if(/^pfad-/.test(r)&&TOPICS.find(x=>x.id===r.slice(5)))renderPfad(TOPICS.find(x=>x.id===r.slice(5)));else if(r==='kasten'||/^kasten-/.test(r))renderKasten(r.slice(7));else if(/^typ-[fct](-[a-z]+)?$/.test(r))renderType(r[4],r.slice(6));else renderStart();
