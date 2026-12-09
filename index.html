@@ -338,6 +338,7 @@ body.d-jour .card{box-shadow:0 1px 3px rgba(20,26,46,.06)}
 .meter.m2{position:relative}.meter.m2 i{position:absolute;left:0;top:0;bottom:0}.meter.m2 i.md{opacity:.35}
 .tbar{margin:10px 0 4px;display:flex;flex-direction:column;gap:4px}.tbar .meter{height:10px}
 .dtag{display:inline-block;font-family:system-ui,sans-serif;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:6px}.dtag.ok{background:color-mix(in srgb,#2e9e5b 18%,transparent);color:#2e9e5b}.dtag.no{background:color-mix(in srgb,#d64545 16%,transparent);color:#d64545}
+.selbox{display:flex;flex-wrap:wrap;gap:10px}
 </style>
 </head>
 <body>
@@ -400,7 +401,7 @@ subj:'Stamm der ils-Form −ent + -e, -es, -e, -ions, -iez, -ent (nous/vous vom 
 ppr:'nous-Form Präsens −ons + -ant. Ausnahmen: étant, ayant, sachant.',ger:'en + participe présent.'};
 
 /* ---------- content ---------- */
-const LINE={passe:["1","#ffcd00","#1a1a1a"],hypo:["4","#c04191","#fff"],subj:["7","#f59eb3","#1a1a1a"],indirect:["9","#b6bd00","#1a1a1a"],passif:["11","#8d5e2a","#fff"],relatifs:["14","#62259d","#fff"],gerondif:["6","#6eca97","#1a1a1a"]};
+const LINE={passe:["1","#ffcd00","#1a1a1a"],hypo:["2","#c04191","#fff"],subj:["3","#f59eb3","#1a1a1a"],indirect:["4","#b6bd00","#1a1a1a"],passif:["5","#8d5e2a","#fff"],relatifs:["6","#62259d","#fff"],gerondif:["7","#6eca97","#1a1a1a"]};
 const lb=(id,big)=>{const l=LINE[id];return l?`<span class="lb${big?" lbb":""}" style="--lc:${l[1]};--lt:${l[2]}" aria-hidden="true">${l[0]}</span>`:""};
 const TOPICS=[
 {id:'passe',nav:'Temps du passé',title:'Les temps du passé',sub:'passé composé, imparfait, plus-que-parfait',drill:['pc','imp','pqp'],
@@ -965,7 +966,7 @@ const TYPES={f:{nav:"Lückentext",d:"Die richtige Form in die Lücke schreiben"}
 const EXTRA={formen:"Konjugationstabellen",blitz:"Blitz-Formen",quiz:"Gemischtes Quiz",fehler:"Fehler wiederholen",abfrage:"Theorie-Abfrage",knack:"Ausnahmen & Knacknüsse","typ-f":TYPES.f.nav,"typ-c":TYPES.c.nav,"typ-t":TYPES.t.nav,start:"Mein Stand"};
 const allItems=()=>{const p=[];Object.values(SETS).forEach(ss=>ss.forEach(s=>p.push(...s.items)));return p};
 let menuOn=null;
-function curLabel(r){if(r==="zeiten")return "Zeiten";if(/^zeit-/.test(r))return TN[r.slice(5)]||"Zeiten";if(/^(formen|blitz)-/.test(r))return (r[0]==="f"?"Tabelle · ":"Blitz · ")+(TN[r.split("-")[1]]||"");const id=r.replace(/-theorie$/,"");const t=TOPICS.find(x=>x.id===id);return t?t.nav+(r.endsWith("-theorie")?" · Theorie":" · Üben"):(EXTRA[r]||"Mein Stand")}
+function curLabel(r){if(/^typ-[fct]-/.test(r)){const t=TOPICS.find(x=>x.id===r.slice(6));return TYPES[r[4]].nav+(t?" · "+t.nav:"")}if(r==="zeiten")return "Zeiten";if(/^zeit-/.test(r))return TN[r.slice(5)]||"Zeiten";if(/^(formen|blitz)-/.test(r))return (r[0]==="f"?"Tabelle · ":"Blitz · ")+(TN[r.split("-")[1]]||"");const id=r.replace(/-theorie$/,"");const t=TOPICS.find(x=>x.id===id);return t?t.nav+(r.endsWith("-theorie")?" · Theorie":" · Üben"):(EXTRA[r]||"Mein Stand")}
 function renderNav(r){document.getElementById("mcur").textContent=curLabel(r);closeMenu()}
 function closeMenu(){menuOn=null;const m=document.getElementById("menu");m.hidden=true;document.getElementById("mb").setAttribute("aria-expanded",false);document.getElementById("ub").setAttribute("aria-expanded",false)}
 function openMenu(which){if(menuOn===which){closeMenu();return}menuOn=which;const m=document.getElementById("menu"),r=location.hash.slice(1)||"start",cur=h=>h===r?' aria-current="page"':"";
@@ -996,7 +997,8 @@ function setDesign(id){curDesign=id;document.body.className=document.body.classN
 function toggleMode(){setDesign(curDesign==="jour"?"nuit":"jour")}
 const MODES={abfrage:{set:"theo",title:"Theorie-Abfrage",sub:"Nur Regeln: Wann, welche Zeit, welche Bildung?"},knack:{set:"knack",title:"Ausnahmen & Knacknüsse",sub:"Mit/ohne se, être oder avoir, Angleichung, unregelmässige Formen, Fallen"}};
 function renderMode(k){const m=MODES[k],items=[];(SETS[m.set]||[]).forEach(x=>items.push(...x.items));runner(items,{title:m.title,sub:m.sub})}
-function renderType(k){const items=allItems().filter(x=>x.t===k);runner(items,{title:TYPES[k].nav,sub:TYPES[k].d+" · alle Themen"})}
+function renderType(k,tp){const tt=TOPICS.find(x=>x.id===tp);const items=(tt?(SETS[tp]||[]).flatMap(x=>x.items):allItems()).filter(x=>x.t===k);runner(items,{title:TYPES[k].nav,sub:TYPES[k].d+(tt?" · nur "+tt.nav:" · alle Themen gemischt")});
+ const opts=TOPICS.filter(t=>(SETS[t.id]||[]).some(x=>x.items.some(y=>y.t===k)));const lab=document.createElement("label");lab.className="sel";lab.innerHTML=`<span>Thema</span><select id="tpsel"><option value="">Alle Themen</option>${opts.map(t=>`<option value="${t.id}"${t.id===tp?" selected":""}>${esc(t.nav)}</option>`).join("")}</select>`;const rh=view.querySelector(".runhead");if(rh){let box=rh.querySelector(".selbox");if(!box){box=document.createElement("div");box.className="selbox";const rf=rh.querySelector(".sel");if(rf)box.appendChild(rf);rh.appendChild(box)}box.prepend(lab)}lab.querySelector("select").onchange=e=>{location.hash="typ-"+k+(e.target.value?"-"+e.target.value:"")}}
 function renderFehler(){const items=allItems().filter(x=>ST[x.id]===0);if(!items.length){view.innerHTML=`<h2>Fehler wiederholen</h2><p>Im Moment hast du keine falschen Aufgaben. Üb ein Thema oder mach das Quiz, dann landen Fehler hier.</p><p><a class="btn" href="#quiz">Gemischtes Quiz →</a></p>`;return}runner(items,{title:"Fehler wiederholen",sub:"Alle Aufgaben, die du zuletzt falsch hattest"})}
 const USE={pc:{w:"Abgeschlossene, einmalige Handlung in der Vergangenheit; die Handlung, die „passiert“ (Vordergrund).",s:"hier, soudain, tout à coup, un jour, ce matin-là, d'abord, ensuite",tp:"passe"},
 imp:{w:"Beschreibung, Zustand, Gewohnheit, Hintergrund in der Vergangenheit; Handlung, die gerade lief, als etwas passierte.",s:"autrefois, d'habitude, souvent, toujours, chaque jour, pendant que",tp:"passe"},
@@ -1214,7 +1216,7 @@ const WIDE=()=>matchMedia("(min-width:1100px)").matches;
 function renderSide(){const el=document.getElementById("side");if(!el)return;const r=location.hash.slice(1)||"start",cur=h=>h===r?' aria-current="page"':"";
  const L=(h,txt,extra)=>`<a href="#${h}"${cur(h)}>${txt}${extra?`<small>${extra}</small>`:""}</a>`;
  el.innerHTML=`<button class="ghost sclose">Schliessen ✕</button>${L("start","Mein Stand")}${L("zeiten","Zeiten")}<p class="sh">Themen</p>${TOPICS.map(t=>{const ex=topicScore(t.id),th=thScore(t);const on=r===t.id||r===t.id+"-theorie";return `<a href="#${t.id}"${on?' aria-current="page"':""}>${lb(t.id)}<span class="sn">${esc(t.nav)}</span><small>${ex.ok}/${ex.n}</small></a>`}).join("")}
-<p class="sh">Übungssorten</p>${L("formen","Konjugationstabellen")}${L("blitz","Blitz-Formen")}${L("typ-f","Lückentext")}${L("typ-c","Multiple Choice")}${L("typ-t","Sätze umformen")}${L("abfrage","Theorie-Abfrage")}${L("knack","Ausnahmen & Knacknüsse")}${L("quiz","Gemischtes Quiz")}${L("fehler","Fehler wiederholen")}
+<p class="sh">Übungssorten · alle Themen</p>${L("formen","Konjugationstabellen")}${L("blitz","Blitz-Formen")}${L("typ-f","Lückentext")}${L("typ-c","Multiple Choice")}${L("typ-t","Sätze umformen")}${L("abfrage","Theorie-Abfrage")}${L("knack","Ausnahmen & Knacknüsse")}${L("quiz","Gemischtes Quiz")}${L("fehler","Fehler wiederholen")}
 <p class="sh">Ansicht</p><button class="ghost modebtn" id="smode">${curDesign==="jour"?"☾ Dunkel":"☀ Hell"}</button><button class="ghost" id="sdes">Design wählen</button>`;
  el.querySelector("#smode").onclick=e=>{e.stopPropagation();toggleMode()};
  el.querySelector("#sdes").onclick=e=>{e.stopPropagation();openSide(false);menuOn=null;openMenu("hb:design")}}
@@ -1223,7 +1225,7 @@ addEventListener("resize",()=>{const w=document.body.classList.contains("wide");
 function openTheory(on){document.body.classList.toggle('th-open',on);document.getElementById('thb').setAttribute('aria-expanded',on);try{localStorage.setItem('fp-th',on?1:0)}catch(e){}if(on)renderTheory()}
 
 function route(){document.body.dataset.page=(location.hash.slice(1)||"start");{const id0=(location.hash.slice(1)||"").replace(/-theorie$/,"");document.body.style.setProperty("--tc",LINE[id0]?LINE[id0][1]:"#f59eb3");document.body.style.setProperty("--tct",LINE[id0]?LINE[id0][2]:"#1a1a1a")}const r=location.hash.slice(1)||'start';const isTh=/-theorie$/.test(r),id=r.replace(/-theorie$/,'');const t=TOPICS.find(x=>x.id===id);if(t)thTopic=t.id;else if(r==='formen')thTopic='forms';if(document.body.classList.contains('th-open')||WIDE())renderTheory();renderNav(r);renderSide();
- if(t)(isTh?renderTheoryCards(t):renderTopic(t));else if(r==='formen')renderFormen();else if(r==='quiz')renderQuiz();else if(r==='blitz')renderBlitz();else if(/^blitz-/.test(r)&&TN[r.slice(6)])renderBlitz(r.slice(6));else if(/^formen-/.test(r))renderFormen(r.slice(7));else if(r==='zeiten')renderZeiten();else if(/^zeit-/.test(r)&&USE[r.slice(5)])renderZeit(r.slice(5));else if(r==='fehler')renderFehler();else if(MODES[r])renderMode(r);else if(/^typ-[fct]$/.test(r))renderType(r[4]);else renderStart();
+ if(t)(isTh?renderTheoryCards(t):renderTopic(t));else if(r==='formen')renderFormen();else if(r==='quiz')renderQuiz();else if(r==='blitz')renderBlitz();else if(/^blitz-/.test(r)&&TN[r.slice(6)])renderBlitz(r.slice(6));else if(/^formen-/.test(r))renderFormen(r.slice(7));else if(r==='zeiten')renderZeiten();else if(/^zeit-/.test(r)&&USE[r.slice(5)])renderZeit(r.slice(5));else if(r==='fehler')renderFehler();else if(MODES[r])renderMode(r);else if(/^typ-[fct](-[a-z]+)?$/.test(r))renderType(r[4],r.slice(6));else renderStart();
  window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
