@@ -359,6 +359,19 @@ body.wide .rsz-sw{left:calc(var(--sw,230px) - 5px)}
 body.wide .rsz-tw{right:calc(var(--tw,360px) - 5px)}
 body.resizing{cursor:col-resize;user-select:none}
 main footer{margin-top:40px}
+/* breit: Kopf in die Leiste integriert */
+#side .brand{display:none}
+body.wide header.sign{display:none}
+body.wide #side .brand{display:flex;flex-direction:column;gap:6px;padding:6px 10px 14px;margin:0 0 8px;border-bottom:1px solid var(--line)}
+body.wide #side .brand b{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:24px;line-height:1.1;color:var(--ink)}
+body.wide #side .brand small{align-self:flex-start;font-size:12.5px;font-weight:600;color:#7a5f00;background:color-mix(in srgb,#ffcd00 22%,transparent);border-radius:999px;padding:3px 10px;line-height:1.3}
+body.d-nuit:not(.d-jour).wide #side .brand small{color:#ffcd00}
+body.wide #side .brand small:empty{display:none}
+body.wide main{padding-top:14px}
+body.wide main .wrap{max-width:980px;padding:0 36px}
+body.wide .runhead{justify-content:flex-start;align-items:center;gap:14px 28px;padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+body.wide .runhead>div:first-child{flex:0 1 auto}
+body.wide .runhead .selbox,body.wide .runhead>.sel{margin-left:auto}
 </style>
 </head>
 <body>
@@ -1257,7 +1270,7 @@ labelTables(body);
 const WIDE=()=>matchMedia("(min-width:1100px)").matches;
 function renderSide(){const el=document.getElementById("side");if(!el)return;const r=location.hash.slice(1)||"start",cur=h=>h===r?' aria-current="page"':"";
  const L=(h,txt,extra)=>`<a href="#${h}"${cur(h)}>${txt}${extra?`<small>${extra}</small>`:""}</a>`;
- el.innerHTML=`<button class="ghost sclose">Schliessen ✕</button>${L("start","Mein Stand")}${L("zeiten","Zeiten")}<p class="sh">Themen</p>${TOPICS.map(t=>{const ex=topicScore(t.id),th=thScore(t);const on=r===t.id||r===t.id+"-theorie";return `<a href="#${t.id}"${on?' aria-current="page"':""}>${lb(t.id)}<span class="sn">${esc(t.nav)}</span><small>${ex.ok}/${ex.n}</small></a>`}).join("")}
+ el.innerHTML=`<div class="brand"><b>Examen de grammaire</b><small>${esc((document.getElementById("count")||{}).textContent||"")}</small></div><button class="ghost sclose">Schliessen ✕</button>${L("start","Mein Stand")}${L("zeiten","Zeiten")}<p class="sh">Themen</p>${TOPICS.map(t=>{const ex=topicScore(t.id),th=thScore(t);const on=r===t.id||r===t.id+"-theorie";return `<a href="#${t.id}"${on?' aria-current="page"':""}>${lb(t.id)}<span class="sn">${esc(t.nav)}</span><small>${ex.ok}/${ex.n}</small></a>`}).join("")}
 <p class="sh">Übungssorten · alle Themen</p>${L("formen","Konjugationstabellen")}${L("blitz","Blitz-Formen")}${L("typ-f","Lückentext")}${L("typ-c","Multiple Choice")}${L("typ-t","Sätze umformen")}${L("abfrage","Theorie-Abfrage")}${L("knack","Ausnahmen & Knacknüsse")}${L("quiz","Gemischtes Quiz")}${L("fehler","Fehler wiederholen")}
 <p class="sh">Ansicht</p><button class="ghost modebtn" id="smode">${curDesign==="jour"?"☾ Dunkel":"☀ Hell"}</button><button class="ghost" id="sdes">Design wählen</button>`;
  el.querySelector("#smode").onclick=e=>{e.stopPropagation();toggleMode()};
@@ -1299,7 +1312,7 @@ document.addEventListener("click",e=>{if(menuOn&&!e.target.closest("#menu"))clos
 addEventListener("keydown",e=>{if(e.key==="Escape"&&menuOn)closeMenu()});
 document.getElementById('thx').onclick=()=>openTheory(false);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('th-open')&&!WIDE())openTheory(false)});
-setDesign(curDesign);applyWide();route();
+setDesign(curDesign);applyWide();route();renderSide();
 
 }
 </script>

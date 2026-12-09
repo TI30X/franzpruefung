@@ -1,5 +1,5 @@
 // Offline-Cache: Seite und Symbole beim Installieren, Schriften beim ersten Laden.
-const CACHE = 'grammaire-v9';
+const CACHE = 'grammaire-v10';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
