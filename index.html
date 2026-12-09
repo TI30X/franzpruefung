@@ -390,7 +390,7 @@ body.focus #card .fb>*{max-width:760px;margin-left:auto;margin-right:auto}
 /* C Regel rechts */
 .rside .lab,.lab{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:6px 0}
 .rside{line-height:1.6}.rside p{margin:8px 0}.rtip{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-/* E Prüfungsblatt */
+/* E Probe-Examen */
 .ptime{align-self:flex-end;font-variant-numeric:tabular-nums;font-weight:700;font-size:20px;padding:6px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
 .psheet{list-style:none;margin:16px 0 0;padding:0}
 .pl{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 20px;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -414,7 +414,7 @@ body.focus #card .fb>*{max-width:760px;margin-left:auto;margin-right:auto}
 .slock .sbox{opacity:.6}.shd{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.shd .muted{font-size:14px}.shd .sopen{margin-left:auto;min-height:34px;padding:4px 12px}
 .sbody{margin-top:10px}
 .seg a{white-space:nowrap}
-/* D Karteikasten */
+/* D Karteikarten */
 .boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
 .bx{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--paper);font-size:12.5px;color:var(--mute)}.bx b{display:block;font-size:24px;color:var(--ink)}
 .bx.on{border:2px solid var(--pen)}
@@ -431,7 +431,7 @@ body.focus #card .fb>*{max-width:760px;margin-left:auto;margin-right:auto}
 .qk:first-child{border:2px solid var(--pen);background:color-mix(in srgb,var(--tc) 10%,var(--paper))}
 @media(max-width:700px){#rnav #thq{display:none}}
 
-/* Büffeln */
+/* Lernen bis es sitzt */
 .bfdots{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
 .bfd{display:flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px 4px 4px;border-radius:999px!important;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);font-weight:600;font-size:13.5px;max-width:100%}
 .bfd span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1.5px solid var(--line);font-size:13px;flex:none}
@@ -441,6 +441,15 @@ body.focus #card .fb>*{max-width:760px;margin-left:auto;margin-right:auto}
 .bfwrong{border:1.5px solid var(--red);border-radius:14px;padding:12px 16px;margin:0 0 14px;background:color-mix(in srgb,var(--red) 6%,var(--paper))}
 .bfw{padding:8px 0;border-top:1px solid var(--line)}.bfw:first-of-type{border-top:0}.bfw .q{font-size:17px}
 @media(max-width:600px){.bfd small{display:none}.bfd{padding:4px}}
+
+#side .sh2{margin:10px 10px 2px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);opacity:.8}
+.mi.movr{display:block;margin:0 0 6px;border:2px solid var(--pen)}
+.tipbox{border:2px solid var(--pen);border-radius:14px;padding:14px 18px;margin:16px 0 8px;background:color-mix(in srgb,var(--tc) 8%,var(--paper))}
+.tipl{margin:0;padding-left:20px;line-height:1.9}
+.ovh{margin:22px 0 8px;font-size:20px}.ovh small{font-size:14px;color:var(--mute);font-weight:400;margin-left:6px}
+.ovg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.ovm{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.ovm:hover{border-color:var(--pen)}.ovm b{font-size:16.5px}.ovm span{font-size:14.5px;line-height:1.45}.ovm em{font-style:normal;font-size:13.5px;color:var(--mute)}.ovm small{margin-top:auto;padding-top:4px;font-weight:700;font-size:13px;color:var(--pen)}
 </style>
 </head>
 <body>
@@ -1181,12 +1190,12 @@ function topicScore(id){let ok=0,n=0,done=0;(SETS[id]||[]).forEach(s=>s.items.fo
 
 /* ---------- render ---------- */
 const view=document.getElementById('view');
-const ROUTES=[{id:'start',nav:'Mein Stand'},{id:'formen',nav:'Formen üben'},...TOPICS,{id:'quiz',nav:'Gemischtes Quiz'}];
-const TYPES={f:{nav:"Lückentext",d:"Die richtige Form in die Lücke schreiben"},c:{nav:"Multiple Choice",d:"Aus zwei bis vier Möglichkeiten wählen"},t:{nav:"Sätze umformen",d:"Ganze Sätze umschreiben, z. B. ins Passiv oder in die indirekte Rede"}};
-const EXTRA={formen:"Konjugationstabellen",blitz:"Blitz-Formen",quiz:"Gemischtes Quiz",fehler:"Fehler wiederholen",abfrage:"Theorie-Abfrage",knack:"Ausnahmen & Knacknüsse","typ-f":TYPES.f.nav,"typ-c":TYPES.c.nav,"typ-t":TYPES.t.nav,start:"Mein Stand"};
+const ROUTES=[{id:'start',nav:'Mein Stand'},{id:'formen',nav:'Formen üben'},...TOPICS,{id:'quiz',nav:'Schnelltest gemischt'}];
+const TYPES={f:{nav:"Lücken füllen",d:"Die richtige Form in die Lücke schreiben"},c:{nav:"Ankreuzen",d:"Aus zwei bis vier Möglichkeiten wählen"},t:{nav:"Sätze umformen",d:"Ganze Sätze umschreiben, z. B. ins Passiv oder in die indirekte Rede"}};
+const EXTRA={uebersicht:"Übersicht",formen:"Verbtabellen",blitz:"Formen-Blitz",quiz:"Schnelltest gemischt",fehler:"Meine Fehler",abfrage:"Regeln abfragen",knack:"Fallen & Ausnahmen","typ-f":TYPES.f.nav,"typ-c":TYPES.c.nav,"typ-t":TYPES.t.nav,start:"Mein Stand"};
 const allItems=()=>{const p=[];Object.values(SETS).forEach(ss=>ss.forEach(s=>p.push(...s.items)));return p};
 let menuOn=null;
-function curLabel(r){{const m=r.match(/^(pruefung|kasten|pfad|bueffeln)(?:-(\w+))?$/);if(m){const t=TOPICS.find(x=>x.id===m[2]);return({bueffeln:"Büffeln",pruefung:"Prüfungsblatt",kasten:"Karteikasten",pfad:"Lernpfad"})[m[1]]+(t?" · "+t.nav:"")}}if(/^typ-[fct]-/.test(r)){const t=TOPICS.find(x=>x.id===r.slice(6));return TYPES[r[4]].nav+(t?" · "+t.nav:"")}if(r==="zeiten")return "Zeiten";if(/^zeit-/.test(r))return TN[r.slice(5)]||"Zeiten";if(/^(formen|blitz)-/.test(r))return (r[0]==="f"?"Tabelle · ":"Blitz · ")+(TN[r.split("-")[1]]||"");const id=r.replace(/-theorie$/,"");const t=TOPICS.find(x=>x.id===id);return t?t.nav+(r.endsWith("-theorie")?" · Theorie":" · Üben"):(EXTRA[r]||"Mein Stand")}
+function curLabel(r){{const m=r.match(/^(pruefung|kasten|pfad|bueffeln)(?:-(\w+))?$/);if(m){const t=TOPICS.find(x=>x.id===m[2]);return({bueffeln:"Lernen bis es sitzt",pruefung:"Probe-Examen",kasten:"Karteikarten",pfad:"Lernpfad"})[m[1]]+(t?" · "+t.nav:"")}}if(/^typ-[fct]-/.test(r)){const t=TOPICS.find(x=>x.id===r.slice(6));return TYPES[r[4]].nav+(t?" · "+t.nav:"")}if(r==="zeiten")return "Zeiten";if(/^zeit-/.test(r))return TN[r.slice(5)]||"Zeiten";if(/^(formen|blitz)-/.test(r))return (r[0]==="f"?"Tabelle · ":"Blitz · ")+(TN[r.split("-")[1]]||"");const id=r.replace(/-theorie$/,"");const t=TOPICS.find(x=>x.id===id);return t?t.nav+(r.endsWith("-theorie")?" · Theorie":" · Üben"):(EXTRA[r]||"Mein Stand")}
 function renderNav(r){document.getElementById("mcur").textContent=curLabel(r);closeMenu()}
 function closeMenu(){menuOn=null;const m=document.getElementById("menu");m.hidden=true;document.getElementById("mb").setAttribute("aria-expanded",false);document.getElementById("ub").setAttribute("aria-expanded",false)}
 function openMenu(which){if(menuOn===which){closeMenu();return}menuOn=which;const m=document.getElementById("menu"),r=location.hash.slice(1)||"start",cur=h=>h===r?' aria-current="page"':"";
@@ -1194,7 +1203,7 @@ function openMenu(which){if(menuOn===which){closeMenu();return}menuOn=which;cons
  if(which==="hb"||which.startsWith("hb:")){const sub=which.split(":")[1]||"";const back=`<button class="ghost mback" data-sub="">‹ Menü</button>`;
   const row=(h,b,d,extra)=>`<a class="mi" href="#${h}"${cur(h)}><b>${b}</b>${d?`<small>${d}</small>`:""}${extra?`<em>${extra}</em>`:""}</a>`;
   const sm=(k,b,d)=>`<button class="mi msub" data-sub="${k}"><b>${b} ›</b><small>${d}</small></button>`;
-  if(!sub)m.innerHTML=`<div class="mg mone">${row("start","Mein Stand","Was du schon verstanden und geübt hast")}${sm("zeiten","Zeiten","Alle Zeiten antippen: Bildung, Gebrauch, üben")}${sm("themen","Themen","Theorie und Aufgaben pro Prüfungsthema")}${sm("uebungen","Übungen","Lückentext, Multiple Choice, Umformen, Quiz …")}${sm("design","Design","Aussehen der Seite wählen")}</div>`;
+  if(!sub)m.innerHTML=`<div class="mg mone">${row("start","Mein Stand","Was du schon verstanden und geübt hast")}${sm("zeiten","Zeiten","Alle Zeiten antippen: Bildung, Gebrauch, üben")}${sm("themen","Themen","Theorie und Aufgaben pro Prüfungsthema")}${sm("uebungen","Übungen","Lernen bis es sitzt, Probe-Examen, Karteikarten …")}${sm("design","Design","Aussehen der Seite wählen")}</div>`;
   else if(sub==="zeiten")m.innerHTML=back+`<p class="mh">Zeiten</p><div class="mg">${row("zeiten","Übersicht aller Zeiten","")}${Object.keys(TN).map(t=>row("zeit-"+t,TN[t],RULE[t])).join("")}</div>`;
   else if(sub==="design"){m.innerHTML=back+`<p class="mh">Design wählen</p><div class="mg">${DESIGNS.map(d=>`<button class="mi dpick${d.id===curDesign?" on":""}" data-d="${d.id}"><span class="dsw">${d.c.map(c=>`<i style="background:${c}"></i>`).join("")}</span><b>${d.n}${d.id===curDesign?" ✓":""}</b><small>${d.d}</small></button>`).join("")}</div>`;
    m.querySelectorAll(".dpick").forEach(b=>b.onclick=e=>{e.stopPropagation();setDesign(b.dataset.d);menuOn=null;openMenu("hb:design")});bindSub(m);m.hidden=false;return}
@@ -1203,8 +1212,7 @@ function openMenu(which){if(menuOn===which){closeMenu();return}menuOn=which;cons
   bindSub(m);m.hidden=false;return}
  else{const all=allItems(),cnt=k=>all.filter(x=>x.t===k).length,mcnt=k=>topicScore(k).n,fx=all.filter(x=>ST[x.id]===0).length;
   const card=(h,b,d,n)=>`<a class="mi" href="#${h}"${cur(h)}><b>${b}</b><small>${d}</small>${n!=null?`<em>${n}</em>`:""}</a>`;
-  m.innerHTML=`<p class="mh">Formen</p><div class="mg">${card("formen","Konjugationstabellen","Ein Verb, eine Zeit, alle Personen ausfüllen")}${card("blitz","Blitz-Formen","Eine Form nach der anderen, Zeiten frei wählbar")}</div>
-<p class="mh">Übungssorten (alle Themen)</p><div class="mg">${["f","c","t"].map(k=>card("typ-"+k,TYPES[k].nav,TYPES[k].d,cnt(k)+" Aufgaben")).join("")}${card("bueffeln","Büffeln","Theorie, 4 Sätze, bei Fehlern zurück zur Theorie, bis alles sitzt")}${card("pruefung","Prüfungsblatt","10 Sätze ohne Hilfe, Korrektur am Schluss, mit Zeit")}${card("kasten","Karteikasten","Falsches kommt bald wieder, Richtiges seltener")}${card("abfrage","Theorie-Abfrage","Nur Regeln abfragen, ohne Konjugieren",mcnt("theo")+" Fragen")}${card("knack","Ausnahmen & Knacknüsse","Mit/ohne se, être/avoir, Fallen",mcnt("knack")+" Aufgaben")}${card("quiz","Gemischtes Quiz","20 zufällige Aufgaben, wie eine Probe")}${card("fehler","Fehler wiederholen","Nur was du falsch hattest",fx?fx+" offen":"keine")}</div>
+  m.innerHTML=`<a class="mi movr" href="#uebersicht"${cur("uebersicht")}><b>Übersicht: Was übe ich wann?</b><small>Alle Übungsarten erklärt, mit Tipp für heute</small></a>${MG.map(g=>`<p class="mh">${g.n}</p><div class="mg">${g.m.map(x=>card(x.h,x.n,x.d,mStat(x.h))).join("")}</div>`).join("")}
 <p class="mh">Nach Thema</p><div class="mg">${TOPICS.map(t=>{const ex=topicScore(t.id);return card(t.id,lb(t.id)+t.nav,t.sub,ex.ok+"/"+ex.n)}).join("")}</div>`}
  m.hidden=false}
 function bindSub(m){m.querySelectorAll("[data-sub]").forEach(b=>b.onclick=e=>{e.stopPropagation();menuOn=null;openMenu(b.dataset.sub?"hb:"+b.dataset.sub:"hb")})}
@@ -1215,11 +1223,11 @@ const DESIGNS=[{id:"nuit",n:"Nuit calme",d:"Dunkel und weich, Serifenschrift, Th
 const sysMode=matchMedia("(prefers-color-scheme: light)").matches?"jour":"nuit";let curDesign=sysMode;try{curDesign=localStorage.getItem("fp-design2")||sysMode}catch(e){}
 function setDesign(id){curDesign=id;document.body.className=document.body.className.replace(/(^| )d-[a-z]+/g," ").trim();document.body.classList.add("d-"+id);if(id==="jour")document.body.classList.add("d-nuit");try{localStorage.setItem("fp-design2",id)}catch(e){}const tm=document.querySelector("meta[name=theme-color]");if(tm)tm.content=id==="jour"?"#ffffff":"#0b0e1a";document.querySelectorAll(".modebtn").forEach(b=>b.textContent=id==="jour"?"☾ Dunkel":"☀ Hell")}
 function toggleMode(){setDesign(curDesign==="jour"?"nuit":"jour")}
-const MODES={abfrage:{set:"theo",title:"Theorie-Abfrage",sub:"Nur Regeln: Wann, welche Zeit, welche Bildung?"},knack:{set:"knack",title:"Ausnahmen & Knacknüsse",sub:"Mit/ohne se, être oder avoir, Angleichung, unregelmässige Formen, Fallen"}};
+const MODES={abfrage:{set:"theo",title:"Regeln abfragen",sub:"Nur Regeln: Wann, welche Zeit, welche Bildung?"},knack:{set:"knack",title:"Fallen & Ausnahmen",sub:"Mit/ohne se, être oder avoir, Angleichung, unregelmässige Formen, Fallen"}};
 function renderMode(k){const m=MODES[k],items=[];(SETS[m.set]||[]).forEach(x=>items.push(...x.items));runner(items,{title:m.title,sub:m.sub})}
 function renderType(k,tp){const tt=TOPICS.find(x=>x.id===tp);const items=(tt?(SETS[tp]||[]).flatMap(x=>x.items):allItems()).filter(x=>x.t===k);runner(items,{title:TYPES[k].nav,sub:TYPES[k].d+(tt?" · nur "+tt.nav:" · alle Themen gemischt")});
  const opts=TOPICS.filter(t=>(SETS[t.id]||[]).some(x=>x.items.some(y=>y.t===k)));const lab=document.createElement("label");lab.className="sel";lab.innerHTML=`<span>Thema</span><select id="tpsel"><option value="">Alle Themen</option>${opts.map(t=>`<option value="${t.id}"${t.id===tp?" selected":""}>${esc(t.nav)}</option>`).join("")}</select>`;const rh=view.querySelector(".runhead");if(rh){let box=rh.querySelector(".selbox");if(!box){box=document.createElement("div");box.className="selbox";const rf=rh.querySelector(".sel");if(rf)box.appendChild(rf);rh.appendChild(box)}box.prepend(lab)}lab.querySelector("select").onchange=e=>{location.hash="typ-"+k+(e.target.value?"-"+e.target.value:"")}}
-function renderFehler(){const items=allItems().filter(x=>ST[x.id]===0);if(!items.length){view.innerHTML=`<h2>Fehler wiederholen</h2><p>Im Moment hast du keine falschen Aufgaben. Üb ein Thema oder mach das Quiz, dann landen Fehler hier.</p><p><a class="btn" href="#quiz">Gemischtes Quiz →</a></p>`;return}runner(items,{title:"Fehler wiederholen",sub:"Alle Aufgaben, die du zuletzt falsch hattest"})}
+function renderFehler(){const items=allItems().filter(x=>ST[x.id]===0);if(!items.length){view.innerHTML=`<h2>Meine Fehler</h2><p>Im Moment hast du keine falschen Aufgaben. Üb ein Thema oder mach das Quiz, dann landen Fehler hier.</p><p><a class="btn" href="#quiz">Schnelltest gemischt →</a></p>`;return}runner(items,{title:"Meine Fehler",sub:"Alle Aufgaben, die du zuletzt falsch hattest"})}
 const USE={pc:{w:"Abgeschlossene, einmalige Handlung in der Vergangenheit; die Handlung, die „passiert“ (Vordergrund).",s:"hier, soudain, tout à coup, un jour, ce matin-là, d'abord, ensuite",tp:"passe"},
 imp:{w:"Beschreibung, Zustand, Gewohnheit, Hintergrund in der Vergangenheit; Handlung, die gerade lief, als etwas passierte.",s:"autrefois, d'habitude, souvent, toujours, chaque jour, pendant que",tp:"passe"},
 pqp:{w:"Vorvergangenheit: was vor einer anderen vergangenen Handlung geschah. Auch im si-Satz Typ 3 (si + plus-que-parfait).",s:"déjà, avant, la veille",tp:"passe"},
@@ -1239,8 +1247,8 @@ function renderZeit(t){const u=USE[t],tp=TOPICS.find(x=>x.id===u.tp),pp=t==='ppr
 <div class="card" style="min-height:0"><p class="pen" style="font-size:20px;margin:0 0 4px">Bildung</p><p style="margin:0">${esc(RULE[t])}</p>
 <p class="pen" style="font-size:20px;margin:14px 0 4px">Wann?</p><p style="margin:0">${esc(u.w)}</p><p class="muted" style="margin:6px 0 0">Signal: ${esc(u.s)}</p>
 <p class="pen" style="font-size:20px;margin:14px 0 4px">Beispiel</p><div class="scroll">${tab}</div></div>
-<p class="mh">Üben</p><div class="mg"><a class="mi" href="#formen-${t}"><b>Tabelle ausfüllen</b><small>Ganze Konjugation dieser Zeit</small></a><a class="mi" href="#blitz-${t}"><b>Blitz-Formen</b><small>Einzelne Formen, nur diese Zeit</small></a><a class="mi" href="#${tp.id}"><b>Aufgaben: ${esc(tp.nav)}</b><small>Sätze, in denen die Zeit vorkommt</small></a><a class="mi" href="#${tp.id}-theorie"><b>Theorie: ${esc(tp.nav)}</b><small>Die Abschnitte zum Abhaken</small></a></div>`}
-function renderBlitz(only){view.innerHTML=`<h2>Blitz-Formen</h2><p class="muted" style="margin:6px 0 12px">Zufälliges Verb, zufällige Person. Häk die Zeiten an, die du üben willst.</p>`+drillHTML(only?[only]:["pc","imp","pqp","fut","cond","condp","subj","ppr","ger"]);bindDrill()}
+<p class="mh">Üben</p><div class="mg"><a class="mi" href="#formen-${t}"><b>Tabelle ausfüllen</b><small>Ganze Konjugation dieser Zeit</small></a><a class="mi" href="#blitz-${t}"><b>Formen-Blitz</b><small>Einzelne Formen, nur diese Zeit</small></a><a class="mi" href="#${tp.id}"><b>Aufgaben: ${esc(tp.nav)}</b><small>Sätze, in denen die Zeit vorkommt</small></a><a class="mi" href="#${tp.id}-theorie"><b>Theorie: ${esc(tp.nav)}</b><small>Die Abschnitte zum Abhaken</small></a></div>`}
+function renderBlitz(only){view.innerHTML=`<h2>Formen-Blitz</h2><p class="muted" style="margin:6px 0 12px">Zufälliges Verb, zufällige Person. Häk die Zeiten an, die du üben willst.</p>`+drillHTML(only?[only]:["pc","imp","pqp","fut","cond","condp","subj","ppr","ger"]);bindDrill()}
 
 function itemHTML(it,i){const q=esc(it.q).replace('___','<b>_____</b>');
  const st=ST[it.id]===1?' done-ok':ST[it.id]===0?' done-bad':'';
@@ -1347,10 +1355,10 @@ function renderStart(){const d=daysLeft();
 <a class="ovc" href="#${t.id}"><span>Üben: ${ex.done} / ${ex.n} gemacht · ${ex.ok} richtig</span><span class="meter m2"><i class="md" style="width:${ex.n?ex.done/ex.n*100:0}%"></i><i style="width:${ex.n?ex.ok/ex.n*100:0}%"></i></span></a></li>`};
  const tot=TOPICS.reduce((a,t)=>{const s=topicScore(t.id),h=thScore(t);return{eo:a.eo+s.ok,en:a.en+s.n,ed:a.ed+s.done,to:a.to+h.ok,tn:a.tn+h.n}},{eo:0,en:0,ed:0,to:0,tn:0});["theo","knack"].forEach(k=>{const s=topicScore(k);tot.eo+=s.ok;tot.en+=s.n;tot.ed+=s.done});
  view.innerHTML=`<div class="runhead"><h2>Dein Stand</h2><button class="ghost modebtn" id="smode2">${curDesign==="jour"?"☾ Dunkel":"☀ Hell"}</button></div><p class="muted" style="margin:6px 0 0">Theorie: ${tot.to} von ${tot.tn} Abschnitten verstanden · Üben: ${tot.ed} von ${tot.en} Aufgaben gemacht, ${tot.eo} davon richtig</p><div class="tbar"><span class="meter m2"><i class="md" style="width:${tot.ed/tot.en*100}%"></i><i style="width:${tot.eo/tot.en*100}%"></i></span><small class="muted">${Math.round(tot.ed/tot.en*100)} % gemacht · ${Math.round(tot.eo/tot.en*100)} % richtig</small></div>
-<div class="quick"><a class="qk" href="#bueffeln"><b>Büffeln</b><small>Theorie → Sätze → zurück, bis es sitzt</small></a><a class="qk" href="#pruefung"><b>Probe-Examen</b><small>10 Sätze ohne Hilfe, wie morgen</small></a><a class="qk" href="#kasten"><b>Karteikasten</b><small>Wiederholen, bis es sitzt</small></a><a class="qk" href="#fehler"><b>Fehler wiederholen</b><small>Nur was falsch war</small></a><a class="qk" href="#pfad-passe"><b>Lernpfad</b><small>Ein Thema Schritt für Schritt</small></a></div>
+<div class="quick"><a class="qk" href="#bueffeln"><b>Lernen bis es sitzt</b><small>Theorie → Sätze → zurück, bis es sitzt</small></a><a class="qk" href="#pruefung"><b>Probe-Examen</b><small>10 Sätze ohne Hilfe, wie morgen</small></a><a class="qk" href="#kasten"><b>Karteikarten</b><small>Wiederholen, bis es sitzt</small></a><a class="qk" href="#fehler"><b>Meine Fehler</b><small>Nur was falsch war</small></a><a class="qk" href="#pfad-passe"><b>Lernpfad</b><small>Ein Thema Schritt für Schritt</small></a></div>
 <ol class="ovl">${TOPICS.map(row).join('')}
-<li class="ov"><div class="ovt"><b>Spezial</b><small>Nur Theorie oder nur das Schwierige</small></div><a class="ovc" href="#abfrage"><span>Theorie-Abfrage ${topicScore("theo").done} / ${topicScore("theo").n} gemacht</span><span class="meter"><i style="width:${topicScore("theo").ok/topicScore("theo").n*100}%"></i></span></a><a class="ovc" href="#knack"><span>Ausnahmen &amp; Knacknüsse ${topicScore("knack").done} / ${topicScore("knack").n} gemacht</span><span class="meter"><i style="width:${topicScore("knack").ok/topicScore("knack").n*100}%"></i></span></a></li>
-<li class="ov"><div class="ovt"><b>Formen üben</b><small>Konjugationstabellen, alle Zeiten</small></div><a class="ovc" href="#formen"><span>Tabellen üben →</span></a><a class="ovc" href="#quiz"><span>Gemischtes Quiz →</span></a></li></ol>
+<li class="ov"><div class="ovt"><b>Spezial</b><small>Nur Theorie oder nur das Schwierige</small></div><a class="ovc" href="#abfrage"><span>Regeln abfragen ${topicScore("theo").done} / ${topicScore("theo").n} gemacht</span><span class="meter"><i style="width:${topicScore("theo").ok/topicScore("theo").n*100}%"></i></span></a><a class="ovc" href="#knack"><span>Fallen & Ausnahmen ${topicScore("knack").done} / ${topicScore("knack").n} gemacht</span><span class="meter"><i style="width:${topicScore("knack").ok/topicScore("knack").n*100}%"></i></span></a></li>
+<li class="ov"><div class="ovt"><b>Formen üben</b><small>Verbtabellen, alle Zeiten</small></div><a class="ovc" href="#formen"><span>Tabellen üben →</span></a><a class="ovc" href="#quiz"><span>Schnelltest gemischt →</span></a></li></ol>
 <p class="row"><button class="ghost" id="dsg">Design wählen</button><button class="ghost" id="reset">Fortschritt zurücksetzen</button></p>`;
  document.getElementById('count').textContent=d>1?`Noch ${d} Tage bis zum Examen`:d===1?'Morgen ist das Examen!':d===0?'Heute ist das Examen. Bonne chance !':'';
  document.getElementById("smode2").onclick=e=>{e.stopPropagation();toggleMode()};document.getElementById("dsg").onclick=e=>{e.stopPropagation();scrollTo(0,0);menuOn=null;openMenu("hb:design")};const rb=document.getElementById('reset');rb.onclick=()=>{if(rb.dataset.c){ST={};save();renderStart()}else{rb.dataset.c=1;rb.textContent='Wirklich alles löschen? Nochmals klicken'}}}
@@ -1433,7 +1441,7 @@ ${o.topic?seg(o.topic,'ex'):''}${o.quiz?'':`<label class="sel"><span>Reihenfolge
  function show(){doneFlag=false;stat();document.getElementById('rnav').style.display=i<order.length?'flex':'none';
   if(i>=order.length){const fx=order.filter(x=>ST[x.id]!==1).length;
    card.innerHTML=order.length?`<p class="big">${o.quiz?okR+' / '+order.length:'Fertig!'}</p><p>${o.quiz?(okR>=17?'Très bien ! Das sitzt.':okR>=12?'Gut! Wiederhole die Fehler.':'Lies die Theorie nochmals und versuch es erneut.'):`Du hast diese Runde abgeschlossen: ${okR} von ${doneR} beim ersten Versuch richtig.`}</p>
-<div class="row">${fx&&!o.quiz?'<button id="again">Fehler wiederholen ('+fx+')</button>':''}<button ${fx&&!o.quiz?'class="ghost"':''} id="restart">${o.quiz?'Neues Quiz':'Nochmals von vorn'}</button>${o.next?`<a href="#${o.next.id}" style="align-self:center;margin-left:8px">Weiter: ${o.next.nav} →</a>`:''}</div>`
+<div class="row">${fx&&!o.quiz?'<button id="again">Meine Fehler ('+fx+')</button>':''}<button ${fx&&!o.quiz?'class="ghost"':''} id="restart">${o.quiz?'Neues Quiz':'Nochmals von vorn'}</button>${o.next?`<a href="#${o.next.id}" style="align-self:center;margin-left:8px">Weiter: ${o.next.nav} →</a>`:''}</div>`
    :`<p>Alles richtig gelöst! Wähle „der Reihe nach“, um nochmals alles zu üben.</p>`;
    const a=document.getElementById('again');if(a)a.onclick=()=>{mode='open';const r=view.querySelector('#rf');if(r)r.value='open';build();show()};
    const rs=document.getElementById('restart');if(rs)rs.onclick=()=>{if(o.quiz){renderQuiz();return}build();show()};return}
@@ -1450,7 +1458,7 @@ ${o.topic?seg(o.topic,'ex'):''}${o.quiz?'':`<label class="sel"><span>Reihenfolge
  const rf=document.getElementById('rf');if(rf)rf.onchange=e=>{mode=e.target.value;build();show()};
  build();if(!o.quiz){const k=order.findIndex(x=>ST[x.id]!==0&&ST[x.id]!==1);if(k>0){i=k;resumed=k}}show();setFocus(focusPref)}
 
-/* ===== Lernmodi: Fokus (A), Lernpfad (B), Regel rechts (C), Karteikasten (D), Prüfungsblatt (E) ===== */
+/* ===== Lernmodi: Fokus (A), Lernpfad (B), Regel rechts (C), Karteikarten (D), Probe-Examen (E) ===== */
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
 const topicItems=(id,inclT)=>(SETS[id]||[]).flatMap(s=>s.items).filter(x=>inclT||x.t!=="t");
@@ -1467,11 +1475,11 @@ function ruleSide(it,answered){if(!WIDE())return;const body=document.getElementB
   body.querySelector("#rtip").onclick=()=>{body.querySelector("#rtipt").hidden=false;body.querySelector("#rtip").remove()};return}
  body.innerHTML=`<div class="rside"><p class="lab">Die Regel zu dieser Aufgabe</p>${EXPL[it.st]||`<p>${KR[it.st]||""}</p>`}${thLinkHTML(it.st)}</div>`;document.getElementById("th").scrollTop=0}
 
-/* E · Prüfungsblatt */
+/* E · Probe-Examen */
 function renderPruefung(tp){const tt=TOPICS.find(x=>x.id===tp);
  const pool=tt?topicItems(tp):TOPICS.flatMap(t=>topicItems(t.id));
  const items=shuffle(pool).slice(0,10);let t0=Date.now(),tm=null,done=false;
- view.innerHTML=`<div class="runhead"><div><h2>Prüfungsblatt</h2><p class="muted" style="margin:4px 0 0">Wie im Examen: ${items.length} Aufgaben ohne Hilfe. Erst „Abgeben“ korrigiert alles.</p></div>
+ view.innerHTML=`<div class="runhead"><div><h2>Probe-Examen</h2><p class="muted" style="margin:4px 0 0">Wie im Examen: ${items.length} Aufgaben ohne Hilfe. Erst „Abgeben“ korrigiert alles.</p></div>
 <div class="selbox"><label class="sel"><span>Thema</span><select id="pts"><option value="">Alle Themen gemischt</option>${TOPICS.map(t=>`<option value="${t.id}"${t.id===tp?" selected":""}>${esc(t.nav)}</option>`).join("")}</select></label><span class="ptime" id="ptime">0:00</span></div></div>
 <ol class="psheet">${items.map((it,j)=>`<li class="pl" data-j="${j}"><div class="pq"><span class="pn">${j+1}</span><div><p class="pst">${esc(it.st)}</p><p class="q">${esc(it.q).replace("___",it.t==="f"?`<input type="text" class="pin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Lücke ${j+1}">`:"<b>_____</b>")}</p>${it.t==="c"?`<div class="row pch">${shuffle(it.opts).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`:""}</div></div><div class="pnote"></div></li>`).join("")}</ol>
 <div class="row" style="margin-top:16px" id="pact"><button id="pgo">Abgeben</button><span class="muted" id="popen"></span></div>`;
@@ -1500,7 +1508,7 @@ function renderPfad(t){const K=k=>"pf:"+t.id+":"+k,st=k=>ST[K(k)]===1;
  let practice=null,test=null;
  function draw(){view.innerHTML=`<div class="runhead"><div><h2 class="th2">${lb(t.id,1)}${esc(t.title)}</h2><p class="muted" style="margin:4px 0 0">Lernpfad · Schritt für Schritt durch das Thema</p></div>${seg(t,"pf")}</div>
 <ol class="steps">${steps.map((s,k)=>{const d=st(k),c=k===cur,lk=k>cur;return `<li class="${d?"sdone":""}${c?" scur":""}${lk?" slock":""}"><span class="sn">${d?"✓":k+1}</span><div class="sbox"><div class="shd"><b>${s[0]}</b><span class="muted">${d?"erledigt":lk?"öffnet nach Schritt "+k:s[1]}</span>${d&&!c?`<button class="ghost sopen" data-k="${k}">Nochmals</button>`:""}</div>${c?`<div class="sbody" id="sb"></div>`:""}</div></li>`}).join("")}</ol>
-${cur>=4?`<div class="card"><p class="big">Thema geschafft!</p><p>Du hast den ganzen Lernpfad gemacht. Jetzt festigen: im Karteikasten wiederholen oder ein Prüfungsblatt lösen.</p><div class="row"><a class="btn" href="#pruefung-${t.id}">Prüfungsblatt →</a><a class="btn ghost" href="#kasten">Karteikasten</a><button class="ghost" id="preset">Pfad neu starten</button></div></div>`:""}`;
+${cur>=4?`<div class="card"><p class="big">Thema geschafft!</p><p>Du hast den ganzen Lernpfad gemacht. Jetzt festigen: im Karteikarten wiederholen oder ein Probe-Examen lösen.</p><div class="row"><a class="btn" href="#pruefung-${t.id}">Probe-Examen →</a><a class="btn ghost" href="#kasten">Karteikarten</a><button class="ghost" id="preset">Pfad neu starten</button></div></div>`:""}`;
   view.querySelectorAll(".sopen").forEach(b=>b.onclick=()=>{cur=+b.dataset.k;practice=test=null;draw()});
   const pr=document.getElementById("preset");if(pr)pr.onclick=()=>{[0,1,2,3].forEach(k=>delete ST[K(k)]);save();cur=0;draw()};
   const sb=document.getElementById("sb");if(!sb)return;
@@ -1515,7 +1523,7 @@ ${cur>=4?`<div class="card"><p class="big">Thema geschafft!</p><p>Du hast den ga
     else{out.innerHTML=`<span class="red"><b>${g} von ${set.length}.</b> Noch nicht ganz.</span><button id="sagain">Neuer Test</button><button class="ghost" id="sback">Nochmals üben</button>`;out.querySelector("#sagain").onclick=()=>{test=null;draw()};out.querySelector("#sback").onclick=()=>{delete ST[K(2)];save();cur=2;practice=null;draw()}}})}}
  draw()}
 
-/* D · Karteikasten */
+/* D · Karteikarten */
 const BOXI=[0,5*60e3,30*60e3,24*3600e3],BOXN=["Fach 1 · jetzt","Fach 2 · in 5 Min","Fach 3 · in 30 Min","Fach 4 · morgen"];
 function renderKasten(tp){let BX=LS.get("fp-box",{});const tt=TOPICS.find(x=>x.id===tp);
  const pool=(tt?topicItems(tp):TOPICS.flatMap(t=>topicItems(t.id)).concat(topicItems("knack")));const byId={};pool.forEach(x=>byId[x.id]=x);
@@ -1526,7 +1534,7 @@ function renderKasten(tp){let BX=LS.get("fp-box",{});const tt=TOPICS.find(x=>x.i
   const soon=pool.filter(x=>x.id!==last).sort((a,b)=>BX[a.id][1]-BX[b.id][1]);return soon[0]||pool[0]}
  function put(it,b){BX[it.id]=[b,Date.now()+(b===1?60e3:BOXI[b-1])];LS.set("fp-box",BX)}
  function draw(){const c=counts();cur=pick();answered=false;const b=BX[cur.id]?BX[cur.id][0]:1;
-  view.innerHTML=`<div class="runhead"><div><h2>Karteikasten</h2><p class="muted" style="margin:4px 0 0">Richtig: Die Karte rückt ein Fach weiter und kommt seltener. Falsch: zurück in Fach 1, sie kommt bald wieder.</p></div>
+  view.innerHTML=`<div class="runhead"><div><h2>Karteikarten</h2><p class="muted" style="margin:4px 0 0">Richtig: Die Karte rückt ein Fach weiter und kommt seltener. Falsch: zurück in Fach 1, sie kommt bald wieder.</p></div>
 <div class="selbox"><label class="sel"><span>Thema</span><select id="kts"><option value="">Alle Themen + Knacknüsse</option>${TOPICS.map(t=>`<option value="${t.id}"${t.id===tp?" selected":""}>${esc(t.nav)}</option>`).join("")}</select></label></div></div>
 <div class="boxes">${c.map((n,k)=>`<div class="bx${k===b-1?" on":""}"><span>${BOXN[k]}</span><b>${n}</b></div>`).join("")}</div>
 <div class="deck"><div class="card kcard" id="card"><p class="pen" style="font-size:15px;margin:0 0 6px">Karte aus ${BOXN[b-1].split(" · ")[0]} · ${esc(cur.st)}</p>${itemHTML(cur,0).replace(/<p class="q">\d+\. /,'<p class="q">')}<div id="krate"></div></div></div>`;
@@ -1551,12 +1559,12 @@ function renderBueffeln(tp){const t=TOPICS.find(x=>x.id===tp)||TOPICS.find(x=>th
  let k=cards.findIndex((c,j)=>ST[K(j)]!==1),phase="th",round=1,set=[],wrong=[];if(k<0)k=cards.length;
  const tIdx=TOPICS.indexOf(t),nextT=TOPICS[tIdx+1];
  function head(){const n=cards.filter((c,j)=>ST[K(j)]===1).length;
-  return `<div class="runhead"><div><h2 class="th2">${lb(t.id,1)}Büffeln: ${esc(t.title)}</h2><p class="muted" style="margin:4px 0 0">Theorie lesen, 4 Sätze lösen. Ist einer falsch, geht es zurück zur Theorie und dann mit neuen Sätzen weiter, bis alle 4 sitzen.</p></div>
+  return `<div class="runhead"><div><h2 class="th2">${lb(t.id,1)}Lernen bis es sitzt: ${esc(t.title)}</h2><p class="muted" style="margin:4px 0 0">Theorie lesen, 4 Sätze lösen. Ist einer falsch, geht es zurück zur Theorie und dann mit neuen Sätzen weiter, bis alle 4 sitzen.</p></div>
 <div class="selbox"><label class="sel"><span>Thema</span><select id="bfs">${TOPICS.map(x=>{const c=thCards(x),d=c.filter((y,j)=>ST["bf:"+x.id+":"+j]===1).length;return `<option value="${x.id}"${x.id===t.id?" selected":""}>${esc(x.nav)} · ${d}/${c.length}</option>`}).join("")}</select></label></div></div>
 <div class="bfdots">${cards.map((c,j)=>`<button class="bfd${ST[K(j)]===1?" ok":""}${j===k?" on":""}" data-j="${j}" title="${esc(c.h)}"><span>${ST[K(j)]===1?"✓":j+1}</span><small>${esc(c.h)}</small></button>`).join("")}</div>
 <p class="muted" style="margin:4px 0 12px">${n} von ${cards.length} Abschnitten sitzen${k<cards.length?` · Abschnitt ${k+1}${round>1?` · Runde ${round}`:""}`:""}</p>`}
  function draw(){
-  if(k>=cards.length){view.innerHTML=head()+`<div class="card"><p class="big">Thema sitzt!</p><p>Alle Abschnitte von „${esc(t.title)}“ hast du mit 4 von 4 geschafft.</p><div class="row">${nextT?`<a class="btn" href="#bueffeln-${nextT.id}">Weiter: ${esc(nextT.nav)} →</a>`:`<a class="btn" href="#pruefung">Prüfungsblatt mit allen Themen →</a>`}<a class="btn ghost" href="#pruefung-${t.id}">Prüfungsblatt zu diesem Thema</a><button class="ghost" id="bfre">Thema nochmals büffeln</button></div></div>`;bindHead();
+  if(k>=cards.length){view.innerHTML=head()+`<div class="card"><p class="big">Thema sitzt!</p><p>Alle Abschnitte von „${esc(t.title)}“ hast du mit 4 von 4 geschafft.</p><div class="row">${nextT?`<a class="btn" href="#bueffeln-${nextT.id}">Weiter: ${esc(nextT.nav)} →</a>`:`<a class="btn" href="#pruefung">Probe-Examen mit allen Themen →</a>`}<a class="btn ghost" href="#pruefung-${t.id}">Probe-Examen zu diesem Thema</a><button class="ghost" id="bfre">Thema nochmals büffeln</button></div></div>`;bindHead();
    document.getElementById("bfre").onclick=()=>{cards.forEach((c,j)=>delete ST[K(j)]);save();k=0;phase="th";round=1;draw()};return}
   const c=cards[k];
   if(phase==="th"){view.innerHTML=head()+(wrong.length?`<div class="bfwrong"><p class="lab" style="margin-top:0">Das war falsch, lies die Regel dazu nochmals genau</p>${wrong.map(it=>`<div class="bfw"><p class="q" style="margin:0">${esc(it.q).replace("___","<b>___</b>")}</p><p style="margin:4px 0 0"><b class="okt">${esc(it.a[0])}</b> · ${xh(it.h)}</p></div>`).join("")}</div>`:"")+
@@ -1577,8 +1585,35 @@ function renderBueffeln(tp){const t=TOPICS.find(x=>x.id===tp)||TOPICS.find(x=>th
   view.querySelectorAll(".bfd").forEach(b=>b.onclick=()=>{k=+b.dataset.j;phase="th";round=1;wrong=[];draw()})}
  draw()}
 
+
+/* Übungsarten: Gruppen, Namen, Übersicht */
+const MG=[
+{n:"Für die Prüfung",d:"Lernen und testen, ob es sitzt",m:[
+ {h:"bueffeln",n:"Lernen bis es sitzt",d:"Theorie lesen, 4 Sätze lösen. Bei einem Fehler zurück zur Theorie, dann 4 neue Sätze.",w:"ein Thema richtig lernen"},
+ {h:"pruefung",n:"Probe-Examen",d:"10 Sätze ohne Hilfe, mit Uhr. Korrigiert wird erst am Schluss.",w:"testen, ob du bereit bist"},
+ {h:"quiz",n:"Schnelltest gemischt",d:"20 zufällige Aufgaben aus allen Themen, mit Rückmeldung nach jeder.",w:"kurz zwischendurch"}]},
+{n:"Wiederholen",d:"Lücken schliessen",m:[
+ {h:"fehler",n:"Meine Fehler",d:"Nur die Aufgaben, die du falsch hattest.",w:"nach jedem Probe-Examen"},
+ {h:"kasten",n:"Karteikarten",d:"Falsches kommt nach einer Minute wieder, Richtiges erst später.",w:"Stoff festigen"},
+ {h:"knack",n:"Fallen & Ausnahmen",d:"Mit oder ohne se, être oder avoir, unregelmässige Formen, typische Fallen.",w:"die schwierigen Stellen"},
+ {h:"abfrage",n:"Regeln abfragen",d:"Nur Theorie: Welche Regel gilt wann? Ohne Konjugieren.",w:"die Regeln auswendig können"}]},
+{n:"Verbformen",d:"Konjugieren üben",m:[
+ {h:"formen",n:"Verbtabellen",d:"Ein Verb in einer Zeit, alle Personen ausfüllen.",w:"eine Zeit neu lernen"},
+ {h:"blitz",n:"Formen-Blitz",d:"Eine Form nach der anderen, die Zeiten wählst du selbst.",w:"schnell und viel üben"}]},
+{n:"Nach Aufgabenart",d:"Eine Art von Aufgabe, alle oder ein Thema",m:[
+ {h:"typ-f",n:"Lücken füllen",d:"Die richtige Form in die Lücke schreiben.",w:"Formen sicher schreiben"},
+ {h:"typ-c",n:"Ankreuzen",d:"Aus zwei bis vier Möglichkeiten die richtige wählen.",w:"Regeln erkennen"},
+ {h:"typ-t",n:"Sätze umformen",d:"Ganze Sätze umschreiben, z. B. ins Passiv oder in die indirekte Rede.",w:"wie im Examen schreiben"}]}];
+function mStat(h){const all=allItems();if(h==="fehler"){const n=all.filter(x=>ST[x.id]===0).length;return n?n+" offen":"keine"}
+ if(h==="abfrage")return topicScore("theo").done+"/"+topicScore("theo").n;if(h==="knack")return topicScore("knack").done+"/"+topicScore("knack").n;
+ if(h==="bueffeln"){let d=0,n=0;TOPICS.forEach(t=>thCards(t).forEach((c,j)=>{n++;if(ST["bf:"+t.id+":"+j]===1)d++}));return d+"/"+n+" Abschnitte"}
+ if(/^typ-/.test(h)){const k=h[4];return all.filter(x=>x.t===k).length+" Aufgaben"}return null}
+function renderUebersicht(){view.innerHTML=`<div class="runhead"><div><h2>Übersicht: Was übe ich wann?</h2><p class="muted" style="margin:4px 0 0">Alle Übungsarten gelten für alle Themen. Bei den meisten kannst du oben auch ein einzelnes Thema wählen.</p></div></div>
+<div class="tipbox"><p class="lab" style="margin-top:0">Mein Tipp für heute Abend</p><ol class="tipl"><li><a href="#bueffeln"><b>Lernen bis es sitzt</b></a> für die Themen, die noch wackeln</li><li><a href="#pruefung"><b>Probe-Examen</b></a> mit allen Themen</li><li><a href="#fehler"><b>Meine Fehler</b></a> oder <a href="#kasten"><b>Karteikarten</b></a>, bis nichts mehr offen ist</li></ol></div>
+${MG.map(g=>`<h3 class="ovh">${g.n} <small>${g.d}</small></h3><div class="ovg">${g.m.map(x=>{const st=mStat(x.h);return `<a class="ovm" href="#${x.h}"><b>${x.n}</b><span>${x.d}</span><em>Gut für: ${x.w}</em>${st?`<small>${st}</small>`:""}</a>`}).join("")}</div>`).join("")}`}
+
 function renderQuiz(){const pool=[];Object.values(SETS).forEach(ss=>ss.forEach(s=>s.items.forEach(it=>{if(it.t!=='t')pool.push(it)})));
- runner(pool,{title:'Gemischtes Quiz',sub:'20 zufällige Aufgaben aus allen Themen',quiz:true})}
+ runner(pool,{title:'Schnelltest gemischt',sub:'20 zufällige Aufgaben aus allen Themen',quiz:true})}
 
 /* theory side panel */
 let thTopic='passe';
@@ -1593,7 +1628,7 @@ const WIDE=()=>matchMedia("(min-width:1100px)").matches;
 function renderSide(){const el=document.getElementById("side");if(!el)return;const r=location.hash.slice(1)||"start",cur=h=>h===r?' aria-current="page"':"";
  const L=(h,txt,extra)=>`<a href="#${h}"${cur(h)}>${txt}${extra?`<small>${extra}</small>`:""}</a>`;
  el.innerHTML=`<div class="brand"><b>Examen de grammaire</b><small>${esc((document.getElementById("count")||{}).textContent||"")}</small></div><button class="ghost sclose">Schliessen ✕</button>${L("start","Mein Stand")}${L("zeiten","Zeiten")}<p class="sh">Themen</p>${TOPICS.map(t=>{const ex=topicScore(t.id),th=thScore(t);const on=r===t.id||r===t.id+"-theorie";return `<a href="#${t.id}"${on?' aria-current="page"':""}>${lb(t.id)}<span class="sn">${esc(t.nav)}</span><small>${ex.ok}/${ex.n}</small></a>`}).join("")}
-<p class="sh">Übungssorten · alle Themen</p>${L("formen","Konjugationstabellen")}${L("blitz","Blitz-Formen")}${L("typ-f","Lückentext")}${L("typ-c","Multiple Choice")}${L("typ-t","Sätze umformen")}${L("bueffeln","Büffeln")}${L("pruefung","Prüfungsblatt")}${L("kasten","Karteikasten")}${L("abfrage","Theorie-Abfrage")}${L("knack","Ausnahmen & Knacknüsse")}${L("quiz","Gemischtes Quiz")}${L("fehler","Fehler wiederholen")}
+<p class="sh">Üben · alle Themen</p>${L("uebersicht","Übersicht: Was übe ich wann?")}${MG.map(g=>`<p class="sh2">${g.n}</p>`+g.m.map(x=>L(x.h,x.n)).join("")).join("")}
 <p class="sh">Ansicht</p><button class="ghost modebtn" id="smode">${curDesign==="jour"?"☾ Dunkel":"☀ Hell"}</button><button class="ghost" id="sdes">Design wählen</button>`;
  el.querySelector("#smode").onclick=e=>{e.stopPropagation();toggleMode()};
  el.querySelector("#sdes").onclick=e=>{e.stopPropagation();openSide(false);menuOn=null;openMenu("hb:design")}}
@@ -1608,7 +1643,7 @@ addEventListener("resize",()=>{const w=document.body.classList.contains("wide");
 function openTheory(on){document.body.classList.toggle('th-open',on);document.getElementById('thb').setAttribute('aria-expanded',on);try{localStorage.setItem('fp-th',on?1:0)}catch(e){}if(on)renderTheory()}
 
 function route(){document.body.classList.remove("focus");document.body.dataset.page=(location.hash.slice(1)||"start");{const id0=(location.hash.slice(1)||"").replace(/-theorie$/,"");document.body.style.setProperty("--tc",LINE[id0]?LINE[id0][1]:"#f59eb3");document.body.style.setProperty("--tct",LINE[id0]?LINE[id0][2]:"#1a1a1a")}const r=location.hash.slice(1)||'start';const isTh=/-theorie$/.test(r),id=r.replace(/-theorie$/,'');{const pm=r.match(/^(?:pfad|pruefung|kasten|bueffeln)-([a-z]+)$/);if(pm&&TOPICS.find(x=>x.id===pm[1]))thTopic=pm[1]}const t=TOPICS.find(x=>x.id===id);if(t)thTopic=t.id;else if(r==='formen')thTopic='forms';if(document.body.classList.contains('th-open')||WIDE())renderTheory();renderNav(r);renderSide();
- if(t)(isTh?renderTheoryCards(t):renderTopic(t));else if(r==='formen')renderFormen();else if(r==='quiz')renderQuiz();else if(r==='blitz')renderBlitz();else if(/^blitz-/.test(r)&&TN[r.slice(6)])renderBlitz(r.slice(6));else if(/^formen-/.test(r))renderFormen(r.slice(7));else if(r==='zeiten')renderZeiten();else if(/^zeit-/.test(r)&&USE[r.slice(5)])renderZeit(r.slice(5));else if(r==='fehler')renderFehler();else if(MODES[r])renderMode(r);else if(r==='bueffeln'||/^bueffeln-/.test(r))renderBueffeln(r.slice(9));else if(r==='pruefung'||/^pruefung-/.test(r))renderPruefung(r.slice(9));else if(/^pfad-/.test(r)&&TOPICS.find(x=>x.id===r.slice(5)))renderPfad(TOPICS.find(x=>x.id===r.slice(5)));else if(r==='kasten'||/^kasten-/.test(r))renderKasten(r.slice(7));else if(/^typ-[fct](-[a-z]+)?$/.test(r))renderType(r[4],r.slice(6));else renderStart();
+ if(t)(isTh?renderTheoryCards(t):renderTopic(t));else if(r==='formen')renderFormen();else if(r==='quiz')renderQuiz();else if(r==='blitz')renderBlitz();else if(/^blitz-/.test(r)&&TN[r.slice(6)])renderBlitz(r.slice(6));else if(/^formen-/.test(r))renderFormen(r.slice(7));else if(r==='zeiten')renderZeiten();else if(/^zeit-/.test(r)&&USE[r.slice(5)])renderZeit(r.slice(5));else if(r==='fehler')renderFehler();else if(MODES[r])renderMode(r);else if(r==='uebersicht')renderUebersicht();else if(r==='bueffeln'||/^bueffeln-/.test(r))renderBueffeln(r.slice(9));else if(r==='pruefung'||/^pruefung-/.test(r))renderPruefung(r.slice(9));else if(/^pfad-/.test(r)&&TOPICS.find(x=>x.id===r.slice(5)))renderPfad(TOPICS.find(x=>x.id===r.slice(5)));else if(r==='kasten'||/^kasten-/.test(r))renderKasten(r.slice(7));else if(/^typ-[fct](-[a-z]+)?$/.test(r))renderType(r[4],r.slice(6));else renderStart();
  window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
