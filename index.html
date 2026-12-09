@@ -430,6 +430,17 @@ body.focus #card .fb>*{max-width:760px;margin-left:auto;margin-right:auto}
 .qk:hover{border-color:var(--pen)}.qk b{font-size:16px}.qk small{color:var(--mute);font-size:13.5px}
 .qk:first-child{border:2px solid var(--pen);background:color-mix(in srgb,var(--tc) 10%,var(--paper))}
 @media(max-width:700px){#rnav #thq{display:none}}
+
+/* Büffeln */
+.bfdots{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.bfd{display:flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px 4px 4px;border-radius:999px!important;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);font-weight:600;font-size:13.5px;max-width:100%}
+.bfd span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1.5px solid var(--line);font-size:13px;flex:none}
+.bfd small{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.bfd.ok span{background:var(--ok);border-color:var(--ok);color:#fff}.bfd.on{border-color:var(--pen);border-width:2px}
+.bfth h3{margin:4px 0 10px}.bfth{line-height:1.65}
+.bfwrong{border:1.5px solid var(--red);border-radius:14px;padding:12px 16px;margin:0 0 14px;background:color-mix(in srgb,var(--red) 6%,var(--paper))}
+.bfw{padding:8px 0;border-top:1px solid var(--line)}.bfw:first-of-type{border-top:0}.bfw .q{font-size:17px}
+@media(max-width:600px){.bfd small{display:none}.bfd{padding:4px}}
 </style>
 </head>
 <body>
@@ -614,6 +625,14 @@ f|Autrefois, les gens ___ (écrire) beaucoup de lettres.|écrivaient|autrefois �
 f|Tout à coup, nous ___ (entendre) un cri.|avons entendu|tout à coup → passé composé.
 f|Cosette ___ (avoir) peur dans la forêt sombre.|avait|Gefühl/Zustand → imparfait.
 f|D'abord il a ouvert la porte, ensuite il ___ (entrer).|est entré|Handlungskette → passé composé; entrer mit être.
+f|Il ___ (faire) beau, alors nous sommes sortis.|faisait|Wetter, Beschreibung → imparfait.
+f|Tout à coup, quelqu’un ___ (frapper) à la porte.|a frappé|tout à coup = plötzlich → passé composé.
+f|Pendant que je ___ (cuisiner), mon frère lisait.|cuisinais|pendant que = gleichzeitig, läuft → imparfait.
+f|Un jour, Paul ___ (décider) de partir.|a décidé|un jour = ein bestimmtes Mal → passé composé.
+f|Quand elle était petite, elle ___ (avoir) peur du noir.|avait|Zustand, Gefühl früher → imparfait.
+f|D’abord, nous avons mangé, ensuite nous ___ (regarder) la télé.|avons regardé|Handlungskette (d’abord … ensuite) → passé composé.
+f|Chaque matin, il ___ (prendre) le bus.|prenait|chaque matin = Gewohnheit → imparfait.
+f|Mardi dernier, j’___ (rencontrer) Léa en ville.|ai rencontré|mardi dernier = bestimmter Tag → passé composé.
 @Plus-que-parfait
 f|Quand je suis arrivé, le film ___ (commencer) déjà.|avait commencé|Schon vorher passiert → plus-que-parfait.
 f|Elle m'a rendu le livre que je lui ___ (prêter).|avais prêté|Vorvergangenheit. Kein Accord: COD „que“ = le livre (m. sg.).
@@ -623,6 +642,13 @@ f|Ils sont arrivés à la gare, mais le train ___ (partir).|était parti|Der Zug
 f|J'ai retrouvé la clé que j'___ (perdre) la veille.|avais perdue|Vorangestelltes COD que = la clé (f.) → perdue.
 f|Elle ___ (ne jamais voir) la mer avant ce voyage.|n'avait jamais vu|Verneinung umschliesst das Hilfsverb: n'avait jamais vu.
 f|Les élèves avaient appris le vocabulaire que la prof leur ___ (donner).|avait donné|Kein Accord: que = le vocabulaire (m. sg.).
+f|Quand nous sommes arrivés à la gare, le train ___ (partir) déjà.|était parti|Der Zug fuhr vor unserer Ankunft ab → plus-que-parfait (était + participe passé).
+f|Elle m’a raconté qu’elle ___ (voir) ce film deux fois.|avait vu|Das Sehen war vor dem Erzählen → plus-que-parfait.
+f|J’étais fatigué parce que je ___ (dormir) mal.|avais dormi|Zuerst schlecht geschlafen, dann müde → plus-que-parfait.
+f|Les invités ___ (arriver) avant nous.|étaient arrivés;étaient arrivées|arriver → être; vor einer anderen Handlung → plus-que-parfait.
+f|Il a perdu le livre que tu lui ___ (prêter).|avais prêté|Das Leihen war vorher → plus-que-parfait.
+f|Hier, j’___ (finir) mes devoirs à 18 heures.|ai fini|Einmal, fertig (hier, à 18 heures) → passé composé.
+f|Autrefois, nous ___ (aller) à la plage chaque été.|allions|Gewohnheit (autrefois, chaque été) → imparfait.
 @Accord du participe passé
 c|Les lettres que j'ai ___ hier sont parties. (écrire)|écrit;écrits;écrite;écrites|écrites|COD „que“ = les lettres (f. pl.) steht vor avoir → écrites.
 c|Elle est ___ hier soir. (sortir)|sorti;sortie;sortis|sortie|être → Angleichung an elle.
@@ -632,6 +658,12 @@ c|Ils se sont ___ tôt. (lever)|levé;levés;levées|levés|Reflexiv → être �
 c|Marie et Léa sont ___ en retard. (arriver)|arrivé;arrivés;arrivées|arrivées|être → f. pl.
 c|Quelle robe as-tu ___ ? (choisir)|choisi;choisie;choisis|choisie|COD quelle robe steht davor → choisie.
 c|Elles ont ___ le train. (prendre)|pris;prises;prise|pris|avoir, COD danach → keine Angleichung.
+f|Les filles sont ___ (partir) tôt.|parties|être → Angleichung an les filles (f. pl.).
+f|La robe ? Je l’ai ___ (mettre) hier.|mise|l’ (= la robe) steht vor dem Verb → Angleichung (weiblich).
+f|Voici les livres que j’ai ___ (lire).|lus|que (= les livres) steht vorne → Angleichung (m. pl.).
+f|Nous avons ___ (voir) nos amies.|vu|Das Objekt steht nach dem Verb → keine Angleichung.
+f|Quelle chanson as-tu ___ (choisir) ?|choisie|„quelle chanson“ steht vorne → Angleichung (weiblich).
+f|Elle est ___ (aller) au cinéma avec sa sœur.|allée|aller → être, Angleichung an elle.
 @Text: Vacances en Guadeloupe (aus euren Unterlagen)
 f|L'année dernière, nous ___ (arriver) à l'aéroport un samedi à 10 heures.|sommes arrivés;sommes arrivées|Handlung → passé composé; arriver mit être → arrivés.
 f|L'avion ___ (devoir) normalement partir à 13 heures.|devait|Plan/Hintergrund → imparfait.
@@ -664,6 +696,13 @@ f|Si elle ___ (ne pas manquer) le bus, elle serait arrivée à l'heure.|n'avait 
 c|Si j'___ le temps, je viendrais.|aurais;avais;aurai|avais|Nie conditionnel/futur nach si!
 c|Si tu viens, je ___ content.|serais;serai;étais|serai|Typ 1: si + présent → futur.
 c|___ il pleut, nous restons à la maison.|Si;S'|S'|si + il → s'il.
+f|Si tu viens demain, nous ___ (aller) au parc.|irons|si + présent → futur (Typ 1).
+f|Si j’___ (être) toi, je partirais.|étais|Hauptsatz conditionnel → si + imparfait (Typ 2).
+f|S’il avait plu, nous ___ (rester) à la maison.|serions restés;serions restées|si + plus-que-parfait → conditionnel passé (Typ 3).
+f|Si nous ___ (avoir) plus de temps, nous voyagerions.|avions|Typ 2: si + imparfait.
+f|Si elle ___ (savoir) la vérité, elle aurait parlé.|avait su|Typ 3: si + plus-que-parfait.
+f|Si vous travaillez bien, vous ___ (réussir).|réussirez|Typ 1: si + présent → futur.
+c|Si j’avais de l’argent, j’___ une voiture.|achèterais;achèterai;aurais acheté|achèterais|si + imparfait → conditionnel présent.
 @Die 5 Verwendungen des conditionnel
 c|J'aimerais partir en vacances.|un désir;une supposition;un conseil;une possibilité;une demande|un désir|Wunsch.
 c|Le prof a l'air bizarre… Serait-il malade ?|un désir;une supposition;un conseil;une possibilité;une demande|une supposition|Vermutung.
@@ -673,6 +712,11 @@ c|Peut-être tu pourrais boire un café.|un désir;une supposition;un conseil;un
 c|Ils devraient jouer au foot avant qu'il pleuve.|un désir;une supposition;un conseil;une possibilité;une demande|un conseil|Ratschlag (devoir im conditionnel).
 c|Nous aimerions manger un gâteau.|un désir;une supposition;un conseil;une possibilité;une demande|un désir|Wunsch.
 c|Selon la radio, le ministre serait malade.|un désir;une supposition;un conseil;une possibilité;une demande|une supposition|Unbestätigte Information = Vermutung.
+c|„J’aimerais visiter Paris.“|un désir;un conseil;une supposition|un désir|Wunsch.
+c|„Tu devrais lire plus.“|un conseil;une demande;un désir|un conseil|Ratschlag.
+c|„Pourriez-vous fermer la fenêtre ?“|une demande;une supposition;une possibilité|une demande|Höfliche Bitte.
+c|„Le voleur serait un ancien employé.“|une supposition;un désir;un conseil|une supposition|Vermutung (nicht sicher).
+c|„On pourrait aller au cinéma.“|une possibilité;une demande;une supposition|une possibilité|Möglichkeit, Vorschlag.
 #subj
 @Subjonctif bilden
 f|Il faut que tu ___ (faire) tes devoirs.|fasses|il faut que → subjonctif; faire → fass-.
@@ -693,6 +737,13 @@ f|Ma mère exige que je ___ (mettre) la table.|mette|exiger que → subjonctif.
 f|Bien qu'il ___ (pleuvoir), nous sortons.|pleuve|bien que → subjonctif.
 f|Je souhaite que tu ___ (recevoir) une bonne note.|reçoives|Wunsch → subjonctif; ils reçoivent.
 f|Il vaut mieux que nous ___ (partir) maintenant.|partions|il vaut mieux que → subjonctif.
+f|Il faut que tu ___ (finir) ce travail.|finisses|ils finissent → que tu finisses.
+f|Je veux que vous ___ (venir) ce soir.|veniez|nous/vous: Stamm der nous-Form → que vous veniez.
+f|Il est important que nous ___ (parler) français.|parlions|que nous parlions.
+f|Ma mère veut que je ___ (prendre) le bus.|prenne|ils prennent → que je prenne.
+f|Il faut qu’elle ___ (aller) chez le dentiste.|aille|aller: que j’aille, qu’elle aille.
+f|Je souhaite que tu ___ (être) heureux.|sois|être: que tu sois.
+f|Il faut que nous ___ (faire) attention.|fassions|faire: que nous fassions.
 @Subjonctif oder indicatif?
 f|Je pense qu'il ___ (avoir) raison.|a|Bejahte Meinung → indicatif.
 f|Je ne pense pas qu'il ___ (avoir) raison.|ait|Verneinte Meinung = Zweifel → subjonctif.
@@ -704,6 +755,14 @@ f|Il est évident que tu ___ (connaître) la réponse.|connais|Gewissheit → in
 f|Pensez-vous qu'il ___ (dire) la vérité ?|dise|Frage mit penser → Zweifel → subjonctif.
 f|Il est probable qu'il ___ (pleuvoir) demain.|pleuvra|probable → indicatif (possible → subjonctif).
 f|Après que tu ___ (partir), j'ai rangé la cuisine.|étais parti;étais partie|après que → indicatif (!).
+c|Je suis content que tu ___ là.|sois;es|sois|Gefühl (content que) → subjonctif.
+c|Je sais que tu ___ là.|es;sois|es|savoir que = sicher → indicatif.
+c|Bien qu’il ___ froid, nous sortons.|fasse;fait|fasse|bien que → subjonctif.
+c|Parce qu’il ___ froid, nous restons.|fait;fasse|fait|parce que → indicatif.
+c|Il est possible qu’il ___ demain.|vienne;viendra|vienne|Möglichkeit → subjonctif.
+c|Il est sûr qu’il ___ demain.|viendra;vienne|viendra|Sicherheit → indicatif.
+c|J’ai peur que tu ___ malade.|sois;es|sois|Angst (Gefühl) → subjonctif.
+c|Je t’explique pour que tu ___.|comprennes;comprends|comprennes|pour que → subjonctif.
 @Auslöser erkennen
 c|bien que …|Subjonctif;Indicatif|Subjonctif|Konjunktion des Zugeständnisses.
 c|parce que …|Subjonctif;Indicatif|Indicatif|Grund = Tatsache.
@@ -755,12 +814,32 @@ f|Il a dit : « Je voulais partir. » → Il a dit qu'il ___ partir.|voulait|imp
 f|Elle a dit : « J'aimerais voyager. » → Elle a dit qu'elle ___ voyager.|aimerait|conditionnel bleibt.
 f|Le prof dit : « Le test sera facile. » → Le prof dit que le test ___ facile.|sera|Einleitung im Präsens → keine Zeitverschiebung!
 f|Il a dit : « J'aurai fini à midi. » → Il a dit qu'il ___ fini à midi.|aurait|futur antérieur → conditionnel passé.
+f|« Je suis malade. » → Il a dit qu’il ___ malade.|était|présent → imparfait.
+f|« J’ai perdu mon sac. » → Elle a dit qu’elle ___ son sac.|avait perdu|passé composé → plus-que-parfait.
+f|« Je partirai demain. » → Il a dit qu’il ___ le lendemain.|partirait|futur → conditionnel présent.
+f|« Range ta chambre ! » → Ma mère m’a dit ___ ma chambre.|de ranger|Befehl → de + Infinitiv.
+f|« Nous allons gagner. » → Ils ont dit qu’ils ___ gagner.|allaient|aller + Infinitiv → allait + Infinitiv.
+f|« J’aime ce livre. » → Elle dit qu’elle ___ ce livre.|aime|Einleitung im Präsens → keine Zeitverschiebung.
 @Ganze Sätze umformen
 t|Paul a dit : « Je vais au cinéma ce soir. »|Paul a dit qu'il allait au cinéma ce soir-là.;Paul a dit qu'il allait au cinéma ce soir.|présent → imparfait; ce soir → ce soir-là.
 t|Marie a demandé à Luc : « Est-ce que tu as fini ton travail ? »|Marie a demandé à Luc s'il avait fini son travail.|si + il → s'il; passé composé → plus-que-parfait; ton → son.
 t|Le narrateur a dit : « Demain, j'irai me réinscrire en classe de terminale. »|Le narrateur a dit que le lendemain, il irait se réinscrire en classe de terminale.;Le narrateur a dit que le lendemain il irait se réinscrire en classe de terminale.;Le narrateur a dit qu'il irait se réinscrire en classe de terminale le lendemain.|demain → le lendemain; futur → conditionnel; me → se.
 t|La mère a dit à ses enfants : « Ne faites pas de bruit ! »|La mère a dit à ses enfants de ne pas faire de bruit.|Verneinter Imperativ → de ne pas + infinitif.
 t|Il m'a demandé : « Pourquoi est-ce que tu ris ? »|Il m'a demandé pourquoi je riais.|Fragewort bleibt, est-ce que fällt weg; présent → imparfait.
+@Indirekte Fragen
+c|« Tu as faim ? » → Il me demande ___ j’ai faim.|si;que;ce que|si|Ja/Nein-Frage → si.
+c|« Qu’est-ce que tu veux ? » → Elle demande ___ je veux.|ce que;qu’est-ce que;ce qui|ce que|qu’est-ce que → ce que.
+c|« Qu’est-ce qui t’arrive ? » → Il demande ___ m’arrive.|ce qui;ce que;qu’est-ce qui|ce qui|qu’est-ce qui → ce qui.
+c|« Où habites-tu ? » → Elle veut savoir ___ j’habite.|où;si;ce que|où|Fragewörter bleiben.
+c|« Est-ce que vous venez ? » → Il demande ___ nous venons.|si;est-ce que;que|si|est-ce que → si.
+c|« Quand pars-tu ? » → Il m’a demandé quand je ___.|partais;pars;partirai|partais|Einleitung in der Vergangenheit: présent → imparfait.
+@Zeitangaben
+c|« Je pars demain. » → Il a dit qu’il partait ___.|le lendemain;demain;la veille|le lendemain|demain → le lendemain.
+c|« Je suis arrivé hier. » → Elle a dit qu’elle était arrivée ___.|la veille;hier;le lendemain|la veille|hier → la veille.
+c|« Je le fais maintenant. » → Il a dit qu’il le faisait ___.|à ce moment-là;maintenant;ce jour-là|à ce moment-là|maintenant → à ce moment-là.
+c|« Je viens ici. » → Il a dit qu’il venait ___.|là;ici;là-bas|là|ici → là.
+c|« Je l’ai vu la semaine dernière. » → Elle a dit qu’elle l’avait vu ___.|la semaine précédente;la semaine dernière;la semaine suivante|la semaine précédente|dernier → précédent.
+c|« Je pars aujourd’hui. » → Il a dit qu’il partait ___.|ce jour-là;aujourd’hui;le lendemain|ce jour-là|aujourd’hui → ce jour-là.
 #passif
 @Aktiv → Passiv
 f|Un collectionneur a acheté ce portrait. → Ce portrait ___ par un collectionneur.|a été acheté|passé composé → a été + participe passé.
@@ -784,6 +863,13 @@ f|Les pompiers ont sauvé le chien. → Le chien ___ par les pompiers.|a été s
 f|Ma grand-mère préparait les repas. → Les repas ___ par ma grand-mère.|étaient préparés|imparfait → étaient + pp (m. pl.).
 f|Les élèves présenteront les projets. → Les projets ___ par les élèves.|seront présentés|futur → seront + pp.
 f|On a volé mon vélo. → Mon vélo ___.|a été volé|on → kein Agent (pas de « par »).
+f|Le professeur corrige les examens. → Les examens ___ par le professeur.|sont corrigés|présent → sont + participe passé (m. pl.).
+f|La tempête a détruit la maison. → La maison ___ par la tempête.|a été détruite|passé composé → a été + participe passé (weiblich).
+f|Les élèves organiseront la fête. → La fête ___ par les élèves.|sera organisée|futur → sera + participe passé.
+f|On construisait un pont. → Un pont ___.|était construit|imparfait → était + participe passé; on → kein par.
+f|Tout le monde aime cette chanteuse. → Cette chanteuse ___ de tout le monde.|est aimée|Gefühl → oft de statt par.
+f|La police avait arrêté les voleurs. → Les voleurs ___ par la police.|avaient été arrêtés|plus-que-parfait → avaient été + participe passé.
+c|Welcher Satz ist Passiv?|La lettre a été écrite par Marie.;Marie a écrit la lettre.;Marie est partie.|La lettre a été écrite par Marie.|être + participe passé + par → Passiv. „est partie“ ist passé composé mit être, kein Passiv.
 @Passiv → Aktiv
 f|La lettre a été écrite par Marie. → Marie ___ la lettre.|a écrit|Zeit von être (a été) = passé composé.
 f|Les élèves seront interrogés par le prof. → Le prof ___ les élèves.|interrogera|sera → futur.
@@ -821,6 +907,13 @@ c|Cosette est l'enfant ___ Valjean s'occupe.|qui;que;où;dont|dont|s'occuper de 
 c|La personne ___ parle est mon prof.|qui;que;où;dont|qui|Subjekt von parle → qui.
 c|Les vacances ___ je me souviens étaient en Bretagne.|qui;que;où;dont|dont|se souvenir de → dont.
 c|L'année ___ j'ai commencé le lycée, j'ai déménagé.|qui;que;où;dont|où|Zeit → où.
+c|C’est la fille ___ habite à côté.|qui;que;dont|qui|Vor dem Verb fehlt das Subjekt → qui.
+c|C’est le film ___ je préfère.|que;qui;dont|que|je ist schon Subjekt, es fehlt das direkte Objekt → que.
+c|Voici la ville ___ je suis né.|où;que;dont|où|Ort → où.
+c|C’est l’ami ___ je t’ai parlé.|dont;que;qui|dont|parler de → dont.
+c|L’hiver ___ il a beaucoup neigé était froid.|où;que;dont|où|Zeit → où.
+c|C’est un projet ___ je suis fier.|dont;que;où|dont|être fier de → dont.
+c|Le livre ___ est sur la table est à moi.|qui;que;dont|qui|Subjekt von „est“ → qui.
 @lequel, auquel, duquel, ce qui / ce que
 f|Voici le projet ___ je participe. (participer à)|auquel|à + lequel = auquel.
 f|Voici les questions ___ je réponds. (répondre à)|auxquelles|à + lesquelles = auxquelles.
@@ -836,6 +929,12 @@ f|Je ne comprends pas ___ tu dis.|ce que|„das, was“ als Objekt → ce que.
 f|___ j'ai besoin, c'est de vacances.|Ce dont|avoir besoin de → ce dont.
 f|Les amis avec ___ je pars en vacances sont sympas.|lesquels;qui|avec + lesquels (Personen: auch qui).
 f|C'est une question à ___ je n'ai pas pensé.|laquelle|penser à → à laquelle.
+c|Voici le stylo avec ___ j’écris.|lequel;laquelle;que|lequel|le stylo (m. sg.) nach Präposition → lequel.
+c|C’est la question à ___ je pense.|laquelle;lequel;auquel|laquelle|penser à + la question (f.) → à laquelle.
+c|Ce sont les amis ___ je pense souvent.|auxquels;dont;que|auxquels|penser à + les amis (m. pl.) → auxquels.
+c|Le parc près ___ j’habite est grand.|duquel;dont;de lequel|duquel|près de + le parc → duquel.
+c|Je ne comprends pas ___ tu dis.|ce que;ce qui;que|ce que|„das, was“ als Objekt → ce que.
+c|___ me plaît, c’est la musique.|Ce qui;Ce que;Qui|Ce qui|„das, was“ als Subjekt → ce qui.
 @Zwei Sätze verbinden
 t|Je connais une fille. Elle chante très bien.|Je connais une fille qui chante très bien.|elle = Subjekt → qui.
 t|Voici le livre. Je t'ai parlé de ce livre.|Voici le livre dont je t'ai parlé.|parler de → dont.
@@ -859,6 +958,12 @@ f|___ (ne pas savoir) quoi faire, il est parti.|Ne sachant pas|Verneinung umschl
 f|Tout en ___ (travailler) beaucoup, il trouve le temps de faire du sport.|travaillant|tout en + gérondif = Gegensatz.
 f|En ___ (choisir) bien tes mots, tu convaincras le jury.|choisissant|nous choisissons → choisissant.
 f|___ (arriver) en retard, elle a raté le début du film. (vorzeitig)|Étant arrivée|être-Verb: étant + pp, Angleichung an elle.
+f|Il fait ses devoirs ___ (écouter) de la musique.|en écoutant|Gleichzeitig, gleiches Subjekt → gérondif (en + -ant).
+f|___ (prendre) le bus, tu arriveras plus vite.|En prenant|Bedingung → gérondif.
+f|Les élèves ___ (avoir) une question peuvent lever la main.|ayant|= qui ont → participe présent; avoir → ayant.
+f|___ (être) malade, elle n’est pas venue.|Étant|Grund → participe présent; être → étant.
+f|On apprend une langue ___ (parler).|en parlant|Art und Weise → gérondif.
+f|___ (savoir) qu’il pleuvrait, j’ai pris un parapluie.|Sachant|savoir → sachant (Ausnahme).
 @Gérondif oder participe présent? (aus Spiel 2)
 t|On voit notre chien qui court dans le jardin.|On voit notre chien courant dans le jardin.|Relativsatz → participe présent.
 t|Marc a sauté et s'est tordu la cheville.|En sautant, Marc s'est tordu la cheville.;Marc s'est tordu la cheville en sautant.|Gleichzeitig, gleiches Subjekt → gérondif.
@@ -881,6 +986,11 @@ t|Comme j'avais retrouvé une ancienne photographie dans un tiroir, j'étais tr�
 t|Quand j'ai aperçu la lumière au fond du couloir, je me suis arrêté net.|En apercevant la lumière au fond du couloir, je me suis arrêté net.|Gleichzeitig → gérondif.
 t|En feuilletant les lettres, je repensais à ce qu'on m'avait raconté. (→ anderer Nebensatz)|Pendant que je feuilletais les lettres, je repensais à ce qu'on m'avait raconté.;Quand je feuilletais les lettres, je repensais à ce qu'on m'avait raconté.|Umgekehrt: gérondif → pendant que + imparfait.
 t|Je lui explique les raisons m'ayant conduit à revenir dans cette maison. (→ Relativsatz)|Je lui explique les raisons qui m'ont conduit à revenir dans cette maison.|participe → qui + passé composé.
+c|Elle chante ___ la vaisselle.|en faisant;faisant|en faisant|Sie singt und spült gleichzeitig (gleiches Subjekt) → gérondif.
+c|J’ai vu un homme ___ dans la rue.|courant;en courant|courant|= un homme qui courait → participe présent (bezieht sich auf das Nomen).
+c|___ beaucoup, il a réussi l’examen.|En travaillant;Travaillé|En travaillant|Mittel / Art und Weise → gérondif.
+c|Les touristes ___ le français sont rares ici.|parlant;en parlant|parlant|= qui parlent → participe présent.
+c|Il s’est blessé ___ du vélo.|en faisant;faisant|en faisant|Gleichzeitig beim Velofahren → gérondif.
 #theo
 @Vergangenheit
 c|Welches Hilfsverb nehmen alle reflexiven Verben im passé composé?|être;avoir|être|Reflexiv = immer être: je me suis levé, elle s’est réveillée.
@@ -976,6 +1086,13 @@ f|Ils ___ l’escalier. (descendre)|ont descendu|descendre qc → avoir.
 f|Il ___ la voiture dans le garage. (rentrer)|a rentré|rentrer qc → avoir.
 f|Nous ___ une semaine à Paris. (passer)|avons passé|passer du temps → avoir.
 f|Elle ___ par Lyon. (passer)|est passée|passer par = vorbeikommen → être.
+f|Nous ___ (venir) en train.|sommes venus;sommes venues|venir → être, Angleichung an nous.
+f|Elle ___ (tomber) dans l’escalier.|est tombée|tomber → être, Angleichung an elle (-e).
+f|Ils ___ (manger) au restaurant.|ont mangé|manger ist kein Bewegungsverb → avoir.
+f|Marie ___ (naître) en 2010.|est née|naître → être, weiblich → née.
+f|Je ___ (se laver) les mains.|me suis lavé;me suis lavée|Reflexiv → être. Das Objekt „les mains“ steht danach → keine Angleichung.
+f|Vous ___ (rester) à la maison ?|êtes restés;êtes restées;êtes resté;êtes restée|rester → être.
+f|Les enfants ___ (descendre) la poubelle.|ont descendu|descendre + direktes Objekt (la poubelle) → avoir.
 @Angleichung bei avoir
 f|Ces chaussures, je les ai ___ hier. (acheter)|achetées|COD „les“ (= ces chaussures) steht vorne → Angleichung f. pl.
 f|Quelles fleurs as-tu ___ ? (choisir)|choisies|COD „quelles fleurs“ steht vorne → Angleichung.
@@ -991,6 +1108,12 @@ f|Je t’___ ce soir. (appeler, futur)|appellerai|appeler → j’appelle → j�
 f|Ils ___ le marathon. (courir, futur)|courront|courir → courr-.
 f|Vous ___ venir ? (pouvoir, conditionnel)|pourriez|pouvoir → pourr- + -iez.
 f|Je ___ le savoir. (vouloir, conditionnel)|voudrais|vouloir → voudr- + -ais.
+f|Demain, nous ___ (être) en vacances.|serons|être → ser- + -ons.
+f|L’année prochaine, tu ___ (avoir) seize ans.|auras|avoir → aur-.
+f|Ce soir, je ___ (faire) mes devoirs.|ferai|faire → fer-.
+f|Ils ___ (venir) nous voir dimanche.|viendront|venir → viendr-.
+f|À ta place, je ___ (aller) chez le médecin.|irais|aller → ir- + conditionnel -ais.
+f|Nous ___ (devoir) partir plus tôt.|devrions|devoir → devr- + -ions (conditionnel, Ratschlag).
 @Unregelmässiger subjonctif
 f|Il faut que tu ___ à l’heure. (être)|sois|être: que je sois, que tu sois, qu’il soit …
 f|Je veux qu’il ___ ses devoirs. (faire)|fasse|faire → que je fasse.
@@ -1011,6 +1134,12 @@ c|Il est peu probable qu’il ___ demain.|vienne;viendra|vienne|peu probable →
 c|Il semble qu’il ___ malade.|soit;est|soit|il semble que → subjonctif.
 c|Il me semble qu’il ___ malade.|est;soit|est|il me semble que → indicatif.
 c|Je veux ___ demain.|partir;que je parte|partir|Gleiches Subjekt → Infinitiv.
+c|Je crois qu’elle ___ raison.|a;ait|a|je crois que (bejaht) → indicatif.
+c|Je ne crois pas qu’elle ___ raison.|ait;a|ait|verneint → subjonctif.
+c|J’espère que vous ___ venir.|pourrez;puissiez|pourrez|espérer que → indicatif.
+c|Il paraît qu’il ___ malade.|est;soit|est|il paraît que → indicatif.
+c|Après que tu ___ parti, il a téléphoné.|étais;sois|étais|après que → indicatif.
+c|Il est vrai qu’il ___ en retard.|est;soit|est|il est vrai que → indicatif.
 @Kleine Fallen
 c|Si j’___ le temps, je viendrais.|avais;aurais|avais|Nie conditionnel im si-Satz.
 f|___ pleut, on reste à la maison. (si + il)|s’il|si + il → s’il (aber: si elle).
@@ -1057,7 +1186,7 @@ const TYPES={f:{nav:"Lückentext",d:"Die richtige Form in die Lücke schreiben"}
 const EXTRA={formen:"Konjugationstabellen",blitz:"Blitz-Formen",quiz:"Gemischtes Quiz",fehler:"Fehler wiederholen",abfrage:"Theorie-Abfrage",knack:"Ausnahmen & Knacknüsse","typ-f":TYPES.f.nav,"typ-c":TYPES.c.nav,"typ-t":TYPES.t.nav,start:"Mein Stand"};
 const allItems=()=>{const p=[];Object.values(SETS).forEach(ss=>ss.forEach(s=>p.push(...s.items)));return p};
 let menuOn=null;
-function curLabel(r){{const m=r.match(/^(pruefung|kasten|pfad)(?:-(\w+))?$/);if(m){const t=TOPICS.find(x=>x.id===m[2]);return({pruefung:"Prüfungsblatt",kasten:"Karteikasten",pfad:"Lernpfad"})[m[1]]+(t?" · "+t.nav:"")}}if(/^typ-[fct]-/.test(r)){const t=TOPICS.find(x=>x.id===r.slice(6));return TYPES[r[4]].nav+(t?" · "+t.nav:"")}if(r==="zeiten")return "Zeiten";if(/^zeit-/.test(r))return TN[r.slice(5)]||"Zeiten";if(/^(formen|blitz)-/.test(r))return (r[0]==="f"?"Tabelle · ":"Blitz · ")+(TN[r.split("-")[1]]||"");const id=r.replace(/-theorie$/,"");const t=TOPICS.find(x=>x.id===id);return t?t.nav+(r.endsWith("-theorie")?" · Theorie":" · Üben"):(EXTRA[r]||"Mein Stand")}
+function curLabel(r){{const m=r.match(/^(pruefung|kasten|pfad|bueffeln)(?:-(\w+))?$/);if(m){const t=TOPICS.find(x=>x.id===m[2]);return({bueffeln:"Büffeln",pruefung:"Prüfungsblatt",kasten:"Karteikasten",pfad:"Lernpfad"})[m[1]]+(t?" · "+t.nav:"")}}if(/^typ-[fct]-/.test(r)){const t=TOPICS.find(x=>x.id===r.slice(6));return TYPES[r[4]].nav+(t?" · "+t.nav:"")}if(r==="zeiten")return "Zeiten";if(/^zeit-/.test(r))return TN[r.slice(5)]||"Zeiten";if(/^(formen|blitz)-/.test(r))return (r[0]==="f"?"Tabelle · ":"Blitz · ")+(TN[r.split("-")[1]]||"");const id=r.replace(/-theorie$/,"");const t=TOPICS.find(x=>x.id===id);return t?t.nav+(r.endsWith("-theorie")?" · Theorie":" · Üben"):(EXTRA[r]||"Mein Stand")}
 function renderNav(r){document.getElementById("mcur").textContent=curLabel(r);closeMenu()}
 function closeMenu(){menuOn=null;const m=document.getElementById("menu");m.hidden=true;document.getElementById("mb").setAttribute("aria-expanded",false);document.getElementById("ub").setAttribute("aria-expanded",false)}
 function openMenu(which){if(menuOn===which){closeMenu();return}menuOn=which;const m=document.getElementById("menu"),r=location.hash.slice(1)||"start",cur=h=>h===r?' aria-current="page"':"";
@@ -1075,7 +1204,7 @@ function openMenu(which){if(menuOn===which){closeMenu();return}menuOn=which;cons
  else{const all=allItems(),cnt=k=>all.filter(x=>x.t===k).length,mcnt=k=>topicScore(k).n,fx=all.filter(x=>ST[x.id]===0).length;
   const card=(h,b,d,n)=>`<a class="mi" href="#${h}"${cur(h)}><b>${b}</b><small>${d}</small>${n!=null?`<em>${n}</em>`:""}</a>`;
   m.innerHTML=`<p class="mh">Formen</p><div class="mg">${card("formen","Konjugationstabellen","Ein Verb, eine Zeit, alle Personen ausfüllen")}${card("blitz","Blitz-Formen","Eine Form nach der anderen, Zeiten frei wählbar")}</div>
-<p class="mh">Übungssorten (alle Themen)</p><div class="mg">${["f","c","t"].map(k=>card("typ-"+k,TYPES[k].nav,TYPES[k].d,cnt(k)+" Aufgaben")).join("")}${card("pruefung","Prüfungsblatt","10 Sätze ohne Hilfe, Korrektur am Schluss, mit Zeit")}${card("kasten","Karteikasten","Falsches kommt bald wieder, Richtiges seltener")}${card("abfrage","Theorie-Abfrage","Nur Regeln abfragen, ohne Konjugieren",mcnt("theo")+" Fragen")}${card("knack","Ausnahmen & Knacknüsse","Mit/ohne se, être/avoir, Fallen",mcnt("knack")+" Aufgaben")}${card("quiz","Gemischtes Quiz","20 zufällige Aufgaben, wie eine Probe")}${card("fehler","Fehler wiederholen","Nur was du falsch hattest",fx?fx+" offen":"keine")}</div>
+<p class="mh">Übungssorten (alle Themen)</p><div class="mg">${["f","c","t"].map(k=>card("typ-"+k,TYPES[k].nav,TYPES[k].d,cnt(k)+" Aufgaben")).join("")}${card("bueffeln","Büffeln","Theorie, 4 Sätze, bei Fehlern zurück zur Theorie, bis alles sitzt")}${card("pruefung","Prüfungsblatt","10 Sätze ohne Hilfe, Korrektur am Schluss, mit Zeit")}${card("kasten","Karteikasten","Falsches kommt bald wieder, Richtiges seltener")}${card("abfrage","Theorie-Abfrage","Nur Regeln abfragen, ohne Konjugieren",mcnt("theo")+" Fragen")}${card("knack","Ausnahmen & Knacknüsse","Mit/ohne se, être/avoir, Fallen",mcnt("knack")+" Aufgaben")}${card("quiz","Gemischtes Quiz","20 zufällige Aufgaben, wie eine Probe")}${card("fehler","Fehler wiederholen","Nur was du falsch hattest",fx?fx+" offen":"keine")}</div>
 <p class="mh">Nach Thema</p><div class="mg">${TOPICS.map(t=>{const ex=topicScore(t.id);return card(t.id,lb(t.id)+t.nav,t.sub,ex.ok+"/"+ex.n)}).join("")}</div>`}
  m.hidden=false}
 function bindSub(m){m.querySelectorAll("[data-sub]").forEach(b=>b.onclick=e=>{e.stopPropagation();menuOn=null;openMenu(b.dataset.sub?"hb:"+b.dataset.sub:"hb")})}
@@ -1122,7 +1251,7 @@ function itemHTML(it,i){const q=esc(it.q).replace('___','<b>_____</b>');
  return `<div class="ex${st}" data-id="${it.id}"><p class="q">${i+1}. ${q}</p>${ctl}<div class="fb" aria-live="polite"></div></div>`}
 
 const KR=(()=>{const pc="Ereignis, einmal passiert → passé composé. Hintergrund, Zustand, Gewohnheit → imparfait.",pqp="Was noch früher passiert ist → plus-que-parfait (avais/étais + participe passé).",acc="Mit être: Angleichung an das Subjekt. Mit avoir: nur an ein direktes Objekt, das vor dem Verb steht.",hy="si + présent → futur · si + imparfait → conditionnel · si + plus-que-parfait → conditionnel passé. Nach si nie futur oder conditionnel.",co="Conditionnel = Wunsch, Vermutung, Ratschlag, Möglichkeit oder höfliche Bitte.",sb="Subjonctif: ils-Form ohne -ent + -e, -es, -e, -ions, -iez, -ent. Unregelmässig: sois, aie, aille, fasse, puisse, sache, veuille.",sw="Nach que mit Wille, Gefühl, Zweifel, Notwendigkeit, bien que, pour que, avant que → subjonctif. Bei Sicherheit oder bejahter Meinung → indicatif.",ind="Nach „il a dit“ rutscht jede Zeit zurück: présent → imparfait, passé composé → plus-que-parfait, futur → conditionnel, Befehl → de + Infinitiv.",pa="Passiv: être in der Zeit des Aktivverbs + participe passé, angeglichen an das neue Subjekt. Täter mit par.",re="qui = Subjekt · que = direktes Objekt · où = Ort/Zeit · dont = Verb mit de · nach anderen Präpositionen lequel.",ge="en + -ant = gérondif (gleiches Subjekt, gleichzeitig, wie). Nur -ant = participe présent (statt qui + Verb oder als Grund).",se="Reflexiv (mit se) → être. Mit einem Objekt, das nicht man selbst ist → avoir.",sea="Reflexiv: Angleichung nur, wenn se das direkte Objekt ist (wen?). Bei Objekt danach oder Verben mit à → keine.",ea="monter, descendre, sortir, rentrer, passer: ohne Objekt → être, mit direktem Objekt → avoir.",fu="Futur = Stamm + -ai, -as, -a, -ons, -ez, -ont. Conditionnel = derselbe Stamm + -ais, -ais, -ait, -ions, -iez, -aient.";
-return{"Passé composé oder imparfait?":pc,"Text: Vacances en Guadeloupe (aus euren Unterlagen)":pc,"Plus-que-parfait":pqp,"Accord du participe passé":acc,"Angleichung bei avoir":acc,"Phrases hypothétiques":hy,"Die 5 Verwendungen des conditionnel":co,"Subjonctif bilden":sb,"Unregelmässiger subjonctif":sb,"Subjonctif oder indicatif?":sw,"Auslöser erkennen":sw,"Fallen: subjonctif oder indicatif?":sw,"Discours direct → indirect":ind,"Ganze Sätze umformen":ind,"Aktiv → Passiv":pa,"Passiv → Aktiv":pa,"Aktiv oder Passiv? (Jeu 1 aus eurer Präsentation)":pa,"Quiz (Jeu 3 aus eurer Präsentation)":pa,"qui, que, où oder dont?":re,"lequel, auquel, duquel, ce qui / ce que":re,"Zwei Sätze verbinden":re,"Formen einsetzen":ge,"Gérondif oder participe présent? (aus Spiel 2)":ge,"Mit se oder ohne se?":se,"Reflexiv: Angleichung oder nicht?":sea,"être oder avoir?":ea,"Unregelmässige Futur-Stämme":fu,"Formen":""}})();
+return{"Passé composé oder imparfait?":pc,"Text: Vacances en Guadeloupe (aus euren Unterlagen)":pc,"Plus-que-parfait":pqp,"Accord du participe passé":acc,"Angleichung bei avoir":acc,"Phrases hypothétiques":hy,"Die 5 Verwendungen des conditionnel":co,"Subjonctif bilden":sb,"Unregelmässiger subjonctif":sb,"Subjonctif oder indicatif?":sw,"Auslöser erkennen":sw,"Fallen: subjonctif oder indicatif?":sw,"Discours direct → indirect":ind,"Indirekte Fragen":"Ja/Nein-Frage → si. qu’est-ce que → ce que, qu’est-ce qui → ce qui. Fragewörter (où, quand …) bleiben.","Zeitangaben":"In der Vergangenheit erzählt: demain → le lendemain, hier → la veille, aujourd’hui → ce jour-là, maintenant → à ce moment-là, ici → là.","Ganze Sätze umformen":ind,"Aktiv → Passiv":pa,"Passiv → Aktiv":pa,"Aktiv oder Passiv? (Jeu 1 aus eurer Präsentation)":pa,"Quiz (Jeu 3 aus eurer Präsentation)":pa,"qui, que, où oder dont?":re,"lequel, auquel, duquel, ce qui / ce que":re,"Zwei Sätze verbinden":re,"Formen einsetzen":ge,"Gérondif oder participe présent? (aus Spiel 2)":ge,"Mit se oder ohne se?":se,"Reflexiv: Angleichung oder nicht?":sea,"être oder avoir?":ea,"Unregelmässige Futur-Stämme":fu,"Formen":""}})();
 function xh(h){if(!h)return"";let s=esc(h);s=s.replace(/\bpp\b/g,"participe passé").replace(/\(f\.\)/g,"(weiblich)").replace(/\(m\.\)/g,"(männlich)").replace(/\bf\. pl\./g,"weiblich Mehrzahl").replace(/\bm\. pl\./g,"männlich Mehrzahl").replace(/\bCOD\b/g,"direktes Objekt").replace(/\bqn\b/g,"jemand").replace(/\bqc\b/g,"etwas");return s}
 function sigMark(el,it){const q=el.querySelector(".q");if(!q||!it.h||q.dataset.sig)return;q.dataset.sig=1;const m=[...it.h.matchAll(/\(([^()]{2,30})\)/g)].map(x=>x[1]).concat([...it.h.matchAll(/^([^→:]{2,25}) →/g)].map(x=>x[1].trim()));m.forEach(w=>{const e=w.replace(/&/g,"&amp;").replace(/</g,"&lt;");if(e.length<4||/^(f\.|m\.|weiblich)/.test(e))return;const i=q.innerHTML.toLowerCase().indexOf(e.toLowerCase());if(i<0)return;q.innerHTML=q.innerHTML.slice(0,i)+'<mark class="sig">'+q.innerHTML.slice(i,i+e.length)+'</mark>'+q.innerHTML.slice(i+e.length)})}
 function shortFB(ok,it,sol,user){const h=xh(it.h),rule=KR[it.st]||"";
@@ -1181,7 +1310,7 @@ function labelTables(root){root.querySelectorAll("table").forEach(tb=>{const hr=
 const SECQ={passe:[{g:["pc","imp","pqp"]},{s:["être oder avoir?","Mit se oder ohne se?"]},{s:["Accord du participe passé","Angleichung bei avoir"]},{s:["Passé composé oder imparfait?","Plus-que-parfait"]}],
 hypo:[{s:["Phrases hypothétiques"]},{g:["fut","cond","condp"],s:["Unregelmässige Futur-Stämme"]},{s:["Die 5 Verwendungen des conditionnel"]}],
 subj:[{g:["subj"],s:["Unregelmässiger subjonctif","Subjonctif bilden"]},{s:["Subjonctif oder indicatif?","Auslöser erkennen"]},{s:["Fallen: subjonctif oder indicatif?"]}],
-indirect:[{s:["Discours direct → indirect"]},{s:["Discours indirect"],m:/Frage|est-ce/},{s:["Discours indirect"],m:/demain|hier/}],
+indirect:[{s:["Discours direct → indirect"]},{s:["Indirekte Fragen"]},{s:["Zeitangaben"]}],
 passif:[{s:["Aktiv → Passiv","Aktiv oder Passiv? (Jeu 1 aus eurer Präsentation)","Passiv"]}],
 relatifs:[{s:["qui, que, où oder dont?"]},{s:["lequel, auquel, duquel, ce qui / ce que"]}],
 gerondif:[{g:["ppr","ger"],s:["Formen einsetzen"]},{s:["Gérondif oder participe présent? (aus Spiel 2)","Gérondif und participe présent"]}]};
@@ -1218,7 +1347,7 @@ function renderStart(){const d=daysLeft();
 <a class="ovc" href="#${t.id}"><span>Üben: ${ex.done} / ${ex.n} gemacht · ${ex.ok} richtig</span><span class="meter m2"><i class="md" style="width:${ex.n?ex.done/ex.n*100:0}%"></i><i style="width:${ex.n?ex.ok/ex.n*100:0}%"></i></span></a></li>`};
  const tot=TOPICS.reduce((a,t)=>{const s=topicScore(t.id),h=thScore(t);return{eo:a.eo+s.ok,en:a.en+s.n,ed:a.ed+s.done,to:a.to+h.ok,tn:a.tn+h.n}},{eo:0,en:0,ed:0,to:0,tn:0});["theo","knack"].forEach(k=>{const s=topicScore(k);tot.eo+=s.ok;tot.en+=s.n;tot.ed+=s.done});
  view.innerHTML=`<div class="runhead"><h2>Dein Stand</h2><button class="ghost modebtn" id="smode2">${curDesign==="jour"?"☾ Dunkel":"☀ Hell"}</button></div><p class="muted" style="margin:6px 0 0">Theorie: ${tot.to} von ${tot.tn} Abschnitten verstanden · Üben: ${tot.ed} von ${tot.en} Aufgaben gemacht, ${tot.eo} davon richtig</p><div class="tbar"><span class="meter m2"><i class="md" style="width:${tot.ed/tot.en*100}%"></i><i style="width:${tot.eo/tot.en*100}%"></i></span><small class="muted">${Math.round(tot.ed/tot.en*100)} % gemacht · ${Math.round(tot.eo/tot.en*100)} % richtig</small></div>
-<div class="quick"><a class="qk" href="#pruefung"><b>Probe-Examen</b><small>10 Sätze ohne Hilfe, wie morgen</small></a><a class="qk" href="#kasten"><b>Karteikasten</b><small>Wiederholen, bis es sitzt</small></a><a class="qk" href="#fehler"><b>Fehler wiederholen</b><small>Nur was falsch war</small></a><a class="qk" href="#pfad-passe"><b>Lernpfad</b><small>Ein Thema Schritt für Schritt</small></a></div>
+<div class="quick"><a class="qk" href="#bueffeln"><b>Büffeln</b><small>Theorie → Sätze → zurück, bis es sitzt</small></a><a class="qk" href="#pruefung"><b>Probe-Examen</b><small>10 Sätze ohne Hilfe, wie morgen</small></a><a class="qk" href="#kasten"><b>Karteikasten</b><small>Wiederholen, bis es sitzt</small></a><a class="qk" href="#fehler"><b>Fehler wiederholen</b><small>Nur was falsch war</small></a><a class="qk" href="#pfad-passe"><b>Lernpfad</b><small>Ein Thema Schritt für Schritt</small></a></div>
 <ol class="ovl">${TOPICS.map(row).join('')}
 <li class="ov"><div class="ovt"><b>Spezial</b><small>Nur Theorie oder nur das Schwierige</small></div><a class="ovc" href="#abfrage"><span>Theorie-Abfrage ${topicScore("theo").done} / ${topicScore("theo").n} gemacht</span><span class="meter"><i style="width:${topicScore("theo").ok/topicScore("theo").n*100}%"></i></span></a><a class="ovc" href="#knack"><span>Ausnahmen &amp; Knacknüsse ${topicScore("knack").done} / ${topicScore("knack").n} gemacht</span><span class="meter"><i style="width:${topicScore("knack").ok/topicScore("knack").n*100}%"></i></span></a></li>
 <li class="ov"><div class="ovt"><b>Formen üben</b><small>Konjugationstabellen, alle Zeiten</small></div><a class="ovc" href="#formen"><span>Tabellen üben →</span></a><a class="ovc" href="#quiz"><span>Gemischtes Quiz →</span></a></li></ol>
@@ -1282,11 +1411,11 @@ const FUT=`<p><b>Futur = Stamm + -ai, -as, -a, -ons, -ez, -ont.</b> Conditionnel
 const SMALL=`<p>Hier sind kleine Fallen gemischt. Lies die Erklärung unter der Aufgabe und schau in die Theorie des passenden Themas (Knopf „Theorie“).</p><div class="bsp"><span class="exl">Merksätze</span><p>Nach <b>si</b> nie futur oder conditionnel.</p><p>si + il = <b>s’il</b> (aber si elle).</p><p>„<b>été</b>“ verändert sich nie.</p><p>c vor a / o → <b>ç</b> (je commençais), g vor a / o → <b>ge</b> (je mangeais).</p></div>`;
 return {"Passé composé oder imparfait?":PCIMP,"Text: Vacances en Guadeloupe (aus euren Unterlagen)":PCIMP+PQP,"Plus-que-parfait":PQP,"Accord du participe passé":ACC,"Angleichung bei avoir":ACC,
 "Phrases hypothétiques":HYPO,"Die 5 Verwendungen des conditionnel":COND,"Subjonctif bilden":SUBJB,"Unregelmässiger subjonctif":SUBJB,"Subjonctif oder indicatif?":SUBJW,"Auslöser erkennen":SUBJW,"Fallen: subjonctif oder indicatif?":SUBJW,
-"Discours direct → indirect":IND,"Ganze Sätze umformen":IND,"Aktiv → Passiv":PASS,"Passiv → Aktiv":PASS,"Aktiv oder Passiv? (Jeu 1 aus eurer Präsentation)":PASS,"Quiz (Jeu 3 aus eurer Präsentation)":PASS,
+"Discours direct → indirect":IND,"Indirekte Fragen":IND,"Zeitangaben":IND,"Ganze Sätze umformen":IND,"Aktiv → Passiv":PASS,"Passiv → Aktiv":PASS,"Aktiv oder Passiv? (Jeu 1 aus eurer Präsentation)":PASS,"Quiz (Jeu 3 aus eurer Präsentation)":PASS,
 "qui, que, où oder dont?":REL,"lequel, auquel, duquel, ce qui / ce que":REL,"Zwei Sätze verbinden":REL,"Formen einsetzen":GER,"Gérondif oder participe présent? (aus Spiel 2)":GER,
 "Vergangenheit":PCIMP+ACC,"Si-Sätze und conditionnel":HYPO+COND,"Subjonctif":SUBJB+SUBJW,"Discours indirect":IND,"Passiv":PASS,"Pronoms relatifs":REL,"Gérondif und participe présent":GER,
 "Mit se oder ohne se?":SE,"Reflexiv: Angleichung oder nicht?":SEACC,"être oder avoir?":EA,"Unregelmässige Futur-Stämme":FUT,"Kleine Fallen":SMALL}})();
-const THLINK={"Passé composé oder imparfait?":["passe",3],"Text: Vacances en Guadeloupe (aus euren Unterlagen)":["passe",3],"Plus-que-parfait":["passe",3],"Vergangenheit":["passe",3],"Accord du participe passé":["passe",2],"Angleichung bei avoir":["passe",2],"Reflexiv: Angleichung oder nicht?":["passe",2],"Mit se oder ohne se?":["passe",1],"être oder avoir?":["passe",1],"Phrases hypothétiques":["hypo",0],"Si-Sätze und conditionnel":["hypo",0],"Die 5 Verwendungen des conditionnel":["hypo",2],"Unregelmässige Futur-Stämme":["hypo",1],"Subjonctif bilden":["subj",0],"Unregelmässiger subjonctif":["subj",0],"Subjonctif oder indicatif?":["subj",1],"Auslöser erkennen":["subj",1],"Fallen: subjonctif oder indicatif?":["subj",1],"Subjonctif":["subj",1],"Discours direct → indirect":["indirect",0],"Ganze Sätze umformen":["indirect",0],"Discours indirect":["indirect",0],"Aktiv → Passiv":["passif",0],"Passiv → Aktiv":["passif",0],"Aktiv oder Passiv? (Jeu 1 aus eurer Präsentation)":["passif",0],"Quiz (Jeu 3 aus eurer Präsentation)":["passif",0],"Passiv":["passif",0],"qui, que, où oder dont?":["relatifs",0],"Zwei Sätze verbinden":["relatifs",0],"Pronoms relatifs":["relatifs",0],"lequel, auquel, duquel, ce qui / ce que":["relatifs",1],"Formen einsetzen":["gerondif",0],"Gérondif oder participe présent? (aus Spiel 2)":["gerondif",0],"Gérondif und participe présent":["gerondif",0]};let thJump=null;
+const THLINK={"Passé composé oder imparfait?":["passe",3],"Text: Vacances en Guadeloupe (aus euren Unterlagen)":["passe",3],"Plus-que-parfait":["passe",3],"Vergangenheit":["passe",3],"Accord du participe passé":["passe",2],"Angleichung bei avoir":["passe",2],"Reflexiv: Angleichung oder nicht?":["passe",2],"Mit se oder ohne se?":["passe",1],"être oder avoir?":["passe",1],"Phrases hypothétiques":["hypo",0],"Si-Sätze und conditionnel":["hypo",0],"Die 5 Verwendungen des conditionnel":["hypo",2],"Unregelmässige Futur-Stämme":["hypo",1],"Subjonctif bilden":["subj",0],"Unregelmässiger subjonctif":["subj",0],"Subjonctif oder indicatif?":["subj",1],"Auslöser erkennen":["subj",1],"Fallen: subjonctif oder indicatif?":["subj",1],"Subjonctif":["subj",1],"Discours direct → indirect":["indirect",0],"Indirekte Fragen":["indirect",1],"Zeitangaben":["indirect",2],"Ganze Sätze umformen":["indirect",0],"Discours indirect":["indirect",0],"Aktiv → Passiv":["passif",0],"Passiv → Aktiv":["passif",0],"Aktiv oder Passiv? (Jeu 1 aus eurer Präsentation)":["passif",0],"Quiz (Jeu 3 aus eurer Präsentation)":["passif",0],"Passiv":["passif",0],"qui, que, où oder dont?":["relatifs",0],"Zwei Sätze verbinden":["relatifs",0],"Pronoms relatifs":["relatifs",0],"lequel, auquel, duquel, ce qui / ce que":["relatifs",1],"Formen einsetzen":["gerondif",0],"Gérondif oder participe présent? (aus Spiel 2)":["gerondif",0],"Gérondif und participe présent":["gerondif",0]};let thJump=null;
 function thLinkHTML(st){const m=THLINK[st];if(!m)return `<p class="muted" style="font-size:14px">Mehr dazu: Knopf „Theorie“ unten.</p>`;const t=TOPICS.find(x=>x.id===m[0]),c=thCards(t)[m[1]];return `<p><a class="btn thlink" href="#${t.id}-theorie" data-sec="${m[1]}">Zur Theorie: ${esc(c.h)} →</a></p><p class="muted" style="font-size:14px;margin-top:0">${esc(t.title)}</p>`}
 document.addEventListener("click",e=>{const a=e.target.closest(".thlink");if(a){thJump=+a.dataset.sec;if(location.hash===a.getAttribute("href")){e.preventDefault();route()}}});
 function runner(all,o){let resumed=0,mode='seq',order=[],i=0,okR=0,doneR=0,doneFlag=false;
@@ -1411,6 +1540,43 @@ function renderKasten(tp){let BX=LS.get("fp-box",{});const tt=TOPICS.find(x=>x.i
   card.addEventListener("keydown",e=>{if(e.key==="Enter"&&answered){const n=document.getElementById("knext");if(n){e.preventDefault();n.click()}}},true)}
  draw()}
 
+/* ===== Büffel-Modus: Theorie → 4 Sätze → bei Fehlern zurück zur Theorie → neue Sätze ===== */
+function bfPool(tid,k){const d=(SECQ[tid]||[])[k];let pool=[];
+ if(d)(d.s||[]).forEach(ti=>Object.values(SETS).forEach(ss=>ss.forEach(x=>{if(x.title===ti)pool.push(...x.items.filter(y=>y.t!=="t"&&(!d.m||d.m.test(y.q))))})));
+ if(!pool.length&&!(d&&d.g))pool=topicItems(tid);return{pool,g:d&&d.g}}
+function bfPick(tid,k,seen,n){const{pool,g}=bfPool(tid,k);const un=shuffle(pool.filter(x=>!seen.has(x.id))),old=shuffle(pool.filter(x=>seen.has(x.id)));
+ const out=[];if(g)out.push(genItem(g));out.push(...un.slice(0,n-out.length));while(out.length<n&&g)out.push(genItem(g));out.push(...old.slice(0,n-out.length));return shuffle(out)}
+function renderBueffeln(tp){const t=TOPICS.find(x=>x.id===tp)||TOPICS.find(x=>thCards(x).some((c,k)=>ST["bf:"+x.id+":"+k]!==1))||TOPICS[0];
+ const cards=thCards(t),K=k=>"bf:"+t.id+":"+k,seen=new Set();
+ let k=cards.findIndex((c,j)=>ST[K(j)]!==1),phase="th",round=1,set=[],wrong=[];if(k<0)k=cards.length;
+ const tIdx=TOPICS.indexOf(t),nextT=TOPICS[tIdx+1];
+ function head(){const n=cards.filter((c,j)=>ST[K(j)]===1).length;
+  return `<div class="runhead"><div><h2 class="th2">${lb(t.id,1)}Büffeln: ${esc(t.title)}</h2><p class="muted" style="margin:4px 0 0">Theorie lesen, 4 Sätze lösen. Ist einer falsch, geht es zurück zur Theorie und dann mit neuen Sätzen weiter, bis alle 4 sitzen.</p></div>
+<div class="selbox"><label class="sel"><span>Thema</span><select id="bfs">${TOPICS.map(x=>{const c=thCards(x),d=c.filter((y,j)=>ST["bf:"+x.id+":"+j]===1).length;return `<option value="${x.id}"${x.id===t.id?" selected":""}>${esc(x.nav)} · ${d}/${c.length}</option>`}).join("")}</select></label></div></div>
+<div class="bfdots">${cards.map((c,j)=>`<button class="bfd${ST[K(j)]===1?" ok":""}${j===k?" on":""}" data-j="${j}" title="${esc(c.h)}"><span>${ST[K(j)]===1?"✓":j+1}</span><small>${esc(c.h)}</small></button>`).join("")}</div>
+<p class="muted" style="margin:4px 0 12px">${n} von ${cards.length} Abschnitten sitzen${k<cards.length?` · Abschnitt ${k+1}${round>1?` · Runde ${round}`:""}`:""}</p>`}
+ function draw(){
+  if(k>=cards.length){view.innerHTML=head()+`<div class="card"><p class="big">Thema sitzt!</p><p>Alle Abschnitte von „${esc(t.title)}“ hast du mit 4 von 4 geschafft.</p><div class="row">${nextT?`<a class="btn" href="#bueffeln-${nextT.id}">Weiter: ${esc(nextT.nav)} →</a>`:`<a class="btn" href="#pruefung">Prüfungsblatt mit allen Themen →</a>`}<a class="btn ghost" href="#pruefung-${t.id}">Prüfungsblatt zu diesem Thema</a><button class="ghost" id="bfre">Thema nochmals büffeln</button></div></div>`;bindHead();
+   document.getElementById("bfre").onclick=()=>{cards.forEach((c,j)=>delete ST[K(j)]);save();k=0;phase="th";round=1;draw()};return}
+  const c=cards[k];
+  if(phase==="th"){view.innerHTML=head()+(wrong.length?`<div class="bfwrong"><p class="lab" style="margin-top:0">Das war falsch, lies die Regel dazu nochmals genau</p>${wrong.map(it=>`<div class="bfw"><p class="q" style="margin:0">${esc(it.q).replace("___","<b>___</b>")}</p><p style="margin:4px 0 0"><b class="okt">${esc(it.a[0])}</b> · ${xh(it.h)}</p></div>`).join("")}</div>`:"")+
+   `<div class="card bfth th"><p class="lab" style="margin-top:0">Theorie · Abschnitt ${k+1}</p><h3>${esc(c.h)}</h3>${c.html}</div>
+<div class="row" style="margin-top:14px"><button id="bfgo">${wrong.length?"Verstanden, neue Sätze →":"Gelesen, jetzt 4 Sätze →"}</button></div>`;
+   labelTables(view.querySelector(".bfth"));bindHead();const go=document.getElementById("bfgo");go.onclick=()=>{phase="ex";set=bfPick(t.id,k,seen,4);set.forEach(x=>seen.add(x.id));draw();scrollTo(0,0)};return}
+  const res={};view.innerHTML=head()+`<div class="card"><p class="lab" style="margin-top:0">${esc(c.h)} · Runde ${round} · alle 4 müssen stimmen</p>${set.map((it,j)=>itemHTML(it,j)).join("")}<div class="row" id="bfres" style="margin-top:12px"><span class="muted">noch 4 offen</span><button class="ghost" id="bfback">Theorie nochmals ansehen</button></div></div>`;bindHead();
+  document.getElementById("bfback").onclick=()=>{phase="th";wrong=[];draw()};
+  const box=view.querySelector(".card");
+  bind(box,set,(it,ok)=>{if(it.id in res)return;res[it.id]=ok;if(!String(it.id).startsWith("gen-")){if(ok){if(ST[it.id]!==1)ST[it.id]=1}else ST[it.id]=0;save()}
+   const n=Object.keys(res).length,out=document.getElementById("bfres");if(n<set.length){out.firstElementChild.textContent=`noch ${set.length-n} offen`;return}
+   const bad=set.filter(x=>!res[x.id]);
+   if(!bad.length){ST[K(k)]=1;save();out.innerHTML=`<span class="okc"><b>4 von 4!</b> Dieser Abschnitt sitzt.</span><button id="bfn">${k+1<cards.length?"Nächster Abschnitt →":"Fertig →"}</button>`;
+    document.getElementById("bfn").onclick=()=>{k=cards.findIndex((c,j)=>ST[K(j)]!==1);if(k<0)k=cards.length;phase="th";round=1;wrong=[];draw();scrollTo(0,0)};document.getElementById("bfn").focus({preventScroll:true})}
+   else{out.innerHTML=`<span class="red"><b>${set.length-bad.length} von ${set.length}.</b> Zurück zur Theorie, dann kommen neue Sätze.</span><button id="bfn">Zur Theorie →</button>`;
+    document.getElementById("bfn").onclick=()=>{wrong=bad;phase="th";round++;draw();scrollTo(0,0)}}})}
+ function bindHead(){document.getElementById("bfs").onchange=e=>{location.hash="bueffeln-"+e.target.value};
+  view.querySelectorAll(".bfd").forEach(b=>b.onclick=()=>{k=+b.dataset.j;phase="th";round=1;wrong=[];draw()})}
+ draw()}
+
 function renderQuiz(){const pool=[];Object.values(SETS).forEach(ss=>ss.forEach(s=>s.items.forEach(it=>{if(it.t!=='t')pool.push(it)})));
  runner(pool,{title:'Gemischtes Quiz',sub:'20 zufällige Aufgaben aus allen Themen',quiz:true})}
 
@@ -1427,7 +1593,7 @@ const WIDE=()=>matchMedia("(min-width:1100px)").matches;
 function renderSide(){const el=document.getElementById("side");if(!el)return;const r=location.hash.slice(1)||"start",cur=h=>h===r?' aria-current="page"':"";
  const L=(h,txt,extra)=>`<a href="#${h}"${cur(h)}>${txt}${extra?`<small>${extra}</small>`:""}</a>`;
  el.innerHTML=`<div class="brand"><b>Examen de grammaire</b><small>${esc((document.getElementById("count")||{}).textContent||"")}</small></div><button class="ghost sclose">Schliessen ✕</button>${L("start","Mein Stand")}${L("zeiten","Zeiten")}<p class="sh">Themen</p>${TOPICS.map(t=>{const ex=topicScore(t.id),th=thScore(t);const on=r===t.id||r===t.id+"-theorie";return `<a href="#${t.id}"${on?' aria-current="page"':""}>${lb(t.id)}<span class="sn">${esc(t.nav)}</span><small>${ex.ok}/${ex.n}</small></a>`}).join("")}
-<p class="sh">Übungssorten · alle Themen</p>${L("formen","Konjugationstabellen")}${L("blitz","Blitz-Formen")}${L("typ-f","Lückentext")}${L("typ-c","Multiple Choice")}${L("typ-t","Sätze umformen")}${L("pruefung","Prüfungsblatt")}${L("kasten","Karteikasten")}${L("abfrage","Theorie-Abfrage")}${L("knack","Ausnahmen & Knacknüsse")}${L("quiz","Gemischtes Quiz")}${L("fehler","Fehler wiederholen")}
+<p class="sh">Übungssorten · alle Themen</p>${L("formen","Konjugationstabellen")}${L("blitz","Blitz-Formen")}${L("typ-f","Lückentext")}${L("typ-c","Multiple Choice")}${L("typ-t","Sätze umformen")}${L("bueffeln","Büffeln")}${L("pruefung","Prüfungsblatt")}${L("kasten","Karteikasten")}${L("abfrage","Theorie-Abfrage")}${L("knack","Ausnahmen & Knacknüsse")}${L("quiz","Gemischtes Quiz")}${L("fehler","Fehler wiederholen")}
 <p class="sh">Ansicht</p><button class="ghost modebtn" id="smode">${curDesign==="jour"?"☾ Dunkel":"☀ Hell"}</button><button class="ghost" id="sdes">Design wählen</button>`;
  el.querySelector("#smode").onclick=e=>{e.stopPropagation();toggleMode()};
  el.querySelector("#sdes").onclick=e=>{e.stopPropagation();openSide(false);menuOn=null;openMenu("hb:design")}}
@@ -1441,8 +1607,8 @@ function applyWide(){document.body.classList.toggle("wide",WIDE());if(WIDE())ren
 addEventListener("resize",()=>{const w=document.body.classList.contains("wide");if(w!==WIDE())applyWide()});
 function openTheory(on){document.body.classList.toggle('th-open',on);document.getElementById('thb').setAttribute('aria-expanded',on);try{localStorage.setItem('fp-th',on?1:0)}catch(e){}if(on)renderTheory()}
 
-function route(){document.body.classList.remove("focus");document.body.dataset.page=(location.hash.slice(1)||"start");{const id0=(location.hash.slice(1)||"").replace(/-theorie$/,"");document.body.style.setProperty("--tc",LINE[id0]?LINE[id0][1]:"#f59eb3");document.body.style.setProperty("--tct",LINE[id0]?LINE[id0][2]:"#1a1a1a")}const r=location.hash.slice(1)||'start';const isTh=/-theorie$/.test(r),id=r.replace(/-theorie$/,'');{const pm=r.match(/^(?:pfad|pruefung|kasten)-([a-z]+)$/);if(pm&&TOPICS.find(x=>x.id===pm[1]))thTopic=pm[1]}const t=TOPICS.find(x=>x.id===id);if(t)thTopic=t.id;else if(r==='formen')thTopic='forms';if(document.body.classList.contains('th-open')||WIDE())renderTheory();renderNav(r);renderSide();
- if(t)(isTh?renderTheoryCards(t):renderTopic(t));else if(r==='formen')renderFormen();else if(r==='quiz')renderQuiz();else if(r==='blitz')renderBlitz();else if(/^blitz-/.test(r)&&TN[r.slice(6)])renderBlitz(r.slice(6));else if(/^formen-/.test(r))renderFormen(r.slice(7));else if(r==='zeiten')renderZeiten();else if(/^zeit-/.test(r)&&USE[r.slice(5)])renderZeit(r.slice(5));else if(r==='fehler')renderFehler();else if(MODES[r])renderMode(r);else if(r==='pruefung'||/^pruefung-/.test(r))renderPruefung(r.slice(9));else if(/^pfad-/.test(r)&&TOPICS.find(x=>x.id===r.slice(5)))renderPfad(TOPICS.find(x=>x.id===r.slice(5)));else if(r==='kasten'||/^kasten-/.test(r))renderKasten(r.slice(7));else if(/^typ-[fct](-[a-z]+)?$/.test(r))renderType(r[4],r.slice(6));else renderStart();
+function route(){document.body.classList.remove("focus");document.body.dataset.page=(location.hash.slice(1)||"start");{const id0=(location.hash.slice(1)||"").replace(/-theorie$/,"");document.body.style.setProperty("--tc",LINE[id0]?LINE[id0][1]:"#f59eb3");document.body.style.setProperty("--tct",LINE[id0]?LINE[id0][2]:"#1a1a1a")}const r=location.hash.slice(1)||'start';const isTh=/-theorie$/.test(r),id=r.replace(/-theorie$/,'');{const pm=r.match(/^(?:pfad|pruefung|kasten|bueffeln)-([a-z]+)$/);if(pm&&TOPICS.find(x=>x.id===pm[1]))thTopic=pm[1]}const t=TOPICS.find(x=>x.id===id);if(t)thTopic=t.id;else if(r==='formen')thTopic='forms';if(document.body.classList.contains('th-open')||WIDE())renderTheory();renderNav(r);renderSide();
+ if(t)(isTh?renderTheoryCards(t):renderTopic(t));else if(r==='formen')renderFormen();else if(r==='quiz')renderQuiz();else if(r==='blitz')renderBlitz();else if(/^blitz-/.test(r)&&TN[r.slice(6)])renderBlitz(r.slice(6));else if(/^formen-/.test(r))renderFormen(r.slice(7));else if(r==='zeiten')renderZeiten();else if(/^zeit-/.test(r)&&USE[r.slice(5)])renderZeit(r.slice(5));else if(r==='fehler')renderFehler();else if(MODES[r])renderMode(r);else if(r==='bueffeln'||/^bueffeln-/.test(r))renderBueffeln(r.slice(9));else if(r==='pruefung'||/^pruefung-/.test(r))renderPruefung(r.slice(9));else if(/^pfad-/.test(r)&&TOPICS.find(x=>x.id===r.slice(5)))renderPfad(TOPICS.find(x=>x.id===r.slice(5)));else if(r==='kasten'||/^kasten-/.test(r))renderKasten(r.slice(7));else if(/^typ-[fct](-[a-z]+)?$/.test(r))renderType(r[4],r.slice(6));else renderStart();
  window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
