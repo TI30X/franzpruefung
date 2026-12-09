@@ -479,6 +479,9 @@ body.wide.sc-sw #side::before,body.wide.sc-tw #th::before{content:attr(data-fold
 body.wide.sc-sw .rsz-sw,body.wide.sc-tw .rsz-tw{display:none}
 body.focus .fold{display:none!important}
 #side a .sn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#side a small{flex:none}
+.bfsub{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px;max-width:620px}.bfsub button{display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:10px;text-align:left;align-items:center;height:auto;min-height:56px;padding:8px 12px;border-radius:14px!important;background:var(--paper);color:var(--ink);border:1.5px solid var(--line)}.bfsub button span{grid-row:1/3;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-weight:700}.bfsub button small{color:var(--mute);font-weight:400;font-size:13px}.bfsub button.on{border:2px solid var(--pen)}.bfsub button.ok span{background:var(--ok);border-color:var(--ok);color:#fff}
+.axlist{margin:4px 0;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--paper)}.axlist summary{cursor:pointer;font-weight:700}.axlist table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}.axlist td{padding:4px 8px;border-bottom:1px solid var(--line)}.axlist tr.axok td{color:var(--ok)}
+.bfsub button,.bfd{background:var(--paper)!important;color:var(--ink)!important}.bfsub button.on{background:color-mix(in srgb,var(--tc) 14%,var(--paper))!important}
 </style>
 </head>
 <body>
@@ -1594,48 +1597,85 @@ function bfPool(tid,k){const d=(SECQ[tid]||[])[k];let pool=[];
  if(d)(d.s||[]).forEach(ti=>Object.values(SETS).forEach(ss=>ss.forEach(x=>{if(x.title===ti)pool.push(...x.items.filter(y=>y.t!=="t"&&(!d.m||d.m.test(y.q))))})));
  if(!pool.length&&!(d&&d.g))pool=topicItems(tid);return{pool,g:d&&d.g}}
 function bfPick(tid,k,seen,n){const{pool,g}=bfPool(tid,k);const un=shuffle(pool.filter(x=>!seen.has(x.id))),old=shuffle(pool.filter(x=>seen.has(x.id)));
- const out=[];if(g)out.push(genItem(g));out.push(...un.slice(0,n-out.length));while(out.length<n&&g)out.push(genItem(g));out.push(...old.slice(0,n-out.length));return shuffle(out)}
+ const out=[];if(g)out.push(genReg(g));out.push(...un.slice(0,n-out.length));while(out.length<n&&g)out.push(genReg(g));out.push(...old.slice(0,n-out.length));return shuffle(out)}
+/* Ausnahmen pro Abschnitt: unregelmässige Formen einzeln lernen */
+const regPP=k=>k.endsWith("er")?k.slice(0,-2)+"é":k.endsWith("ir")?k.slice(0,-2)+"i":k.slice(0,-2)+"u";
+const IRRSET=(()=>{const s=new Set();Object.keys(V).forEach(k=>{const v=V[k];if(v.pp!==regPP(k)||v.f!==(k.endsWith("re")?k.slice(0,-1):k)||v.sj||v.pr)s.add(k)});["manger","commencer"].forEach(x=>s.add(x));return s})();
+const REGV=Object.keys(V).filter(k=>!IRRSET.has(k));
+function genReg(ts){const t=ts[Math.random()*ts.length|0],inf=REGV[Math.random()*REGV.length|0],p=Math.random()*8|0;return genFor(t,inf,p)}
+const AXC={};
+function axForms(tid,k){const key=tid+":"+k;if(AXC[key])return AXC[key];const d=(SECQ[tid]||[])[k],out=[];if(!d||!d.g)return AXC[key]=out;const g=d.g,ks=Object.keys(V);
+ const mk=(tk,inf,p,q,a,h)=>({t:"f",q,a,h,id:"axi:"+tk+":"+inf+":"+p,st:"Formen",inf,tk});
+ if(g.some(x=>x==="pc"||x==="pqp"))ks.filter(x=>V[x].pp!==regPP(x)).forEach(x=>out.push(mk("pp",x,0,x+" ("+(V[x].de||"")+") → participe passé: ___",[V[x].pp],"Unregelmässiges participe passé: "+x+" → "+V[x].pp+"."+(V[x].e?" Mit être (je suis "+V[x].pp+").":" Mit avoir (j’ai "+V[x].pp+")."))));
+ if(g.includes("imp"))[["être",0],["manger",0],["commencer",0]].forEach(([x,p])=>{const f=genFor("imp",x,p);f.id="axi:imp:"+x+":"+p;out.push(f)});
+ if(g.some(x=>x==="fut"||x==="cond"))ks.filter(x=>V[x].f!==(x.endsWith("re")?x.slice(0,-1):x)).forEach(x=>{const f=genFor("fut",x,0);f.id="axi:fut:"+x+":0";f.h="Unregelmässiger Futur-Stamm: "+x+" → "+V[x].f+"- (auch im conditionnel: je "+V[x].f+"ais).";out.push(f)});
+ if(g.includes("subj"))ks.filter(x=>V[x].sj).forEach(x=>[0,3].forEach(p=>{const pp=p===3?4:0;const f=genFor("subj",x,pp);f.id="axi:subj:"+x+":"+pp;out.push(f)}));
+ if(g.some(x=>x==="ppr"||x==="ger"))ks.filter(x=>V[x].pr).forEach(x=>{const f=genFor("ppr",x,0);f.id="axi:ppr:"+x+":0";out.push(f)});
+ return AXC[key]=out}
+const axOK=it=>ST["ax:"+it.id]===1;
+
 function renderBueffeln(tp){const t=TOPICS.find(x=>x.id===tp)||TOPICS.find(x=>thCards(x).some((c,k)=>ST["bf:"+x.id+":"+k]!==1))||TOPICS[0];
- const cards=thCards(t),K=k=>"bf:"+t.id+":"+k,seen=new Set();
- let k=cards.findIndex((c,j)=>ST[K(j)]!==1),phase="th",round=1,set=[],wrong=[],drill=[];if(k<0)k=cards.length;
+ const cards=thCards(t),K=k=>"bf:"+t.id+":"+k,RK=k=>"bfr:"+t.id+":"+k,seen=new Set();
+ const startPhase=j=>ST[RK(j)]===1&&ST[K(j)]!==1&&axForms(t.id,j).length?"ax":"th";
+ let k=cards.findIndex((c,j)=>ST[K(j)]!==1),round=1,set=[],wrong=[],drill=[],axBatch=null;if(k<0)k=cards.length;let phase=k<cards.length?startPhase(k):"th";
  const tIdx=TOPICS.indexOf(t),nextT=TOPICS[tIdx+1];
- function head(){const n=cards.filter((c,j)=>ST[K(j)]===1).length;
-  return `<div class="runhead"><div><h2 class="th2">${lb(t.id,1)}Lernen bis es sitzt: ${esc(t.title)}</h2><p class="muted" style="margin:4px 0 0">Theorie lesen, 4 Sätze lösen. Ist einer falsch, geht es zurück zur Theorie und dann mit neuen Sätzen weiter, bis alle 4 sitzen.</p></div>
+ function head(){const n=cards.filter((c,j)=>ST[K(j)]===1).length,ax=k<cards.length?axForms(t.id,k):[];
+  return `<div class="runhead"><div><h2 class="th2">${lb(t.id,1)}Lernen bis es sitzt: ${esc(t.title)}</h2><p class="muted" style="margin:4px 0 0">Zuerst die Regel: Theorie lesen, 4 Sätze lösen. Wo es unregelmässige Formen gibt, lernst du die danach einzeln.</p></div>
 <div class="selbox"><label class="sel"><span>Thema</span><select id="bfs">${TOPICS.map(x=>{const c=thCards(x),d=c.filter((y,j)=>ST["bf:"+x.id+":"+j]===1).length;return `<option value="${x.id}"${x.id===t.id?" selected":""}>${esc(x.nav)} · ${d}/${c.length}</option>`}).join("")}</select></label></div></div>
 <div class="bfdots">${cards.map((c,j)=>`<button class="bfd${ST[K(j)]===1?" ok":""}${j===k?" on":""}" data-j="${j}" title="${esc(c.h)}"><span>${ST[K(j)]===1?"✓":j+1}</span><small>${esc(c.h)}</small></button>`).join("")}</div>
-<p class="muted" style="margin:4px 0 12px">${n} von ${cards.length} Abschnitten sitzen${k<cards.length?` · Abschnitt ${k+1}${round>1?` · Runde ${round}`:""}`:""}</p>`}
+${ax.length?`<div class="bfsub" role="tablist"><button data-ph="th" class="${phase!=="ax"?"on":""}${ST[RK(k)]===1?" ok":""}"><span>a</span><b>Regel</b><small>${ST[RK(k)]===1?"✓ verstanden":"Theorie + 4 Sätze"}</small></button><button data-ph="ax" class="${phase==="ax"?"on":""}${ax.every(axOK)?" ok":""}"><span>b</span><b>Ausnahmen</b><small>${ax.filter(axOK).length} von ${ax.length} Formen gelernt</small></button></div>`:""}
+<p class="muted" style="margin:4px 0 12px">${n} von ${cards.length} Abschnitten sitzen${k<cards.length?` · Abschnitt ${k+1}${round>1&&phase!=="ax"?` · Runde ${round}`:""}`:""}</p>`}
+ const goNext=()=>{k=cards.findIndex((c,j)=>ST[K(j)]!==1);if(k<0)k=cards.length;phase=k<cards.length?startPhase(k):"th";round=1;wrong=[];axBatch=null;draw();scrollTo(0,0)};
+ const newSet=()=>{set=bfPick(t.id,k,seen,4);set.forEach(x=>seen.add(x.id))};
  function draw(){
-  if(k>=cards.length){view.innerHTML=head()+`<div class="card"><p class="big">Thema sitzt!</p><p>Alle Abschnitte von „${esc(t.title)}“ hast du mit 4 von 4 geschafft.</p><div class="row">${nextT?`<a class="btn" href="#bueffeln-${nextT.id}">Weiter: ${esc(nextT.nav)} →</a>`:`<a class="btn" href="#pruefung">Probe-Examen mit allen Themen →</a>`}<a class="btn ghost" href="#pruefung-${t.id}">Probe-Examen zu diesem Thema</a><button class="ghost" id="bfre">Thema nochmals büffeln</button></div></div>`;bindHead();
-   document.getElementById("bfre").onclick=()=>{cards.forEach((c,j)=>delete ST[K(j)]);save();k=0;phase="th";round=1;draw()};return}
+  if(k>=cards.length){view.innerHTML=head()+`<div class="card"><p class="big">Thema sitzt!</p><p>Alle Abschnitte von „${esc(t.title)}“ hast du geschafft, Regeln und Ausnahmen.</p><div class="row">${nextT?`<a class="btn" href="#bueffeln-${nextT.id}">Weiter: ${esc(nextT.nav)} →</a>`:`<a class="btn" href="#pruefung">Probe-Examen mit allen Themen →</a>`}<a class="btn ghost" href="#pruefung-${t.id}">Probe-Examen zu diesem Thema</a><button class="ghost" id="bfre">Thema nochmals lernen</button></div></div>`;bindHead();
+   document.getElementById("bfre").onclick=()=>{cards.forEach((c,j)=>{delete ST[K(j)];delete ST[RK(j)]});save();k=0;phase="th";round=1;draw()};return}
   const c=cards[k];
+  if(phase==="ax"){const ax=axForms(t.id,k),left=ax.filter(x=>!axOK(x));
+   if(!left.length){ST[K(k)]=1;save();view.innerHTML=head()+`<div class="card"><p class="big" style="margin:0">Alle ${ax.length} Ausnahmen gelernt!</p><p>Dieser Abschnitt sitzt jetzt ganz.</p><div class="row"><button id="bfn">${cards.some((x,j)=>ST[K(j)]!==1)?"Nächster Abschnitt →":"Fertig →"}</button><button class="ghost" id="bfaxre">Ausnahmen nochmals üben</button></div></div>`;bindHead();
+    document.getElementById("bfn").onclick=goNext;document.getElementById("bfaxre").onclick=()=>{ax.forEach(x=>delete ST["ax:"+x.id]);delete ST[K(k)];save();axBatch=null;draw()};document.getElementById("bfn").focus({preventScroll:true});return}
+   if(!axBatch){const bad=left.filter(x=>ST["ax:"+x.id]===0),nw=left.filter(x=>ST["ax:"+x.id]!==0);axBatch=bad.concat(nw).slice(0,6)}
+   const its=axBatch,res={};
+   view.innerHTML=head()+`<div class="card"><p class="lab" style="margin-top:0">Ausnahmen · ${ax.length-left.length} von ${ax.length} gelernt</p><div class="pbar" style="margin:0 0 10px"><i style="width:${(ax.length-left.length)/ax.length*100}%"></i></div>
+<details class="axlist"><summary>Alle ${ax.length} Formen als Liste ansehen</summary><table><tbody>${ax.map(x=>`<tr class="${axOK(x)?"axok":""}"><td>${esc(x.q.replace(/: ___$/,"").replace(" → participe passé",""))}</td><td><b>${esc(x.a[0])}</b></td></tr>`).join("")}</tbody></table></details>
+<p class="muted" style="margin:10px 0 0">Jede Form zählt als gelernt, sobald du sie richtig schreibst. Falsche kommen in der nächsten Runde wieder zuerst.</p>${its.map((it,j)=>itemHTML(it,j)).join("")}<div class="row" id="bfres" style="margin-top:12px"><span class="muted">noch ${its.length} offen</span></div></div>`;bindHead();
+   const box=view.querySelector(".card");bind(box,its,(it,ok)=>{if(it.id in res)return;res[it.id]=ok;ST["ax:"+it.id]=ok?1:0;save();const n=Object.keys(res).length,out=document.getElementById("bfres");
+    const nx=box.querySelectorAll(".ex")[its.indexOf(it)+1];if(nx){const i=nx.querySelector("input");if(i)i.focus({preventScroll:false})}
+    if(n<its.length){out.firstElementChild.textContent=`noch ${its.length-n} offen`;return}const g=Object.values(res).filter(Boolean).length,rest=ax.filter(x=>!axOK(x)).length;
+    out.innerHTML=`<span class="${g===its.length?"okc":"red"}"><b>${g} von ${its.length}</b> richtig · noch ${rest} Formen offen</span><button id="bfaxn">${rest?"Nächste Formen →":"Fertig →"}</button>`;
+    const b=document.getElementById("bfaxn");b.onclick=()=>{axBatch=null;draw();scrollTo(0,0)};b.focus({preventScroll:true})});
+   const f=box.querySelector(".ex input");if(f&&WIDE())f.focus({preventScroll:true});return}
   if(phase==="th"){view.innerHTML=head()+(wrong.length?`<div class="bfwrong"><p class="lab" style="margin-top:0">Das war falsch, lies die Regel dazu nochmals genau</p>${wrong.map(it=>`<div class="bfw"><p class="q" style="margin:0">${esc(it.q).replace("___","<b>___</b>")}</p><p style="margin:4px 0 0"><b class="okt">${esc(it.a[0])}</b> · ${xh(it.h)}</p></div>`).join("")}</div>`:"")+
    `<div class="card bfth th"><p class="lab" style="margin-top:0">Theorie · Abschnitt ${k+1}</p><h3>${esc(c.h)}</h3>${c.html}</div>
 <div class="row" style="margin-top:14px"><button id="bfgo">${wrong.length?"Verstanden, neue Sätze →":"Gelesen, jetzt 4 Sätze →"}</button></div>`;
-   labelTables(view.querySelector(".bfth"));bindHead();const go=document.getElementById("bfgo");go.onclick=()=>{phase="ex";set=bfPick(t.id,k,seen,4);set.forEach(x=>seen.add(x.id));draw();scrollTo(0,0)};return}
+   labelTables(view.querySelector(".bfth"));bindHead();document.getElementById("bfgo").onclick=()=>{phase="ex";newSet();draw();scrollTo(0,0)};return}
   if(phase==="drill"){const persons=tk=>(tk==="ppr"||tk==="ger")?[0]:[0,1,2,4,5,6];const its=[];drill.forEach(([inf,tk])=>persons(tk).forEach(p=>its.push(genFor(tk,inf,p))));
-   view.innerHTML=head()+`<div class="card"><p class="lab" style="margin-top:0">Ausnahmen üben · alle Formen</p><p class="muted" style="margin:0 0 6px">${drill.map(([inf,tk])=>`<b>${esc(inf)}</b> im ${esc(TN[tk])}${V[inf].de?" ("+esc(V[inf].de)+")":""}`).join(" · ")}. Füll alle Formen aus, Enter springt weiter.</p>${its.map((it,j)=>itemHTML(it,j)).join("")}<div class="row" id="bfres" style="margin-top:12px"><span class="muted">noch ${its.length} offen</span></div></div>`;bindHead();
+   view.innerHTML=head()+`<div class="card"><p class="lab" style="margin-top:0">Alle Formen üben</p><p class="muted" style="margin:0 0 6px">${drill.map(([inf,tk])=>`<b>${esc(inf)}</b> im ${esc(TN[tk])}${V[inf].de?" ("+esc(V[inf].de)+")":""}`).join(" · ")}. Füll alle Formen aus, Enter springt weiter.</p>${its.map((it,j)=>itemHTML(it,j)).join("")}<div class="row" id="bfres" style="margin-top:12px"><span class="muted">noch ${its.length} offen</span></div></div>`;bindHead();
    const box=view.querySelector(".card"),res={};bind(box,its,(it,ok)=>{if(it.id in res)return;res[it.id]=ok;const n=Object.keys(res).length,out=document.getElementById("bfres");
     const nx=box.querySelectorAll(".ex")[its.indexOf(it)+1];if(nx){const i=nx.querySelector("input");if(i)i.focus({preventScroll:false})}
     if(n<its.length){out.firstElementChild.textContent=`noch ${its.length-n} offen`;return}const g=Object.values(res).filter(Boolean).length;
     out.innerHTML=`<span class="${g===its.length?"okc":"red"}"><b>${g} von ${its.length}</b> Formen richtig.</span>${g<its.length?'<button class="ghost" id="bfdagain">Nochmals alle Formen</button>':""}<button id="bfmore">Weiter mit 4 neuen Sätzen →</button>`;
     const a=document.getElementById("bfdagain");if(a)a.onclick=()=>{draw();scrollTo(0,0)};
-    document.getElementById("bfmore").onclick=()=>{set=bfPick(t.id,k,seen,4);set.forEach(x=>seen.add(x.id));phase="ex";draw();scrollTo(0,0)};document.getElementById("bfmore").focus({preventScroll:true})});
+    document.getElementById("bfmore").onclick=()=>{newSet();phase="ex";draw();scrollTo(0,0)};document.getElementById("bfmore").focus({preventScroll:true})});
    const f=box.querySelector("input");if(f)f.focus({preventScroll:true});return}
-  const res={};view.innerHTML=head()+`<div class="card"><p class="lab" style="margin-top:0">${esc(c.h)} · Runde ${round} · alle 4 müssen stimmen</p>${set.map((it,j)=>itemHTML(it,j)).join("")}<div class="row" id="bfres" style="margin-top:12px"><span class="muted">noch 4 offen</span><button class="ghost" id="bfback">Theorie nochmals ansehen</button></div></div>`;bindHead();
+  const res={},hasAx=axForms(t.id,k).length>0;view.innerHTML=head()+`<div class="card"><p class="lab" style="margin-top:0">${esc(c.h)} · ${hasAx?"Regel mit regelmässigen Verben · ":""}Runde ${round} · alle 4 müssen stimmen</p>${set.map((it,j)=>itemHTML(it,j)).join("")}<div class="row" id="bfres" style="margin-top:12px"><span class="muted">noch 4 offen</span><button class="ghost" id="bfback">Theorie nochmals ansehen</button></div></div>`;bindHead();
   document.getElementById("bfback").onclick=()=>{phase="th";wrong=[];draw()};
   const box=view.querySelector(".card");
   bind(box,set,(it,ok)=>{if(it.id in res)return;res[it.id]=ok;if(!String(it.id).startsWith("gen-")){if(ok){if(ST[it.id]!==1)ST[it.id]=1}else ST[it.id]=0;save()}
    const n=Object.keys(res).length,out=document.getElementById("bfres");if(n<set.length){out.firstElementChild.textContent=`noch ${set.length-n} offen`;return}
    const bad=set.filter(x=>!res[x.id]);
-   if(!bad.length){ST[K(k)]=1;save();out.innerHTML=`<span class="okc"><b>4 von 4!</b> Dieser Abschnitt sitzt.</span><button id="bfn">${k+1<cards.length?"Nächster Abschnitt →":"Fertig →"}</button>`;
-    document.getElementById("bfn").onclick=()=>{k=cards.findIndex((c,j)=>ST[K(j)]!==1);if(k<0)k=cards.length;phase="th";round=1;wrong=[];draw();scrollTo(0,0)};document.getElementById("bfn").focus({preventScroll:true})}
-   else{const vb=[];bad.forEach(x=>{const inf=x.inf||((x.q.match(/(([a-zàâçéèêëîïôûù' ]+))/i)||[])[1]||"").trim();if(V[inf]){const tk=x.tk||((SECQ[t.id]||[])[k]||{}).g&&SECQ[t.id][k].g[0];if(tk&&!vb.some(y=>y[0]===inf&&y[1]===tk))vb.push([inf,tk])}});
-    out.innerHTML=`<span class="red"><b>${set.length-bad.length} von ${set.length}.</b> Noch nicht alle richtig.</span><button id="bfmore">Weiter üben: 4 neue Sätze</button>${vb.length?`<button id="bfdrill">Ausnahmen üben: alle Formen von ${vb.map(y=>y[0]).join(", ")}</button>`:""}<button class="ghost" id="bfn">Zur Theorie</button>`;
+   if(!bad.length){ST[RK(k)]=1;if(!hasAx)ST[K(k)]=1;save();
+    if(hasAx){const ax=axForms(t.id,k),rest=ax.filter(x=>!axOK(x)).length;out.innerHTML=`<span class="okc"><b>4 von 4!</b> Die Regel sitzt.</span><button id="bfn">Jetzt die Ausnahmen: ${rest} Formen →</button>`;document.getElementById("bfn").onclick=()=>{phase="ax";axBatch=null;draw();scrollTo(0,0)}}
+    else{out.innerHTML=`<span class="okc"><b>4 von 4!</b> Dieser Abschnitt sitzt.</span><button id="bfn">${cards.some((x,j)=>ST[K(j)]!==1)?"Nächster Abschnitt →":"Fertig →"}</button>`;document.getElementById("bfn").onclick=goNext}
+    document.getElementById("bfn").focus({preventScroll:true})}
+   else{const vb=[];bad.forEach(x=>{const inf=x.inf||((x.q.match(/\(([^)]+)\)/)||[])[1]||"").trim();if(V[inf]){const d=(SECQ[t.id]||[])[k];const tk=x.tk==="pp"?"pc":x.tk||(d&&d.g&&d.g[0]);if(tk&&!vb.some(y=>y[0]===inf&&y[1]===tk))vb.push([inf,tk])}});
+    out.innerHTML=`<span class="red"><b>${set.length-bad.length} von ${set.length}.</b> Noch nicht alle richtig.</span><button id="bfmore">Weiter üben: 4 neue Sätze</button>${vb.length?`<button id="bfdrill">Alle Formen von ${vb.map(y=>y[0]).join(", ")} üben</button>`:""}<button class="ghost" id="bfn">Zur Theorie</button>`;
     document.getElementById("bfn").onclick=()=>{wrong=bad;phase="th";round++;draw();scrollTo(0,0)};
-    document.getElementById("bfmore").onclick=()=>{wrong=[];round++;set=bfPick(t.id,k,seen,4);set.forEach(x=>seen.add(x.id));phase="ex";draw();scrollTo(0,0)};
+    document.getElementById("bfmore").onclick=()=>{wrong=[];round++;newSet();phase="ex";draw();scrollTo(0,0)};
     const dr=document.getElementById("bfdrill");if(dr)dr.onclick=()=>{drill=vb;round++;phase="drill";draw();scrollTo(0,0)}}})}
  function bindHead(){document.getElementById("bfs").onchange=e=>{location.hash="bueffeln-"+e.target.value};
-  view.querySelectorAll(".bfd").forEach(b=>b.onclick=()=>{k=+b.dataset.j;phase="th";round=1;wrong=[];draw()})}
+  view.querySelectorAll(".bfd").forEach(b=>b.onclick=()=>{k=+b.dataset.j;phase=startPhase(k);round=1;wrong=[];axBatch=null;draw()});
+  view.querySelectorAll(".bfsub [data-ph]").forEach(b=>b.onclick=()=>{phase=b.dataset.ph;wrong=[];axBatch=null;draw()})}
  draw()}
 
 
