@@ -335,6 +335,9 @@ body.d-jour .card{box-shadow:0 1px 3px rgba(20,26,46,.06)}
 .fbrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}.fbrow .gonext{margin-top:0}
 .xpl{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);line-height:1.65;font-size:16px;color:var(--ink)}
 .xpl p{margin:8px 0}.xpl .xh{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.meter.m2{position:relative}.meter.m2 i{position:absolute;left:0;top:0;bottom:0}.meter.m2 i.md{opacity:.35}
+.tbar{margin:10px 0 4px;display:flex;flex-direction:column;gap:4px}.tbar .meter{height:10px}
+.dtag{display:inline-block;font-family:system-ui,sans-serif;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:6px}.dtag.ok{background:color-mix(in srgb,#2e9e5b 18%,transparent);color:#2e9e5b}.dtag.no{background:color-mix(in srgb,#d64545 16%,transparent);color:#d64545}
 </style>
 </head>
 <body>
@@ -953,7 +956,7 @@ function judge(input,answers,loose){const u=norm(input);if(!u)return 'empty';
  const opts=answers.map(norm);const us=loose?[u,strip(u)]:[u];
  if(opts.some(a=>us.includes(a)))return 'ok';
  if(opts.some(a=>us.map(flat).includes(flat(a))))return 'near';return 'bad'}
-function topicScore(id){let ok=0,n=0;(SETS[id]||[]).forEach(s=>s.items.forEach(it=>{n++;if(ST[it.id]===1)ok++}));return{ok,n}}
+function topicScore(id){let ok=0,n=0,done=0;(SETS[id]||[]).forEach(s=>s.items.forEach(it=>{n++;if(ST[it.id]===1)ok++;if(ST[it.id]===0||ST[it.id]===1)done++}));return{ok,n,done}}
 
 /* ---------- render ---------- */
 const view=document.getElementById('view');
@@ -1090,11 +1093,11 @@ function renderStart(){const d=daysLeft();
  const row=t=>{const th=thScore(t),ex=topicScore(t.id),thd=th.ok===th.n;
   return `<li class="ov" style="--lc:${LINE[t.id][1]}"><div class="ovt">${lb(t.id)}<b>${t.title}</b><small>${t.sub}</small></div>
 <a class="ovc" href="#${t.id}-theorie"><span>Theorie ${thd?'<span class="okc">✓ verstanden</span>':th.ok?th.ok+' / '+th.n+' verstanden':'noch nicht angeschaut'}</span><span class="meter"><i style="width:${th.ok/th.n*100}%"></i></span></a>
-<a class="ovc" href="#${t.id}"><span>Üben ${ex.ok} / ${ex.n} richtig</span><span class="meter"><i style="width:${ex.n?ex.ok/ex.n*100:0}%"></i></span></a></li>`};
- const tot=TOPICS.reduce((a,t)=>{const s=topicScore(t.id),h=thScore(t);return{eo:a.eo+s.ok,en:a.en+s.n,to:a.to+h.ok,tn:a.tn+h.n}},{eo:0,en:0,to:0,tn:0});
- view.innerHTML=`<div class="runhead"><h2>Dein Stand</h2><button class="ghost modebtn" id="smode2">${curDesign==="jour"?"☾ Dunkel":"☀ Hell"}</button></div><p class="muted" style="margin:6px 0 0">Theorie: ${tot.to} von ${tot.tn} Abschnitten verstanden · Üben: ${tot.eo} von ${tot.en} Aufgaben richtig</p>
+<a class="ovc" href="#${t.id}"><span>Üben: ${ex.done} / ${ex.n} gemacht · ${ex.ok} richtig</span><span class="meter m2"><i class="md" style="width:${ex.n?ex.done/ex.n*100:0}%"></i><i style="width:${ex.n?ex.ok/ex.n*100:0}%"></i></span></a></li>`};
+ const tot=TOPICS.reduce((a,t)=>{const s=topicScore(t.id),h=thScore(t);return{eo:a.eo+s.ok,en:a.en+s.n,ed:a.ed+s.done,to:a.to+h.ok,tn:a.tn+h.n}},{eo:0,en:0,ed:0,to:0,tn:0});["theo","knack"].forEach(k=>{const s=topicScore(k);tot.eo+=s.ok;tot.en+=s.n;tot.ed+=s.done});
+ view.innerHTML=`<div class="runhead"><h2>Dein Stand</h2><button class="ghost modebtn" id="smode2">${curDesign==="jour"?"☾ Dunkel":"☀ Hell"}</button></div><p class="muted" style="margin:6px 0 0">Theorie: ${tot.to} von ${tot.tn} Abschnitten verstanden · Üben: ${tot.ed} von ${tot.en} Aufgaben gemacht, ${tot.eo} davon richtig</p><div class="tbar"><span class="meter m2"><i class="md" style="width:${tot.ed/tot.en*100}%"></i><i style="width:${tot.eo/tot.en*100}%"></i></span><small class="muted">${Math.round(tot.ed/tot.en*100)} % gemacht · ${Math.round(tot.eo/tot.en*100)} % richtig</small></div>
 <ol class="ovl">${TOPICS.map(row).join('')}
-<li class="ov"><div class="ovt"><b>Spezial</b><small>Nur Theorie oder nur das Schwierige</small></div><a class="ovc" href="#abfrage"><span>Theorie-Abfrage ${topicScore("theo").ok} / ${topicScore("theo").n}</span><span class="meter"><i style="width:${topicScore("theo").ok/topicScore("theo").n*100}%"></i></span></a><a class="ovc" href="#knack"><span>Ausnahmen &amp; Knacknüsse ${topicScore("knack").ok} / ${topicScore("knack").n}</span><span class="meter"><i style="width:${topicScore("knack").ok/topicScore("knack").n*100}%"></i></span></a></li>
+<li class="ov"><div class="ovt"><b>Spezial</b><small>Nur Theorie oder nur das Schwierige</small></div><a class="ovc" href="#abfrage"><span>Theorie-Abfrage ${topicScore("theo").done} / ${topicScore("theo").n} gemacht</span><span class="meter"><i style="width:${topicScore("theo").ok/topicScore("theo").n*100}%"></i></span></a><a class="ovc" href="#knack"><span>Ausnahmen &amp; Knacknüsse ${topicScore("knack").done} / ${topicScore("knack").n} gemacht</span><span class="meter"><i style="width:${topicScore("knack").ok/topicScore("knack").n*100}%"></i></span></a></li>
 <li class="ov"><div class="ovt"><b>Formen üben</b><small>Konjugationstabellen, alle Zeiten</small></div><a class="ovc" href="#formen"><span>Tabellen üben →</span></a><a class="ovc" href="#quiz"><span>Gemischtes Quiz →</span></a></li></ol>
 <p class="row"><button class="ghost" id="dsg">Design wählen</button><button class="ghost" id="reset">Fortschritt zurücksetzen</button></p>`;
  document.getElementById('count').textContent=d>1?`Noch ${d} Tage bis zum Examen`:d===1?'Morgen ist das Examen!':d===0?'Heute ist das Examen. Bonne chance !':'';
@@ -1163,7 +1166,7 @@ return {"Passé composé oder imparfait?":PCIMP,"Text: Vacances en Guadeloupe (a
 const THLINK={"Passé composé oder imparfait?":["passe",3],"Text: Vacances en Guadeloupe (aus euren Unterlagen)":["passe",3],"Plus-que-parfait":["passe",3],"Vergangenheit":["passe",3],"Accord du participe passé":["passe",2],"Angleichung bei avoir":["passe",2],"Reflexiv: Angleichung oder nicht?":["passe",2],"Mit se oder ohne se?":["passe",1],"être oder avoir?":["passe",1],"Phrases hypothétiques":["hypo",0],"Si-Sätze und conditionnel":["hypo",0],"Die 5 Verwendungen des conditionnel":["hypo",2],"Unregelmässige Futur-Stämme":["hypo",1],"Subjonctif bilden":["subj",0],"Unregelmässiger subjonctif":["subj",0],"Subjonctif oder indicatif?":["subj",1],"Auslöser erkennen":["subj",1],"Fallen: subjonctif oder indicatif?":["subj",1],"Subjonctif":["subj",1],"Discours direct → indirect":["indirect",0],"Ganze Sätze umformen":["indirect",0],"Discours indirect":["indirect",0],"Aktiv → Passiv":["passif",0],"Passiv → Aktiv":["passif",0],"Aktiv oder Passiv? (Jeu 1 aus eurer Präsentation)":["passif",0],"Quiz (Jeu 3 aus eurer Präsentation)":["passif",0],"Passiv":["passif",0],"qui, que, où oder dont?":["relatifs",0],"Zwei Sätze verbinden":["relatifs",0],"Pronoms relatifs":["relatifs",0],"lequel, auquel, duquel, ce qui / ce que":["relatifs",1],"Formen einsetzen":["gerondif",0],"Gérondif oder participe présent? (aus Spiel 2)":["gerondif",0],"Gérondif und participe présent":["gerondif",0]};let thJump=null;
 function thLinkHTML(st){const m=THLINK[st];if(!m)return `<p class="muted" style="font-size:14px">Mehr dazu: Knopf „Theorie“ unten.</p>`;const t=TOPICS.find(x=>x.id===m[0]),c=thCards(t)[m[1]];return `<p><a class="btn thlink" href="#${t.id}-theorie" data-sec="${m[1]}">Zur Theorie: ${esc(c.h)} →</a></p><p class="muted" style="font-size:14px;margin-top:0">${esc(t.title)}</p>`}
 document.addEventListener("click",e=>{const a=e.target.closest(".thlink");if(a){thJump=+a.dataset.sec;if(location.hash===a.getAttribute("href")){e.preventDefault();route()}}});
-function runner(all,o){let mode='seq',order=[],i=0,okR=0,doneR=0,doneFlag=false;
+function runner(all,o){let resumed=0,mode='seq',order=[],i=0,okR=0,doneR=0,doneFlag=false;
  const build=()=>{order=mode==='open'?all.filter(x=>ST[x.id]!==1):all.slice();if(mode==='mix'||o.quiz)for(let k=order.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[order[k],order[j]]=[order[j],order[k]]}
   if(o.quiz)order=order.slice(0,20);i=0;okR=0;doneR=0};
  view.innerHTML=`<div class="runhead"><div><h2 class="th2">${o.topic?lb(o.topic.id,1):''}${esc(o.title)}</h2>${o.sub?`<p class="muted" style="margin:4px 0 0">${esc(o.sub)}</p>`:''}</div>
@@ -1172,9 +1175,9 @@ ${o.topic?seg(o.topic,'ex'):''}${o.quiz?'':`<label class="sel"><span>Reihenfolge
 <div id="card" class="card"></div>
 <div class="row" id="rnav" style="margin-top:14px"><button class="ghost" id="prev">← Zurück</button><button class="ghost" id="thq">Theorie</button><span style="flex:1"></span><button id="nxt">Weiter →</button></div>`;
  const card=document.getElementById('card');
- const stat=()=>{const total=o.quiz?order.length:all.length,okAll=all.filter(x=>ST[x.id]===1).length;
+ const stat=()=>{const total=o.quiz?order.length:all.length,okAll=all.filter(x=>ST[x.id]===1).length,dnAll=all.filter(x=>ST[x.id]===0||ST[x.id]===1).length;
   document.getElementById('pb').style.width=(order.length?Math.min(i,order.length)/order.length*100:100)+'%';
-  document.getElementById('pc').textContent=o.quiz?`Aufgabe ${Math.min(i+1,order.length)} von ${order.length} · ${okR} richtig`:`Aufgabe ${Math.min(i+1,order.length)} von ${order.length} · insgesamt ${okAll} von ${total} richtig`};
+  document.getElementById('pc').textContent=(resumed&&i===resumed?`Weiter, wo du aufgehört hast. `:'')+(o.quiz?`Aufgabe ${Math.min(i+1,order.length)} von ${order.length} · ${okR} richtig`:`Aufgabe ${Math.min(i+1,order.length)} von ${order.length} · gemacht ${dnAll} von ${total} · davon ${okAll} richtig`)};
  function show(){doneFlag=false;stat();document.getElementById('rnav').style.display=i<order.length?'flex':'none';
   if(i>=order.length){const fx=order.filter(x=>ST[x.id]!==1).length;
    card.innerHTML=order.length?`<p class="big">${o.quiz?okR+' / '+order.length:'Fertig!'}</p><p>${o.quiz?(okR>=17?'Très bien ! Das sitzt.':okR>=12?'Gut! Wiederhole die Fehler.':'Lies die Theorie nochmals und versuch es erneut.'):`Du hast diese Runde abgeschlossen: ${okR} von ${doneR} beim ersten Versuch richtig.`}</p>
@@ -1182,7 +1185,7 @@ ${o.topic?seg(o.topic,'ex'):''}${o.quiz?'':`<label class="sel"><span>Reihenfolge
    :`<p>Alles richtig gelöst! Wähle „der Reihe nach“, um nochmals alles zu üben.</p>`;
    const a=document.getElementById('again');if(a)a.onclick=()=>{mode='open';const r=view.querySelector('#rf');if(r)r.value='open';build();show()};
    const rs=document.getElementById('restart');if(rs)rs.onclick=()=>{if(o.quiz){renderQuiz();return}build();show()};return}
-  const it=order[i];card.innerHTML=`<p class="pen" style="font-size:22px;margin:0 0 6px">${esc(it.st)}</p>`+itemHTML(it,i).replace(/<p class="q">\d+\. /,'<p class="q">');
+  const it=order[i];const was=ST[it.id];card.innerHTML=`<p class="pen" style="font-size:22px;margin:0 0 6px">${esc(it.st)}${was===1?' <span class="dtag ok">schon gemacht ✓</span>':was===0?' <span class="dtag no">letztes Mal falsch</span>':''}</p>`+itemHTML(it,i).replace(/<p class="q">\d+\. /,'<p class="q">');
   const ex=card.querySelector('.ex');ex.classList.remove('done-ok','done-bad');
   bind(card,[it],(x,good)=>{if(!doneFlag){doneR++;if(good)okR++}doneFlag=true;stat();const fb=card.querySelector(".fb");if(fb&&!fb.querySelector(".gonext")){const b=document.createElement("button");b.className="gonext";b.textContent=i+1<order.length?"Nächste Aufgabe →":"Fertig →";b.onclick=()=>{i++;show()};const w=document.createElement("div");w.className="fbrow";const xb=document.createElement("button");xb.className="ghost xbtn";xb.textContent="Genauer erklären";const xd=document.createElement("div");xd.className="xpl";xd.hidden=true;xd.innerHTML=(EXPL[it.st]||"")+thLinkHTML(it.st);xb.onclick=()=>{xd.hidden=!xd.hidden;xb.textContent=xd.hidden?"Genauer erklären":"Erklärung zuklappen";if(!xd.hidden)xd.scrollIntoView({block:"nearest",behavior:"smooth"})};w.append(b,xb);fb.append(w,xd);if(!matchMedia("(min-width:700px)").matches)b.scrollIntoView({block:"nearest",behavior:"smooth"});else b.focus({preventScroll:true})}});
   const inp=card.querySelector('input,textarea,.opt');if(inp&&matchMedia('(min-width:700px)').matches)inp.focus({preventScroll:true})}
@@ -1193,7 +1196,7 @@ ${o.topic?seg(o.topic,'ex'):''}${o.quiz?'':`<label class="sel"><span>Reihenfolge
  document.getElementById('prev').onclick=()=>{if(i>0){i--;show()}};
  document.getElementById('thq').onclick=()=>openTheory(true);
  const rf=document.getElementById('rf');if(rf)rf.onchange=e=>{mode=e.target.value;build();show()};
- build();show()}
+ build();if(!o.quiz){const k=order.findIndex(x=>ST[x.id]!==0&&ST[x.id]!==1);if(k>0){i=k;resumed=k}}show()}
 
 function renderQuiz(){const pool=[];Object.values(SETS).forEach(ss=>ss.forEach(s=>s.items.forEach(it=>{if(it.t!=='t')pool.push(it)})));
  runner(pool,{title:'Gemischtes Quiz',sub:'20 zufällige Aufgaben aus allen Themen',quiz:true})}
