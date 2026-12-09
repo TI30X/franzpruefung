@@ -483,6 +483,7 @@ body.focus .fold{display:none!important}
 .axlist{margin:4px 0;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--paper)}.axlist summary{cursor:pointer;font-weight:700}.axlist table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}.axlist td{padding:4px 8px;border-bottom:1px solid var(--line)}.axlist tr.axok td{color:var(--ok)}
 .bfsub button,.bfd{background:var(--paper)!important;color:var(--ink)!important}.bfsub button.on{background:color-mix(in srgb,var(--tc) 14%,var(--paper))!important}
 .fb.fix{background:color-mix(in srgb,#e0a100 14%,var(--paper));border-color:#e0a100}.fixt{color:#9a6b00}.fixn{color:#7a5600;font-weight:600}.ex.done-fix .q::before{content:"↺ ";color:#c08a00}
+.fb .dunno{margin-left:10px;min-height:34px;padding:4px 12px}
 </style>
 </head>
 <body>
@@ -1316,7 +1317,7 @@ function bind(root,items,onDone){root.querySelectorAll('.ex').forEach(el=>{
    mark(ok,shortFB(ok,it,esc(it.a[0]),b.dataset.o))});return}
  const inp=el.querySelector('input,textarea');
  const check=()=>{const r=judge(inp.value,it.a,it.t==='f');
-   if(r==='empty'){fb.className='fb near';fb.textContent='Schreib zuerst eine Antwort.';return}
+   if(r==='empty'){if(el._empty){el._empty=0;mark(false,shortFB(false,it,sol,''));return}el._empty=1;fb.className='fb near';fb.innerHTML='Schreib zuerst eine Antwort. <button class="ghost dunno">Weiss ich nicht (Enter)</button>';fb.querySelector('.dunno').onclick=()=>{el._empty=0;mark(false,shortFB(false,it,sol,''))};return}el._empty=0;
    if(r==='ok')mark(true,shortFB(true,it,sol,inp.value.trim()));
    else if(r==='near')mark(false,'Fast! Schau auf die <b>Akzente</b>.','near');
    else if(it.t==='t'){mark(false,'<b>Nicht ganz gleich wie die Musterlösung:</b> '+sol+'<br>'+esc(it.h||'')+' <button class="ghost" data-self style="margin-top:8px">Meins war auch richtig</button>');
