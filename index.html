@@ -339,6 +339,10 @@ body.d-jour .card{box-shadow:0 1px 3px rgba(20,26,46,.06)}
 .tbar{margin:10px 0 4px;display:flex;flex-direction:column;gap:4px}.tbar .meter{height:10px}
 .dtag{display:inline-block;font-family:system-ui,sans-serif;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:6px}.dtag.ok{background:color-mix(in srgb,#2e9e5b 18%,transparent);color:#2e9e5b}.dtag.no{background:color-mix(in srgb,#d64545 16%,transparent);color:#d64545}
 .selbox{display:flex;flex-wrap:wrap;gap:10px}
+.chk{margin-top:18px;padding:14px 16px;border-radius:12px;border:2px dashed color-mix(in srgb,var(--tc,#f59eb3) 60%,transparent)}
+.chkh{margin:0 0 6px;display:flex;flex-direction:column;gap:2px}.chkh .muted{font-size:14px}
+.chk .ex{padding:12px 0}.chk .q{font-size:18px}
+.chkres{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.chkres button[disabled]{opacity:.45;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -1080,15 +1084,37 @@ const thKey=(t,k)=>'th:'+t.id+':'+k;
 function thScore(t){const c=thCards(t);return{ok:c.filter((x,k)=>ST[thKey(t,k)]===1).length,n:c.length}}
 const seg=(t,on)=>`<div class="seg" role="tablist"><a href="#${t.id}-theorie" ${on==='th'?'aria-current="page"':''}>Theorie</a><a href="#${t.id}" ${on==='ex'?'aria-current="page"':''}>Üben</a></div>`;
 function labelTables(root){root.querySelectorAll("table").forEach(tb=>{const hr=tb.querySelector("tr");const hs=hr&&hr.querySelector("th")?[...hr.children].map(c=>c.textContent.trim()):null;if(hs)hr.classList.add("hr");tb.classList.add("stk");tb.querySelectorAll("tr").forEach(tr=>{if(tr===hr&&hs)return;[...tr.children].forEach((c,i)=>{if(hs&&hs[i])c.dataset.l=hs[i]})})})}
-function renderTheoryCards(t){const cards=thCards(t);let open=cards.findIndex((x,k)=>ST[thKey(t,k)]!==1);const jump=thJump!=null&&cards[thJump]?thJump:null;thJump=null;if(jump!=null)open=jump;
+const SECQ={passe:[{g:["pc","imp","pqp"]},{s:["être oder avoir?","Mit se oder ohne se?"]},{s:["Accord du participe passé","Angleichung bei avoir"]},{s:["Passé composé oder imparfait?","Plus-que-parfait"]}],
+hypo:[{s:["Phrases hypothétiques"]},{g:["fut","cond","condp"],s:["Unregelmässige Futur-Stämme"]},{s:["Die 5 Verwendungen des conditionnel"]}],
+subj:[{g:["subj"],s:["Unregelmässiger subjonctif","Subjonctif bilden"]},{s:["Subjonctif oder indicatif?","Auslöser erkennen"]},{s:["Fallen: subjonctif oder indicatif?"]}],
+indirect:[{s:["Discours direct → indirect"]},{s:["Discours indirect"],m:/Frage|est-ce/},{s:["Discours indirect"],m:/demain|hier/}],
+passif:[{s:["Aktiv → Passiv","Aktiv oder Passiv? (Jeu 1 aus eurer Präsentation)","Passiv"]}],
+relatifs:[{s:["qui, que, où oder dont?"]},{s:["lequel, auquel, duquel, ce qui / ce que"]}],
+gerondif:[{g:["ppr","ger"],s:["Formen einsetzen"]},{s:["Gérondif oder participe présent? (aus Spiel 2)","Gérondif und participe présent"]}]};
+const shuf=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+let genN=0;function genItem(ts){const t=ts[Math.random()*ts.length|0],vs=Object.keys(V),inf=vs[Math.random()*vs.length|0],p=Math.random()*8|0;const who=(t==="ppr"||t==="ger")?"":(t==="subj"?(/^[aeiou]/.test(PER[p])?"qu’":"que ")+PER[p]:PER[p])+" · ";return{t:"f",q:who+inf+" → "+TN[t]+": ___",a:conj(inf,t,p),h:RULE[t]||"",id:"gen-"+(genN++),st:"Formen"}}
+function secQuiz(tid,k,n){const d=(SECQ[tid]||[])[k];if(!d)return[];let pool=[];(d.s||[]).forEach(ti=>Object.values(SETS).forEach(ss=>ss.forEach(x=>{if(x.title===ti)pool.push(...x.items.filter(y=>y.t!=="t"&&(!d.m||d.m.test(y.q))))})));
+ const out=[];const gn=d.g?(pool.length?2:n):0;for(let j=0;j<gn;j++)out.push(genItem(d.g));out.push(...shuf(pool).slice(0,n-out.length));while(out.length<n&&d.g)out.push(genItem(d.g));return shuf(out)}
+function renderTheoryCards(t){const QZ={};const cards=thCards(t);let open=cards.findIndex((x,k)=>ST[thKey(t,k)]!==1);const jump=thJump!=null&&cards[thJump]?thJump:null;thJump=null;if(jump!=null)open=jump;
  function show(){const s=thScore(t);
   view.innerHTML=`<div class="runhead"><div><h2 class="th2">${lb(t.id,1)}${esc(t.title)}</h2><p class="muted" style="margin:4px 0 0">Theorie · ${esc(t.sub)}</p></div>${seg(t,"th")}</div>
 <p class="tlh"><b>Abschnitte</b> <span class="muted">${s.ok} von ${s.n} verstanden</span></p>
-<ul class="tl">${cards.map((c,k)=>{const got=ST[thKey(t,k)]===1,op=k===open;return `<li class="tli${got?" done":""}${op?" open":""}"><div class="tlr"><button class="tlc" data-k="${k}" aria-pressed="${got}" aria-label="${got?"Nicht mehr als verstanden markieren":"Als verstanden markieren"}">${got?"✓":""}</button><button class="tlt" data-o="${k}" aria-expanded="${op}"><span>${esc(c.h)}</span><small>${got?"✓ verstanden":"noch offen"} · Abschnitt ${k+1}</small></button><span class="tla">${op?"▾":"▸"}</span></div>${op?`<div class="tlb">${c.html}<div class="row"><button data-got="${k}">${got?"Weiter ↓":"Verstanden ✓"}</button></div></div>`:""}</li>`}).join("")}</ul>
+<ul class="tl">${cards.map((c,k)=>{const got=ST[thKey(t,k)]===1,op=k===open;return `<li class="tli${got?" done":""}${op?" open":""}"><div class="tlr"><button class="tlc" data-k="${k}" aria-pressed="${got}" aria-label="${got?"Nicht mehr als verstanden markieren":"Als verstanden markieren"}">${got?"✓":""}</button><button class="tlt" data-o="${k}" aria-expanded="${op}"><span>${esc(c.h)}</span><small>${got?"✓ verstanden":"noch offen"} · Abschnitt ${k+1}</small></button><span class="tla">${op?"▾":"▸"}</span></div>${op?`<div class="tlb">${c.html}${got?`<div class="row"><button data-got="${k}">Weiter ↓</button></div>`:`<div class="chk" data-k="${k}"></div>`}</div>`:""}</li>`}).join("")}</ul>
 <div class="row" style="margin-top:14px"><a class="btn" href="#${t.id}">Jetzt üben →</a></div>`;
-  labelTables(view);view.querySelectorAll(".tlc").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;ST[thKey(t,k)]=ST[thKey(t,k)]===1?0:1;save();show()});
+  labelTables(view);view.querySelectorAll(".tlc").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(ST[thKey(t,k)]===1){ST[thKey(t,k)]=0;save();show();return}open=k;show();const c=view.querySelector(".chk");if(c)c.scrollIntoView({block:"center",behavior:"smooth"})});
+  view.querySelectorAll(".chk").forEach(box=>{const k=+box.dataset.k;if(!QZ[k])QZ[k]=secQuiz(t.id,k,3);const items=QZ[k];
+   if(!items.length){box.innerHTML='<div class="row"><button data-got="'+k+'">Verstanden ✓</button></div>';return}
+   const res={};box.innerHTML='<p class="chkh"><b>Kurz testen</b><span class="muted">Löse diese '+items.length+' Aufgaben. Sind alle richtig, kannst du „Verstanden“ drücken.</span></p>'+items.map((it,j)=>itemHTML(it,j)).join("")+'<div class="chkres"><button disabled>Verstanden ✓</button><span class="muted">noch '+items.length+' offen</span></div>';
+   const out=box.querySelector(".chkres");
+   bind(box,items,(it,ok)=>{if(it.id in res)return;res[it.id]=ok;const n=Object.keys(res).length,good=Object.values(res).filter(Boolean).length;
+    if(n<items.length){out.innerHTML='<button disabled>Verstanden ✓</button><span class="muted">noch '+(items.length-n)+' offen</span>';return}
+    if(good===items.length){out.innerHTML='<span class="okc">Alles richtig!</span><button data-got="'+k+'">Verstanden ✓</button>';bindGot(out)}
+    else{out.innerHTML='<span class="red"><b>'+good+' von '+items.length+' richtig.</b> Das sitzt noch nicht ganz.</span><a class="btn" href="#'+t.id+'">Dieses Thema üben →</a><button class="ghost" data-new>Neue Aufgaben</button>';
+     out.querySelector("[data-new]").onclick=()=>{QZ[k]=secQuiz(t.id,k,3);show();const c=view.querySelector(".chk");if(c)c.scrollIntoView({block:"start",behavior:"smooth"})}}
+    out.scrollIntoView({block:"nearest",behavior:"smooth"})})});
   view.querySelectorAll(".tlt").forEach(b=>b.onclick=()=>{const k=+b.dataset.o;open=open===k?-1:k;show();const el=view.querySelectorAll(".tli")[k];if(el&&open===k)el.scrollIntoView({block:"nearest"})});
-  view.querySelectorAll("[data-got]").forEach(b=>b.onclick=()=>{const k=+b.dataset.got;ST[thKey(t,k)]=1;save();open=cards.findIndex((x,j)=>j>k&&ST[thKey(t,j)]!==1);show();const el=view.querySelectorAll(".tli")[open<0?k:open];if(el)el.scrollIntoView({block:"start",behavior:"smooth"})})}
+  bindGot(view)}
+ function bindGot(root){root.querySelectorAll("[data-got]").forEach(b=>b.onclick=()=>{const k=+b.dataset.got;ST[thKey(t,k)]=1;save();open=cards.findIndex((x,j)=>j>k&&ST[thKey(t,j)]!==1);show();const el=view.querySelectorAll(".tli")[open<0?k:open];if(el)el.scrollIntoView({block:"start",behavior:"smooth"})})}
  show();if(jump!=null)setTimeout(()=>{const el=view.querySelectorAll(".tli")[jump];if(el){el.scrollIntoView({block:"start"});scrollBy(0,-70)}},60)}
 
 function renderStart(){const d=daysLeft();
