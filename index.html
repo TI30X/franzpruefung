@@ -372,6 +372,8 @@ body.wide main .wrap{max-width:980px;padding:0 36px}
 body.wide .runhead{justify-content:flex-start;align-items:center;gap:14px 28px;padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid var(--line)}
 body.wide .runhead>div:first-child{flex:0 1 auto}
 body.wide .runhead .selbox,body.wide .runhead>.sel{margin-left:auto}
+.fb .l1{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:17px}.fb .okt{color:var(--ok)}.fb .badt{color:var(--red)}.fb .you{color:var(--red);text-decoration:line-through}.fb .cor{color:var(--ok);font-weight:700}.fb .l2{margin-top:6px;line-height:1.5}.fb .rl{color:var(--mute);font-size:15px}.fb .rl b{color:var(--ink)}
+mark.sig{background:color-mix(in srgb,var(--tc,#ffcd00) 40%,transparent);color:inherit;border-radius:4px;padding:0 3px}
 </style>
 </head>
 <body>
@@ -1063,24 +1065,31 @@ function itemHTML(it,i){const q=esc(it.q).replace('___','<b>_____</b>');
  else ctl=`<div class="row"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Antwort"><button data-k>Prüfen</button><button class="ghost" data-s>Lösung</button></div>`;
  return `<div class="ex${st}" data-id="${it.id}"><p class="q">${i+1}. ${q}</p>${ctl}<div class="fb" aria-live="polite"></div></div>`}
 
+const KR=(()=>{const pc="Ereignis, einmal passiert → passé composé. Hintergrund, Zustand, Gewohnheit → imparfait.",pqp="Was noch früher passiert ist → plus-que-parfait (avais/étais + participe passé).",acc="Mit être: Angleichung an das Subjekt. Mit avoir: nur an ein direktes Objekt, das vor dem Verb steht.",hy="si + présent → futur · si + imparfait → conditionnel · si + plus-que-parfait → conditionnel passé. Nach si nie futur oder conditionnel.",co="Conditionnel = Wunsch, Vermutung, Ratschlag, Möglichkeit oder höfliche Bitte.",sb="Subjonctif: ils-Form ohne -ent + -e, -es, -e, -ions, -iez, -ent. Unregelmässig: sois, aie, aille, fasse, puisse, sache, veuille.",sw="Nach que mit Wille, Gefühl, Zweifel, Notwendigkeit, bien que, pour que, avant que → subjonctif. Bei Sicherheit oder bejahter Meinung → indicatif.",ind="Nach „il a dit“ rutscht jede Zeit zurück: présent → imparfait, passé composé → plus-que-parfait, futur → conditionnel, Befehl → de + Infinitiv.",pa="Passiv: être in der Zeit des Aktivverbs + participe passé, angeglichen an das neue Subjekt. Täter mit par.",re="qui = Subjekt · que = direktes Objekt · où = Ort/Zeit · dont = Verb mit de · nach anderen Präpositionen lequel.",ge="en + -ant = gérondif (gleiches Subjekt, gleichzeitig, wie). Nur -ant = participe présent (statt qui + Verb oder als Grund).",se="Reflexiv (mit se) → être. Mit einem Objekt, das nicht man selbst ist → avoir.",sea="Reflexiv: Angleichung nur, wenn se das direkte Objekt ist (wen?). Bei Objekt danach oder Verben mit à → keine.",ea="monter, descendre, sortir, rentrer, passer: ohne Objekt → être, mit direktem Objekt → avoir.",fu="Futur = Stamm + -ai, -as, -a, -ons, -ez, -ont. Conditionnel = derselbe Stamm + -ais, -ais, -ait, -ions, -iez, -aient.";
+return{"Passé composé oder imparfait?":pc,"Text: Vacances en Guadeloupe (aus euren Unterlagen)":pc,"Plus-que-parfait":pqp,"Accord du participe passé":acc,"Angleichung bei avoir":acc,"Phrases hypothétiques":hy,"Die 5 Verwendungen des conditionnel":co,"Subjonctif bilden":sb,"Unregelmässiger subjonctif":sb,"Subjonctif oder indicatif?":sw,"Auslöser erkennen":sw,"Fallen: subjonctif oder indicatif?":sw,"Discours direct → indirect":ind,"Ganze Sätze umformen":ind,"Aktiv → Passiv":pa,"Passiv → Aktiv":pa,"Aktiv oder Passiv? (Jeu 1 aus eurer Präsentation)":pa,"Quiz (Jeu 3 aus eurer Präsentation)":pa,"qui, que, où oder dont?":re,"lequel, auquel, duquel, ce qui / ce que":re,"Zwei Sätze verbinden":re,"Formen einsetzen":ge,"Gérondif oder participe présent? (aus Spiel 2)":ge,"Mit se oder ohne se?":se,"Reflexiv: Angleichung oder nicht?":sea,"être oder avoir?":ea,"Unregelmässige Futur-Stämme":fu,"Formen":""}})();
+function xh(h){if(!h)return"";let s=esc(h);s=s.replace(/\bpp\b/g,"participe passé").replace(/\(f\.\)/g,"(weiblich)").replace(/\(m\.\)/g,"(männlich)").replace(/\bf\. pl\./g,"weiblich Mehrzahl").replace(/\bm\. pl\./g,"männlich Mehrzahl").replace(/\bCOD\b/g,"direktes Objekt").replace(/\bqn\b/g,"jemand").replace(/\bqc\b/g,"etwas");return s}
+function sigMark(el,it){const q=el.querySelector(".q");if(!q||!it.h||q.dataset.sig)return;q.dataset.sig=1;const m=[...it.h.matchAll(/\(([^()]{2,30})\)/g)].map(x=>x[1]).concat([...it.h.matchAll(/^([^→:]{2,25}) →/g)].map(x=>x[1].trim()));m.forEach(w=>{const e=w.replace(/&/g,"&amp;").replace(/</g,"&lt;");if(e.length<4||/^(f\.|m\.|weiblich)/.test(e))return;const i=q.innerHTML.toLowerCase().indexOf(e.toLowerCase());if(i<0)return;q.innerHTML=q.innerHTML.slice(0,i)+'<mark class="sig">'+q.innerHTML.slice(i,i+e.length)+'</mark>'+q.innerHTML.slice(i+e.length)})}
+function shortFB(ok,it,sol,user){const h=xh(it.h),rule=KR[it.st]||"";
+ const l1=ok?`<div class="l1"><b class="okt">✓ Richtig</b>${user?` <span class="cor">${esc(user)}</span>`:""}</div>`:`<div class="l1"><b class="badt">✗ ${user?"Falsch":"Lösung"}</b>${user?` <span class="you">${esc(user)}</span> →`:""} <span class="cor">${sol}</span></div>`;
+ return l1+(h?`<div class="l2"><b>Warum:</b> ${h}</div>`:"")+(!ok&&rule?`<div class="l2 rl"><b>Regel:</b> ${rule}</div>`:"")}
 function bind(root,items,onDone){root.querySelectorAll('.ex').forEach(el=>{
  const it=items.find(x=>x.id===el.dataset.id),fb=el.querySelector('.fb');
- const mark=(ok,html,cls)=>{fb.className='fb '+(cls||(ok?'good':'bad'));fb.innerHTML=html;
+ const mark=(ok,html,cls)=>{fb.className='fb '+(cls||(ok?'good':'bad'));fb.innerHTML=html;if(cls!=='near')sigMark(el,it);
    if(cls!=='near'){ST[it.id]=ok?1:(ST[it.id]===1?1:0);save();el.classList.remove('done-ok','done-bad');el.classList.add(ok?'done-ok':'done-bad');onDone&&onDone(it,ok)}};
  const sol=it.a.map(esc).join(' <span class="muted">oder</span> ');
  if(it.t==='c'){el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.o===it.a[0];
    el.querySelectorAll('.opt').forEach(x=>{x.classList.remove('good','bad');if(x.dataset.o===it.a[0])x.classList.add('good')});if(!ok)b.classList.add('bad');
-   mark(ok,(ok?'<b>Richtig!</b> ':'<b>Leider falsch.</b> Richtig: '+esc(it.a[0])+'. ')+esc(it.h||''))});return}
+   mark(ok,shortFB(ok,it,esc(it.a[0]),b.dataset.o))});return}
  const inp=el.querySelector('input,textarea');
  const check=()=>{const r=judge(inp.value,it.a,it.t==='f');
    if(r==='empty'){fb.className='fb near';fb.textContent='Schreib zuerst eine Antwort.';return}
-   if(r==='ok')mark(true,'<b>Richtig!</b> '+esc(it.h||''));
+   if(r==='ok')mark(true,shortFB(true,it,sol,inp.value.trim()));
    else if(r==='near')mark(false,'Fast! Schau auf die <b>Akzente</b>.','near');
    else if(it.t==='t'){mark(false,'<b>Nicht ganz gleich wie die Musterlösung:</b> '+sol+'<br>'+esc(it.h||'')+' <button class="ghost" data-self style="margin-top:8px">Meins war auch richtig</button>');
      fb.querySelector('[data-self]').onclick=()=>mark(true,'<b>Als richtig gezählt.</b> Musterlösung: '+sol)}
-   else mark(false,'<b>Falsch.</b> Richtig: '+sol+'. '+esc(it.h||''))};
+   else mark(false,shortFB(false,it,sol,inp.value.trim()))};
  el.querySelector('[data-k]').onclick=check;
- el.querySelector('[data-s]').onclick=()=>mark(false,'Lösung: <b>'+sol+'</b>. '+esc(it.h||''));
+ el.querySelector('[data-s]').onclick=()=>mark(false,shortFB(false,it,sol,''));
  if(it.t==='f')inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check()}});
 })}
 
