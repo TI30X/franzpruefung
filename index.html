@@ -1297,7 +1297,7 @@ function xh(h){if(!h)return"";let s=esc(h);s=s.replace(/\bpp\b/g,"participe pass
 function sigMark(el,it){const q=el.querySelector(".q");if(!q||!it.h||q.dataset.sig)return;q.dataset.sig=1;const m=[...it.h.matchAll(/\(([^()]{2,30})\)/g)].map(x=>x[1]).concat([...it.h.matchAll(/^([^→:]{2,25}) →/g)].map(x=>x[1].trim()));m.forEach(w=>{const e=w.replace(/&/g,"&amp;").replace(/</g,"&lt;");if(e.length<4||/^(f\.|m\.|weiblich)/.test(e))return;const i=q.innerHTML.toLowerCase().indexOf(e.toLowerCase());if(i<0)return;q.innerHTML=q.innerHTML.slice(0,i)+'<mark class="sig">'+q.innerHTML.slice(i,i+e.length)+'</mark>'+q.innerHTML.slice(i+e.length)})}
 function fixFB(it,html){return html.split('<b class="okt">✓ Richtig</b>').join('<b class="fixt">↺ Korrigiert</b>')+'<div class="l2 fixn">Gut verbessert, aber es zählt noch nicht als gelernt. Die Aufgabe kommt wieder.</div>'}
 function advance(root,el){const all=[...root.querySelectorAll('.ex')];if(all.length<2)return;
- setTimeout(()=>{const open=x=>!x.classList.contains('done-ok')&&!x.classList.contains('done-bad')&&!x.classList.contains('done-fix');const i=all.indexOf(el);
+ setTimeout(()=>{const open=x=>!x._ans;const i=all.indexOf(el);
   const nx=all.slice(i+1).find(open)||all.slice(0,i).find(open);
   if(nx){nx.scrollIntoView({block:'center',behavior:'smooth'});const inp=nx.querySelector('input,textarea');if(inp)inp.focus({preventScroll:true});return}
   const b=root.querySelector('#bfres button,#sres button,#krate button')||(root.parentElement&&root.parentElement.querySelector('#bfres button,#sres button'));
@@ -1309,7 +1309,7 @@ function bind(root,items,onDone){root.querySelectorAll('.ex').forEach(el=>{
  const it=items.find(x=>x.id===el.dataset.id),fb=el.querySelector('.fb');
  const mark=(ok,html,cls)=>{if(cls!=='near'&&ok&&el._miss&&!el._self){cls='fix';html=fixFB(it,html)}el._self=0;
    fb.className='fb '+(cls||(ok?'good':'bad'));fb.innerHTML=html;if(cls!=='near')sigMark(el,it);
-   if(cls!=='near'){const fixd=cls==='fix';if(!ok)el._miss=1;ST[it.id]=ok&&!fixd?1:(ST[it.id]===1?1:0);save();el.classList.remove('done-ok','done-bad','done-fix');el.classList.add(fixd?'done-fix':ok?'done-ok':'done-bad');onDone&&onDone(it,ok&&!fixd);advance(root,el)}};
+   if(cls!=='near'){el._ans=1;const fixd=cls==='fix';if(!ok)el._miss=1;ST[it.id]=ok&&!fixd?1:(ST[it.id]===1?1:0);save();el.classList.remove('done-ok','done-bad','done-fix');el.classList.add(fixd?'done-fix':ok?'done-ok':'done-bad');onDone&&onDone(it,ok&&!fixd);advance(root,el)}};
  const sol=it.a.map(esc).join(' <span class="muted">oder</span> ');
  if(it.t==='c'){el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.o===it.a[0];
    el.querySelectorAll('.opt').forEach(x=>{x.classList.remove('good','bad');if(x.dataset.o===it.a[0])x.classList.add('good')});if(!ok)b.classList.add('bad');
