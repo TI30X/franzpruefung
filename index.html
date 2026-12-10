@@ -484,6 +484,7 @@ body.focus .fold{display:none!important}
 .bfsub button,.bfd{background:var(--paper)!important;color:var(--ink)!important}.bfsub button.on{background:color-mix(in srgb,var(--tc) 14%,var(--paper))!important}
 .fb.fix{background:color-mix(in srgb,#e0a100 14%,var(--paper));border-color:#e0a100}.fixt{color:#9a6b00}.fixn{color:#7a5600;font-weight:600}.ex.done-fix .q::before{content:"↺ ";color:#c08a00}
 .fb .dunno{margin-left:10px;min-height:34px;padding:4px 12px}
+.ausn{border:1.5px solid #e0a100;border-radius:12px;padding:10px 14px;margin:12px 0;background:color-mix(in srgb,#e0a100 8%,var(--paper))}.ausn .exl{color:#9a6b00}.ausn p{margin:6px 0}
 </style>
 </head>
 <body>
@@ -557,6 +558,13 @@ theory:`<h3>Bildung</h3><div class="scroll"><table><tr><th>Zeit</th><th>Bildung<
 <tr><td>plus-que-parfait</td><td>avoir/être (imparfait) + participe passé</td><td>j’avais parlé · elle était partie</td></tr></table></div>
 <p>Achtung Schreibweise: manger → je mangeais / nous mangions; commencer → je commençais / nous commencions.</p><div class="bsp"><span class="exl">Beispiele</span><p><b>parler</b>: j’ai parlé → je parlais → j’avais parlé</p><p><b>partir</b>: elle est partie → elle partait → elle était partie</p></div>
 <h3>avoir oder être?</h3><p><b>être</b> bei den Bewegungs-/Zustandsverben (Merkwort <i>DR &amp; MRS VANDERTRAMP</i>): devenir, revenir, monter, rester, sortir, venir, aller, naître, descendre, entrer, rentrer, tomber, retourner, arriver, mourir, partir – und bei <b>allen reflexiven Verben</b> (se lever → je me suis levé). Alle anderen: <b>avoir</b>.</p><div class="bsp"><span class="exl">Beispiele</span><p>Je <b>suis allé</b> au cinéma.</p><p>Nous <b>sommes restés</b> à la maison.</p><p>Elle <b>s’est réveillée</b> tard.</p><p>Aber: J’<b>ai mangé</b> une pizza.</p></div>
+<div class="ausn"><span class="exl">Ausnahmen · hier gibt es Fallen</span>
+<p><b>Was ist ein COD?</b> COD = <i>complément d’objet direct</i> = direktes Objekt. Es steht <b>ohne Präposition</b> beim Verb und antwortet auf <b>wen? / was?</b> Beispiele: <i>le chien, la valise, ses enfants, les mains</i>. Kein COD: <i>à Paris, avec ses amis</i> (mit Präposition).</p>
+<p><b>1. monter, descendre, sortir, rentrer, passer, retourner + COD → avoir.</b> Mit Objekt bedeuten sie etwas anderes:</p>
+<p>Elle <b>est sortie</b>. (sie ist ausgegangen) · Elle <b>a sorti</b> le chien. (sie hat den Hund ausgeführt)<br>Il <b>est monté</b>. (er ist hinaufgegangen) · Il <b>a monté</b> la valise. (er hat den Koffer hinaufgetragen)<br>Nous <b>sommes descendus</b>. · Nous <b>avons descendu</b> la poubelle. · J’<b>ai passé</b> un examen.</p>
+<p><b>2. Mit se oder ohne se?</b> Nur die reflexive Form (mit se) nimmt être. Ohne se, mit einer anderen Person als COD → avoir:</p>
+<p>Elle <b>s’est réveillée</b>. (sie ist aufgewacht) · Elle <b>a réveillé</b> ses enfants. (sie hat ihre Kinder geweckt)<br>Il <b>s’est lavé</b>. · Il <b>a lavé</b> la voiture.</p>
+<p><b>3. Reflexiv + COD danach → keine Angleichung:</b> Elle s’est <b>lavée</b>. aber: Elle s’est <b>lavé</b> les mains. (COD = les mains steht nach dem Verb)</p></div>
 <h3>Accord du participe passé</h3><ul><li>Mit <b>être</b>: Angleichung an das Subjekt → <i>Elles sont arrivées.</i></li>
 <li>Mit <b>avoir</b>: keine Angleichung an das Subjekt, <b>aber</b> an ein <b>vorangestelltes direktes Objekt</b> (COD: que, la, les, l’) → <i>la lettre que j’ai écrite · ces films, je les ai vus</i>.</li></ul><div class="bsp"><span class="exl">Beispiele</span><p>Elles sont <b>venues</b>. (être → Subjekt)</p><p>La pomme ? Je l’ai <b>mangée</b>. (l’ steht vorne)</p><p>Les photos que tu as <b>prises</b> sont belles.</p><p>Aber: J’ai <b>mangé</b> la pomme. (Objekt danach → nichts)</p></div>
 <h3>Passé composé oder imparfait?</h3><div class="scroll"><table><tr><th>passé composé – Vordergrund</th><th>imparfait – Hintergrund</th></tr>
@@ -1297,6 +1305,9 @@ return{"Passé composé oder imparfait?":pc,"Text: Vacances en Guadeloupe (aus e
 function xh(h){if(!h)return"";let s=esc(h);s=s.replace(/\bpp\b/g,"participe passé").replace(/\(f\.\)/g,"(weiblich)").replace(/\(m\.\)/g,"(männlich)").replace(/\bf\. pl\./g,"weiblich Mehrzahl").replace(/\bm\. pl\./g,"männlich Mehrzahl").replace(/\bCOD\b/g,"direktes Objekt").replace(/\bqn\b/g,"jemand").replace(/\bqc\b/g,"etwas");return s}
 function sigMark(el,it){const q=el.querySelector(".q");if(!q||!it.h||q.dataset.sig)return;q.dataset.sig=1;const m=[...it.h.matchAll(/\(([^()]{2,30})\)/g)].map(x=>x[1]).concat([...it.h.matchAll(/^([^→:]{2,25}) →/g)].map(x=>x[1].trim()));m.forEach(w=>{const e=w.replace(/&/g,"&amp;").replace(/</g,"&lt;");if(e.length<4||/^(f\.|m\.|weiblich)/.test(e))return;const i=q.innerHTML.toLowerCase().indexOf(e.toLowerCase());if(i<0)return;q.innerHTML=q.innerHTML.slice(0,i)+'<mark class="sig">'+q.innerHTML.slice(i,i+e.length)+'</mark>'+q.innerHTML.slice(i+e.length)})}
 function fixFB(it,html){return html.split('<b class="okt">✓ Richtig</b>').join('<b class="fixt">↺ Korrigiert</b>')+'<div class="l2 fixn">Gut verbessert, aber es zählt noch nicht als gelernt. Die Aufgabe kommt wieder.</div>'}
+function addExpl(root,el,it,fb){if(root.querySelectorAll('.ex').length<2||fb.querySelector('.xbtn'))return;const x=EXPL[it.st]||(it.tk&&EXPL[TEXPL.passe]&&{pc:1,imp:1,pqp:1,pp:1}[it.tk]?EXPL[TEXPL.passe]:it.tk&&{fut:1,cond:1,condp:1}[it.tk]?EXPL[TEXPL.hypo]:it.tk==="subj"?EXPL[TEXPL.subj]:it.tk&&{ppr:1,ger:1}[it.tk]?EXPL[TEXPL.gerondif]:"");if(!x)return;
+ const w=document.createElement("div");w.className="fbrow";const xb=document.createElement("button");xb.className="ghost xbtn";xb.textContent="Genauer erklären";const xd=document.createElement("div");xd.className="xpl";xd.hidden=true;xd.innerHTML=x+thLinkHTML(it.st);
+ xb.onclick=()=>{xd.hidden=!xd.hidden;xb.textContent=xd.hidden?"Genauer erklären":"Erklärung zuklappen"};w.append(xb);fb.append(w,xd)}
 function advance(root,el){const all=[...root.querySelectorAll('.ex')];if(all.length<2)return;
  setTimeout(()=>{const open=x=>!x._ans;const i=all.indexOf(el);
   const nx=all.slice(i+1).find(open)||all.slice(0,i).find(open);
@@ -1310,7 +1321,7 @@ function bind(root,items,onDone){root.querySelectorAll('.ex').forEach(el=>{
  const it=items.find(x=>x.id===el.dataset.id),fb=el.querySelector('.fb');
  const mark=(ok,html,cls)=>{if(cls!=='near'&&ok&&el._miss&&!el._self){cls='fix';html=fixFB(it,html)}el._self=0;
    fb.className='fb '+(cls||(ok?'good':'bad'));fb.innerHTML=html;if(cls!=='near')sigMark(el,it);
-   if(cls!=='near'){el._ans=1;const fixd=cls==='fix';if(!ok)el._miss=1;ST[it.id]=ok&&!fixd?1:(ST[it.id]===1?1:0);save();el.classList.remove('done-ok','done-bad','done-fix');el.classList.add(fixd?'done-fix':ok?'done-ok':'done-bad');onDone&&onDone(it,ok&&!fixd);advance(root,el)}};
+   if(cls!=='near'){el._ans=1;const fixd=cls==='fix';if(!ok)el._miss=1;ST[it.id]=ok&&!fixd?1:(ST[it.id]===1?1:0);save();el.classList.remove('done-ok','done-bad','done-fix');el.classList.add(fixd?'done-fix':ok?'done-ok':'done-bad');onDone&&onDone(it,ok&&!fixd);addExpl(root,el,it,fb);advance(root,el)}};
  const sol=it.a.map(esc).join(' <span class="muted">oder</span> ');
  if(it.t==='c'){el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.o===it.a[0];
    el.querySelectorAll('.opt').forEach(x=>{x.classList.remove('good','bad');if(x.dataset.o===it.a[0])x.classList.add('good')});if(!ok)b.classList.add('bad');
@@ -1357,7 +1368,7 @@ const thKey=(t,k)=>'th:'+t.id+':'+k;
 function thScore(t){const c=thCards(t);return{ok:c.filter((x,k)=>ST[thKey(t,k)]===1).length,n:c.length}}
 const seg=(t,on)=>`<div class="seg" role="tablist"><a href="#pfad-${t.id}" ${on==='pf'?'aria-current="page"':''}>Lernpfad</a><a href="#${t.id}-theorie" ${on==='th'?'aria-current="page"':''}>Theorie</a><a href="#${t.id}" ${on==='ex'?'aria-current="page"':''}>Üben</a></div>`;
 function labelTables(root){root.querySelectorAll("table").forEach(tb=>{const hr=tb.querySelector("tr");const hs=hr&&hr.querySelector("th")?[...hr.children].map(c=>c.textContent.trim()):null;if(hs)hr.classList.add("hr");tb.classList.add("stk");tb.querySelectorAll("tr").forEach(tr=>{if(tr===hr&&hs)return;[...tr.children].forEach((c,i)=>{if(hs&&hs[i])c.dataset.l=hs[i]})})})}
-const SECQ={passe:[{g:["pc","imp","pqp"]},{s:["être oder avoir?","Mit se oder ohne se?"]},{s:["Accord du participe passé","Angleichung bei avoir"]},{s:["Passé composé oder imparfait?","Plus-que-parfait"]}],
+const SECQ={passe:[{g:["pc","imp","pqp"]},{s:["être oder avoir?","Mit se oder ohne se?"]},{s:["Accord du participe passé","Angleichung bei avoir","Reflexiv: Angleichung oder nicht?"]},{s:["Passé composé oder imparfait?","Plus-que-parfait"]}],
 hypo:[{s:["Phrases hypothétiques"]},{g:["fut","cond","condp"],s:["Unregelmässige Futur-Stämme"]},{s:["Die 5 Verwendungen des conditionnel"]}],
 subj:[{g:["subj"],s:["Unregelmässiger subjonctif","Subjonctif bilden"]},{s:["Subjonctif oder indicatif?","Auslöser erkennen"]},{s:["Fallen: subjonctif oder indicatif?"]}],
 indirect:[{s:["Discours direct → indirect"]},{s:["Indirekte Fragen"]},{s:["Zeitangaben"]}],
@@ -1606,7 +1617,10 @@ function renderKasten(tp){let BX=LS.get("fp-box",{});const tt=TOPICS.find(x=>x.i
 function bfPool(tid,k){const d=(SECQ[tid]||[])[k];let pool=[];
  if(d)(d.s||[]).forEach(ti=>Object.values(SETS).forEach(ss=>ss.forEach(x=>{if(x.title===ti)pool.push(...x.items.filter(y=>y.t!=="t"&&(!d.m||d.m.test(y.q))))})));
  if(!pool.length&&!(d&&d.g))pool=topicItems(tid);return{pool,g:d&&d.g}}
-function bfPick(tid,k,seen,n){const{pool,g}=bfPool(tid,k);const un=shuffle(pool.filter(x=>!seen.has(x.id))),old=shuffle(pool.filter(x=>seen.has(x.id)));
+const XGROUPS=new Set(["Mit se oder ohne se?","Reflexiv: Angleichung oder nicht?","Angleichung bei avoir","Unregelmässige Futur-Stämme","Unregelmässiger subjonctif","Fallen: subjonctif oder indicatif?","Kleine Fallen"]);
+const XRE=/Objekt|COD|reflexiv|Ausnahme|unregelmässig|Falle|verneint|vorne|vorangestellt|nie |immer|bleibt|!/i;
+const XQ=/[(](monter|descendre|sortir|rentrer|passer|retourner|se |s’)/;const isX=it=>XGROUPS.has(it.st)||XRE.test(it.h||"")||XQ.test(it.q||"");
+function bfPick(tid,k,seen,n){let{pool,g}=bfPool(tid,k);const reg=pool.filter(x=>!isX(x));if(reg.length>=n||g)pool=reg;const un=shuffle(pool.filter(x=>!seen.has(x.id))),old=shuffle(pool.filter(x=>seen.has(x.id)));
  const out=[];if(g)out.push(genReg(g));out.push(...un.slice(0,n-out.length));while(out.length<n&&g)out.push(genReg(g));out.push(...old.slice(0,n-out.length));return shuffle(out)}
 /* Ausnahmen pro Abschnitt: unregelmässige Formen einzeln lernen */
 const regPP=k=>k.endsWith("er")?k.slice(0,-2)+"é":k.endsWith("ir")?k.slice(0,-2)+"i":k.slice(0,-2)+"u";
@@ -1618,7 +1632,7 @@ const AXX={"indirect:0":[["présent","imparfait","Il dit « je suis » → il a 
 "indirect:1":[["Ja/Nein-Frage (« Tu viens ? »)","si","il demande si tu viens."],["est-ce que","si","« Est-ce que tu viens ? » → s’il vient."],["qu’est-ce que","ce que","Objekt → ce que."],["qu’est-ce qui","ce qui","Subjekt → ce qui."],["que (« Que fais-tu ? »)","ce que","il demande ce que je fais."]],
 "indirect:2":[["aujourd’hui","ce jour-là","Zeitangaben verschieben sich, wenn in der Vergangenheit erzählt wird."],["hier","la veille",""],["demain","le lendemain",""],["maintenant","à ce moment-là;alors",""],["ici","là",""],["ce soir","ce soir-là",""],["la semaine dernière","la semaine précédente;la semaine d’avant",""],["la semaine prochaine","la semaine suivante;la semaine d’après",""],["il y a deux jours","deux jours avant;deux jours plus tôt",""],["dans deux jours","deux jours après;deux jours plus tard",""],["avant-hier","l’avant-veille",""],["après-demain","le surlendemain",""]],
 "relatifs:1":[["à + lequel","auquel","à + le → au."],["à + laquelle","à laquelle","Weiblich Einzahl: keine Verschmelzung."],["à + lesquels","auxquels","à + les → aux."],["à + lesquelles","auxquelles",""],["de + lequel","duquel","de + le → du."],["de + laquelle","de laquelle",""],["de + lesquels","desquels","de + les → des."],["de + lesquelles","desquelles",""],["près de + lequel","près duquel","Zusammengesetzte Präposition mit de → duquel."],["grâce à + laquelle","grâce à laquelle",""],["„das, was“ als Subjekt","ce qui",""],["„das, was“ als Objekt","ce que",""],["„das, wovon“ (parler de)","ce dont",""]]};
-function axForms(tid,k){const key=tid+":"+k;if(AXC[key])return AXC[key];const d=(SECQ[tid]||[])[k],out=[];if(AXX[key])AXX[key].forEach(([q,a,h],j)=>out.push({t:"f",q:q+" → ___",a:a.split(";"),h:h||"Diese Form musst du auswendig wissen.",id:"axi:x:"+key+":"+j,st:"Formen"}));
+function axForms(tid,k){const key=tid+":"+k;if(AXC[key])return AXC[key];const d=(SECQ[tid]||[])[k],out=[];if(d&&d.s)bfPool(tid,k).pool.filter(isX).forEach(x=>out.push(x));if(AXX[key])AXX[key].forEach(([q,a,h],j)=>out.push({t:"f",q:q+" → ___",a:a.split(";"),h:h||"Diese Form musst du auswendig wissen.",id:"axi:x:"+key+":"+j,st:"Formen"}));
  if(tid==="passif"&&k===0)Object.keys(V).filter(x=>V[x].pp!==regPP(x)).forEach(x=>out.push({t:"f",q:x+" ("+(V[x].de||"")+") → Passiv mit être: il est ___",a:[V[x].pp],h:"Passiv = être + participe passé (angeglichen). "+x+" → "+V[x].pp+".",id:"axi:pas:"+x,st:"Formen",inf:x,tk:"pc"}));
  if(!d||!d.g)return AXC[key]=out;const g=d.g,ks=Object.keys(V);
  const mk=(tk,inf,p,q,a,h)=>({t:"f",q,a,h,id:"axi:"+tk+":"+inf+":"+p,st:"Formen",inf,tk});
